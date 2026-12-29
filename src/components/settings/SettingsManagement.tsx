@@ -1,6 +1,6 @@
 /**
  * SettingsManagement.tsx
- * BoriBox Step 10: সেটিংস, এসএমএস কনফিগারেশন ও ক্লাউড অটো-ব্যাকআপ
+ * PharmaPOS Step 10: সেটিংস, এসএমএস কনফিগারেশন ও ক্লাউড অটো-ব্যাকআপ
  * 
  * Features:
  * 1. Role-Based Access Control (RBAC): Super Admin vs. Cashier permissions, user manager, role test switcher
@@ -129,7 +129,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
   const [showApiToken, setShowApiToken] = useState(false);
   const [testPhone, setTestPhone] = useState('01711223344');
   const [testMessage, setTestMessage] = useState(
-    'প্রিয় গ্রাহক, বোরিবক্স ফার্মেসি টেস্ট এসএমএস সফল হয়েছে। ধন্যবাদ।'
+    'প্রিয় গ্রাহক, ফার্মাপিওএস ফার্মেসি টেস্ট এসএমএস সফল হয়েছে। ধন্যবাদ।'
   );
   const [isSendingTestSms, setIsSendingTestSms] = useState(false);
   const [smsTestFeedback, setSmsTestFeedback] = useState<{
@@ -243,7 +243,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
 
       const newSnapshot: BackupSnapshot = {
         id: `bk-${Date.now()}`,
-        filename: `boribox_db_encrypted_${timestampStr}.sqlite.enc`,
+        filename: `pharmapos_db_encrypted_${timestampStr}.sqlite.enc`,
         size_kb: Math.floor(4500 + Math.random() * 500),
         created_at: formattedDate,
         storage_type: 'GOOGLE_DRIVE',
@@ -268,7 +268,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
   // Download Local Encrypted Database Snapshot (.sqlite.enc / .json)
   const handleDownloadLocalSnapshot = () => {
     const backupData = {
-      app: 'BoriBox Pharmacy Management',
+      app: 'PharmaPOS Pharmacy Management',
       version: '2.4.0',
       exported_at: new Date().toISOString(),
       encryption: backupFormData.encryption_enabled ? 'AES-256-GCM-SIMULATED' : 'PLAIN',
@@ -289,7 +289,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `boribox_sqlite_snapshot_${new Date().toISOString().slice(0, 10)}.sqlite`;
+    a.download = `pharmapos_sqlite_snapshot_${new Date().toISOString().slice(0, 10)}.sqlite`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -303,7 +303,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
 
     const newSnapshot: BackupSnapshot = {
       id: `bk-local-${Date.now()}`,
-      filename: `boribox_sqlite_snapshot_${new Date().toISOString().slice(0, 10)}.sqlite`,
+      filename: `pharmapos_sqlite_snapshot_${new Date().toISOString().slice(0, 10)}.sqlite`,
       size_kb: Math.floor(blob.size / 1024) || 45,
       created_at: formattedDate,
       storage_type: 'LOCAL',
@@ -823,7 +823,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                     onChange={(e) =>
                       setSmsFormData({ ...smsFormData, sender_id: e.target.value })
                     }
-                    placeholder="যেমন: BoriBoxPharma"
+                    placeholder="যেমন: PharmaPOS"
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                   <span className="text-[10px] text-slate-400">

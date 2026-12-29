@@ -1,5 +1,5 @@
 /**
- * Unit Calculator service for BoriBox
+ * Unit Calculator service for PharmaPOS
  * Handles multi-level unit calculations: Box, Strip, Piece.
  * Base Unit is always 'Piece'.
  */

@@ -1,6 +1,6 @@
 /**
  * dbApi.ts
- * BoriBox Production Database API Service
+ * PharmaPOS Production Database API Service
  * 
  * Interacts directly with native Tauri Rust/SQLite commands when running in desktop mode,
  * or persistent browser SQLite/IndexedDB relational storage engine in web preview mode.
@@ -58,20 +58,20 @@ async function tauriInvoke<T>(cmd: string, args?: Record<string, unknown>): Prom
 
 // Keys for local storage / IndexedDB engine
 const KEYS = {
-  PRODUCTS: 'boribox_db_products',
-  BATCHES: 'boribox_db_batches',
-  SALES: 'boribox_db_sales',
-  EXPENSES: 'boribox_db_expenses',
-  SUPPLIER_BILLS: 'boribox_db_supplier_bills',
-  CUSTOMER_DUES: 'boribox_db_customer_dues',
-  CASHIER_CLOSINGS: 'boribox_db_cashier_closings',
-  USERS: 'boribox_db_users',
-  SHOP_PROFILE: 'boribox_db_shop_profile',
-  SMS_CONFIG: 'boribox_db_sms_config',
-  SMS_LOGS: 'boribox_db_sms_logs',
-  BACKUP_CONFIG: 'boribox_db_backup_config',
-  BACKUP_HISTORY: 'boribox_db_backup_history',
-  SETUP_COMPLETED: 'boribox_db_setup_completed',
+  PRODUCTS: 'pharmapos_db_products',
+  BATCHES: 'pharmapos_db_batches',
+  SALES: 'pharmapos_db_sales',
+  EXPENSES: 'pharmapos_db_expenses',
+  SUPPLIER_BILLS: 'pharmapos_db_supplier_bills',
+  CUSTOMER_DUES: 'pharmapos_db_customer_dues',
+  CASHIER_CLOSINGS: 'pharmapos_db_cashier_closings',
+  USERS: 'pharmapos_db_users',
+  SHOP_PROFILE: 'pharmapos_db_shop_profile',
+  SMS_CONFIG: 'pharmapos_db_sms_config',
+  SMS_LOGS: 'pharmapos_db_sms_logs',
+  BACKUP_CONFIG: 'pharmapos_db_backup_config',
+  BACKUP_HISTORY: 'pharmapos_db_backup_history',
+  SETUP_COMPLETED: 'pharmapos_db_setup_completed',
 };
 
 // Safe storage helpers

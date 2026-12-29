@@ -1,6 +1,6 @@
 /**
  * Inventory.tsx
- * BoriBox Inventory & FEFO Stock Management Module Re-export
+ * PharmaPOS Inventory & FEFO Stock Management Module Re-export
  */
 
 import React from 'react';

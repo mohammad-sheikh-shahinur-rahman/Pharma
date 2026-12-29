@@ -1,6 +1,6 @@
 /**
  * MainDashboard.tsx
- * BoriBox Human-Centric Minimalist Dashboard (ড্যাশবোর্ড)
+ * PharmaPOS Human-Centric Minimalist Dashboard (ড্যাশবোর্ড)
  * 
  * Strict Language Policy: Pure Bengali UI text.
  * Concise Naming: Maximum 1-2 words per button and metric.

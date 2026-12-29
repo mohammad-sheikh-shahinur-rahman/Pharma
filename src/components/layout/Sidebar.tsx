@@ -1,6 +1,6 @@
 /**
  * Sidebar.tsx
- * BoriBox Human-Centric Minimalist Navigation
+ * PharmaPOS Human-Centric Minimalist Navigation
  * 
  * Features:
  * - Collapsible Sidebar: Smooth toggle button to minimize to w-20 / expand to w-64.
@@ -58,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   currentUserRole = 'SUPER_ADMIN',
   currentUserName = 'ফার্মাসিস্ট সাব্বির',
   pharmacyLogo,
-  pharmacyName = 'বোরিবক্স',
+  pharmacyName = 'ফার্মাপিওএস',
   onLogout,
   isCollapsedProp,
   onToggleCollapseProp,
@@ -66,7 +66,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   // Collapsible Sidebar State (Remembers state in localStorage)
   const [internalCollapsed, setInternalCollapsed] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('boribox_sidebar_collapsed') === 'true';
+      return localStorage.getItem('pharmapos_sidebar_collapsed') === 'true';
     } catch {
       return false;
     }
@@ -81,7 +81,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       const next = !internalCollapsed;
       setInternalCollapsed(next);
       try {
-        localStorage.setItem('boribox_sidebar_collapsed', String(next));
+        localStorage.setItem('pharmapos_sidebar_collapsed', String(next));
       } catch {}
     }
   };

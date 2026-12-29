@@ -1,4 +1,4 @@
-//! BoriBox Thermal Printer Rasterization Engine
+//! PharmaPOS Thermal Printer Rasterization Engine
 //!
 //! Solves the Bengali font rendering limitation on generic thermal printers (Xprinter, Epson, POS-58/80).
 //! Generic printers lack OpenType/HarfBuzz complex text shaping in firmware.

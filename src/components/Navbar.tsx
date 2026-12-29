@@ -22,11 +22,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
         {/* Zone 1: Brand Wordmark */}
         <div className="flex items-center gap-2.5 shrink-0">
           <div className="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center font-bold text-base shadow-xs">
-            ব
+            ফ
           </div>
           <div className="flex flex-col">
             <span className="text-lg font-bold text-slate-900 leading-tight">
-              বোরিবক্স <span className="text-xs font-normal text-slate-400 font-sans">BoriBox</span>
+              ফার্মাপিওএস <span className="text-xs font-normal text-slate-400 font-sans">PharmaPOS</span>
             </span>
             <span className="text-[10px] text-slate-500 font-medium">
               সহজ ফার্মেসি সফটওয়্যার

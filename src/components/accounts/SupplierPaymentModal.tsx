@@ -1,7 +1,7 @@
 /**
  * SupplierPaymentModal.tsx
  * ওষুধ প্রস্তুতকারক / পাইকারি সাপ্লায়ারের বকেয়া পরিশোধ এন্ট্রি
- * BoriBox Pharmacy Management (Step 9)
+ * PharmaPOS Pharmacy Management (Step 9)
  */
 
 import React, { useState } from 'react';

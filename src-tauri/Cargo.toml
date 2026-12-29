@@ -1,16 +1,16 @@
 [package]
-name = "boribox-pharmacy"
+name = "pharmapos-pharmacy"
 version = "2.4.0"
 description = "Offline-first Bengali Pharmacy POS Desktop App"
 edition = "2021"
 build = "build.rs"
 
 [[bin]]
-name = "boribox-pharmacy"
+name = "pharmapos-pharmacy"
 path = "src/main.rs"
 
 [lib]
-name = "boribox_pharmacy_lib"
+name = "pharmapos_pharmacy_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

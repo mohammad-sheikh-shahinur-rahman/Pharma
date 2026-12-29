@@ -1,7 +1,7 @@
 /**
  * AddBatchModal.tsx
  * স্টক ও মজুদ এন্ট্রি - ডাইনামিক ইউনিট কনভার্সন ও কঠোর FEFO ব্যাচ ট্র্যাকিং
- * BoriBox Pharmacy Management
+ * PharmaPOS Pharmacy Management
  */
 
 import React, { useState, useMemo } from 'react';

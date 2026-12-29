@@ -1,6 +1,6 @@
 /**
  * AccountsReports.tsx
- * BoriBox Step 9: হিসাব ও আর্থিক প্রতিবেদন (Accounts & Reports)
+ * PharmaPOS Step 9: হিসাব ও আর্থিক প্রতিবেদন (Accounts & Reports)
  * 
  * Includes:
  * 1. ক্যাশিয়ার ডে ক্লোজিং ও ব্যালেন্স রিকনসিলিয়েশন (Z-Report Generation & Print)
@@ -309,7 +309,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `BoriBox_Sales_Report_${dateFilter}_${todayStr}.csv`);
+    link.setAttribute('download', `PharmaPOS_Sales_Report_${dateFilter}_${todayStr}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

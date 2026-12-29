@@ -1,7 +1,7 @@
 /**
  * CashierClosingModal.tsx
  * ক্যাশিয়ার শিফট ও ডে ক্লোজিং ক্যালকুলেশন মডাল
- * BoriBox Pharmacy Management (Step 9)
+ * PharmaPOS Pharmacy Management (Step 9)
  */
 
 import React, { useState } from 'react';

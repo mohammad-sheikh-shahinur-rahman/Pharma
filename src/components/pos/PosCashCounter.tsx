@@ -872,7 +872,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
           <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[10px]">F4</kbd> কার্ট খালি</span>
         </div>
         <div className="text-[11px] text-sky-800 font-medium">
-          বোরিবক্স মাউস-লেস পিওএস
+          ফার্মাপিওএস মাউস-লেস পিওএস
         </div>
       </div>
 

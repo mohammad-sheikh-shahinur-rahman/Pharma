@@ -1,7 +1,7 @@
 /**
  * ZReportPrintModal.tsx
  * ক্যাশিয়ার শিফট ক্লোজিং Z-রিপোর্ট প্রিন্ট ও থার্মাল প্রিভিউ মডাল
- * BoriBox Pharmacy Management (Step 9)
+ * PharmaPOS Pharmacy Management (Step 9)
  */
 
 import React from 'react';
@@ -233,7 +233,7 @@ export const ZReportPrintModal: React.FC<ZReportPrintModalProps> = ({
             </div>
 
             <div className="text-center text-[9px] text-slate-400 font-bangla pt-2">
-              বোরিবক্স পিওএস ও অ্যাকাউন্টস ইঞ্জিন দ্বারা স্বয়ংক্রিয়ভাবে জেনারেটকৃত
+              ফার্মাপিওএস পিওএস ও অ্যাকাউন্টস ইঞ্জিন দ্বারা স্বয়ংক্রিয়ভাবে জেনারেটকৃত
             </div>
           </div>
         </div>

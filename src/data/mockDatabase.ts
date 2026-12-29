@@ -1,5 +1,5 @@
 /**
- * Seed Database for BoriBox Pharmacy Management
+ * Seed Database for PharmaPOS Pharmacy Management
  * Realistic Bangladeshi pharmaceuticals data with DGDA registration numbers,
  * Multi-level packaging ratios (Box, Strip, Piece), and FEFO batches.
  */
@@ -429,7 +429,7 @@ export const INITIAL_BACKUP_CONFIG: BackupConfig = {
   last_backup_time: '',
   encryption_enabled: true,
   encryption_algorithm: 'AES-256-GCM',
-  drive_folder_name: 'BoriBox_Pharmacy_Backups',
+  drive_folder_name: 'PharmaPOS_Pharmacy_Backups',
 };
 
 export const INITIAL_BACKUP_HISTORY: BackupSnapshot[] = [];

@@ -23,7 +23,7 @@ impl LanServer {
             .await
             .map_err(|e| format!("Failed to bind LAN server to port {}: {}", self.port, e))?;
 
-        println!("BoriBox LAN Sync Server running on ws://0.0.0.0:{}/crdt", self.port);
+        println!("PharmaPOS LAN Sync Server running on ws://0.0.0.0:{}/crdt", self.port);
 
         tokio::spawn(async move {
             while let Ok((stream, peer_addr)) = listener.accept().await {

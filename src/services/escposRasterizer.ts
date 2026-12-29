@@ -30,7 +30,7 @@ export interface PrinterConfig {
 export const DEFAULT_PRINTER_CONFIG: PrinterConfig = {
   paperWidthMm: 58,
   dotsPerLine: 384,
-  shopNameBn: 'বোরিবক্স মডেল ফার্মেসি',
+  shopNameBn: 'ফার্মাপিওএস মডেল ফার্মেসি',
   shopAddressBn: 'ধানমন্ডি ২৭, ঢাকা-১২০৯',
   shopPhone: '০১৭১১-২২৩৩৪৪',
   dgdaLicense: 'DGDA-REG: DH-10492/2026',

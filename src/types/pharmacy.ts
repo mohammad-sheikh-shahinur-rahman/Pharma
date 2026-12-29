@@ -1,5 +1,5 @@
 /**
- * Data types and interfaces for BoriBox Pharmacy Management POS
+ * Data types and interfaces for PharmaPOS Pharmacy Management POS
  */
 
 export type UnitType = 'box' | 'strip' | 'piece';

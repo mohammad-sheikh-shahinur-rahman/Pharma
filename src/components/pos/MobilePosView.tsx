@@ -208,7 +208,7 @@ export const MobilePosView: React.FC<MobilePosViewProps> = ({
             </button>
           )}
           <div>
-            <h1 className="text-sm font-bold leading-tight">বোরিবক্স মোবাইল কাউন্টার</h1>
+            <h1 className="text-sm font-bold leading-tight">ফার্মাপিওএস মোবাইল কাউন্টার</h1>
             <div className="flex items-center gap-1.5 text-[10px] text-sky-100">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               <span>ওয়াইফাই সিঙ্ক: 192.168.1.100 (সক্রিয়)</span>

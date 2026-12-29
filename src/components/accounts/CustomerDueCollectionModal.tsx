@@ -1,7 +1,7 @@
 /**
  * CustomerDueCollectionModal.tsx
  * গ্রাহক বা রোগীর বাকি টাকা আদায় ও রসিদ এন্ট্রি
- * BoriBox Pharmacy Management (Step 9)
+ * PharmaPOS Pharmacy Management (Step 9)
  */
 
 import React, { useState } from 'react';

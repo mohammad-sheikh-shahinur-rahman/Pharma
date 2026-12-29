@@ -1,5 +1,5 @@
 -- ==============================================================================
--- BoriBox: Highly Normalized Relational SQLite Database Schema
+-- PharmaPOS: Highly Normalized Relational SQLite Database Schema
 -- Designed for Offline-First Community & Model Pharmacies in Bangladesh
 -- Compliant with DGDA (Directorate General of Drug Administration) Regulations
 -- ==============================================================================

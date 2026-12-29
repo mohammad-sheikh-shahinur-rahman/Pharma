@@ -1,6 +1,6 @@
 /**
  * OnboardingWizard.tsx
- * BoriBox: First-Time Setup & Onboarding Module
+ * PharmaPOS: First-Time Setup & Onboarding Module
  * 
  * Includes:
  * 1. Dynamic Pharmacy Logo file upload (Base64 encoding with live preview & removal).
@@ -52,8 +52,8 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
   // Step 2: Super Admin Setup
   const [adminName, setAdminName] = useState('ফার্মাসিস্ট সাব্বির হোসেন');
   const [adminUsername, setAdminUsername] = useState('admin');
-  const [adminPassword, setAdminPassword] = useState('boribox2026');
-  const [confirmPassword, setConfirmPassword] = useState('boribox2026');
+  const [adminPassword, setAdminPassword] = useState('pharmapos2026');
+  const [confirmPassword, setConfirmPassword] = useState('pharmapos2026');
   const [adminPin, setAdminPin] = useState('1234');
   const [adminPhone, setAdminPhone] = useState('01711223344');
   const [showPassword, setShowPassword] = useState(false);
@@ -179,10 +179,10 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
         {/* Brand Header */}
         <div className="text-center space-y-2 mb-6">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-600 text-white font-bold text-2xl shadow-xs mb-1">
-            ব
+            ফ
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-            বোরিবক্স
+            ফার্মাপিওএস
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-md mx-auto">
             ফার্মেসি ব্যবস্থাপনা সফটওয়্যার · প্রাথমিক অনবোর্ডিং নির্দেশিকা

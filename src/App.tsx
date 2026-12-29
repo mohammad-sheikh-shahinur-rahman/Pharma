@@ -1,5 +1,5 @@
 /**
- * BoriBox - Offline-First Pharmacy Management Desktop System
+ * PharmaPOS - Offline-First Pharmacy Management Desktop System
  * Main Dashboard Layout with Sidebar Navigation
  */
 
@@ -68,7 +68,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
   const [products, setProducts] = useState<Product[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_db_products') || localStorage.getItem('boribox_products');
+      const saved = localStorage.getItem('pharmapos_db_products') || localStorage.getItem('pharmapos_products');
       return saved ? JSON.parse(saved) : INITIAL_PRODUCTS;
     } catch {
       return INITIAL_PRODUCTS;
@@ -77,7 +77,7 @@ export default function App() {
 
   const [batches, setBatches] = useState<StockBatch[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_batches');
+      const saved = localStorage.getItem('pharmapos_batches');
       return saved ? JSON.parse(saved) : INITIAL_BATCHES;
     } catch {
       return INITIAL_BATCHES;
@@ -90,7 +90,7 @@ export default function App() {
   // Sales state (persisted in localStorage, pre-seeded with realistic sample sales)
   const [sales, setSales] = useState<SaleTransaction[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_sales_history');
+      const saved = localStorage.getItem('pharmapos_sales_history');
       return saved ? JSON.parse(saved) : SAMPLE_SALES_HISTORY;
     } catch {
       return SAMPLE_SALES_HISTORY;
@@ -100,7 +100,7 @@ export default function App() {
   // Accounts & Reports States
   const [expenses, setExpenses] = useState<PharmacyExpense[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_expenses');
+      const saved = localStorage.getItem('pharmapos_expenses');
       return saved ? JSON.parse(saved) : INITIAL_EXPENSES;
     } catch {
       return INITIAL_EXPENSES;
@@ -109,7 +109,7 @@ export default function App() {
 
   const [supplierBills, setSupplierBills] = useState<SupplierBill[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_supplier_bills');
+      const saved = localStorage.getItem('pharmapos_supplier_bills');
       return saved ? JSON.parse(saved) : INITIAL_SUPPLIER_BILLS;
     } catch {
       return INITIAL_SUPPLIER_BILLS;
@@ -118,7 +118,7 @@ export default function App() {
 
   const [customerDues, setCustomerDues] = useState<CustomerDue[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_customer_dues');
+      const saved = localStorage.getItem('pharmapos_customer_dues');
       return saved ? JSON.parse(saved) : INITIAL_CUSTOMER_DUES;
     } catch {
       return INITIAL_CUSTOMER_DUES;
@@ -127,7 +127,7 @@ export default function App() {
 
   const [cashierClosings, setCashierClosings] = useState<CashierClosing[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_cashier_closings');
+      const saved = localStorage.getItem('pharmapos_cashier_closings');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -137,7 +137,7 @@ export default function App() {
   // Step 10: Users & RBAC State
   const [users, setUsers] = useState<AppUser[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_users');
+      const saved = localStorage.getItem('pharmapos_users');
       return saved ? JSON.parse(saved) : INITIAL_APP_USERS;
     } catch {
       return INITIAL_APP_USERS;
@@ -146,7 +146,7 @@ export default function App() {
 
   const [currentUser, setCurrentUser] = useState<AppUser>(() => {
     try {
-      const saved = localStorage.getItem('boribox_current_user');
+      const saved = localStorage.getItem('pharmapos_current_user');
       return saved ? JSON.parse(saved) : INITIAL_APP_USERS[0];
     } catch {
       return INITIAL_APP_USERS[0];
@@ -156,7 +156,7 @@ export default function App() {
   // SMS Gateway Configuration State
   const [smsConfig, setSmsConfig] = useState<SmsGatewayConfig>(() => {
     try {
-      const saved = localStorage.getItem('boribox_sms_config');
+      const saved = localStorage.getItem('pharmapos_sms_config');
       return saved ? JSON.parse(saved) : INITIAL_SMS_CONFIG;
     } catch {
       return INITIAL_SMS_CONFIG;
@@ -165,7 +165,7 @@ export default function App() {
 
   const [smsLogs, setSmsLogs] = useState<SmsLogEntry[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_sms_logs');
+      const saved = localStorage.getItem('pharmapos_sms_logs');
       return saved ? JSON.parse(saved) : INITIAL_SMS_LOGS;
     } catch {
       return INITIAL_SMS_LOGS;
@@ -175,7 +175,7 @@ export default function App() {
   // Google Drive & Backup Configuration State
   const [backupConfig, setBackupConfig] = useState<BackupConfig>(() => {
     try {
-      const saved = localStorage.getItem('boribox_backup_config');
+      const saved = localStorage.getItem('pharmapos_backup_config');
       return saved ? JSON.parse(saved) : INITIAL_BACKUP_CONFIG;
     } catch {
       return INITIAL_BACKUP_CONFIG;
@@ -184,7 +184,7 @@ export default function App() {
 
   const [backupHistory, setBackupHistory] = useState<BackupSnapshot[]>(() => {
     try {
-      const saved = localStorage.getItem('boribox_backup_history');
+      const saved = localStorage.getItem('pharmapos_backup_history');
       return saved ? JSON.parse(saved) : INITIAL_BACKUP_HISTORY;
     } catch {
       return INITIAL_BACKUP_HISTORY;
@@ -194,7 +194,7 @@ export default function App() {
   // Pharmacy Profile State
   const [pharmacyProfile, setPharmacyProfile] = useState<PharmacyProfile>(() => {
     try {
-      const saved = localStorage.getItem('boribox_pharmacy_profile');
+      const saved = localStorage.getItem('pharmapos_pharmacy_profile');
       return saved ? JSON.parse(saved) : INITIAL_PHARMACY_PROFILE;
     } catch {
       return INITIAL_PHARMACY_PROFILE;
@@ -210,7 +210,7 @@ export default function App() {
   // First-Time Boot & Onboarding check
   const [isSetupCompleted, setIsSetupCompleted] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem('boribox_setup_completed') || localStorage.getItem('boribox_db_setup_completed');
+      const saved = localStorage.getItem('pharmapos_setup_completed') || localStorage.getItem('pharmapos_db_setup_completed');
       return saved !== null ? saved === 'true' : false;
     } catch {
       return false;
@@ -354,7 +354,7 @@ export default function App() {
         return bill;
       });
       try {
-        localStorage.setItem('boribox_supplier_bills', JSON.stringify(updated));
+        localStorage.setItem('pharmapos_supplier_bills', JSON.stringify(updated));
       } catch (err) {
         console.error('Failed to save supplier bills:', err);
       }
@@ -399,7 +399,7 @@ export default function App() {
         return due;
       });
       try {
-        localStorage.setItem('boribox_customer_dues', JSON.stringify(updated));
+        localStorage.setItem('pharmapos_customer_dues', JSON.stringify(updated));
       } catch (err) {
         console.error('Failed to save customer dues:', err);
       }
@@ -421,7 +421,7 @@ export default function App() {
     };
     setCurrentUser(matchingUser);
     try {
-      localStorage.setItem('boribox_current_user', JSON.stringify(matchingUser));
+      localStorage.setItem('pharmapos_current_user', JSON.stringify(matchingUser));
     } catch (err) {
       console.error('Failed to save current user:', err);
     }
@@ -525,8 +525,8 @@ export default function App() {
 
     setCurrentUser(adminUser);
     try {
-      localStorage.setItem('boribox_current_user', JSON.stringify(adminUser));
-      localStorage.setItem('boribox_setup_completed', 'true');
+      localStorage.setItem('pharmapos_current_user', JSON.stringify(adminUser));
+      localStorage.setItem('pharmapos_setup_completed', 'true');
     } catch (err) {
       console.error('Failed to save setup state:', err);
     }
@@ -559,7 +559,7 @@ export default function App() {
           setIsSetupCompleted(true);
           setIsLoggedIn(true);
           try {
-            localStorage.setItem('boribox_setup_completed', 'true');
+            localStorage.setItem('pharmapos_setup_completed', 'true');
           } catch {}
         }}
       />
@@ -636,7 +636,7 @@ export default function App() {
               )}
               <div>
                 <span className="text-xs text-slate-400">
-                  {pharmacyProfile.pharmacy_name || 'বোরিবক্স'} ·{' '}
+                  {pharmacyProfile.pharmacy_name || 'ফার্মাপিওএস'} ·{' '}
                 </span>
                 <span className="text-sm font-bold text-slate-900">
                   {tabTitles[activeTab]}

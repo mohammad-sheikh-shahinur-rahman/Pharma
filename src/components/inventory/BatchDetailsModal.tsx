@@ -1,7 +1,7 @@
 /**
  * BatchDetailsModal.tsx
  * ওষুধের বিস্তারিত FEFO ব্যাচ তালিকা ও স্টকের অবস্থা
- * BoriBox Pharmacy Management
+ * PharmaPOS Pharmacy Management
  */
 
 import React from 'react';

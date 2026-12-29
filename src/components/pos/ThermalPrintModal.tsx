@@ -61,7 +61,7 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
       ...DEFAULT_PRINTER_CONFIG,
       paperWidthMm: paperWidth,
       dotsPerLine: paperWidth === 58 ? 384 : 576,
-      shopNameBn: pharmacyProfile?.pharmacy_name || 'বোরিবক্স মডেল ফার্মেসি',
+      shopNameBn: pharmacyProfile?.pharmacy_name || 'ফার্মাপিওএস মডেল ফার্মেসি',
       shopAddressBn: pharmacyProfile?.address || 'ধানমন্ডি ২৭, ঢাকা-১২০৯',
       shopPhone: pharmacyProfile?.phone || '০১৭১১-২২৩৩৪৪',
       dgdaLicense: pharmacyProfile?.drug_license_no || 'DGDA-REG: DH-10492/2026',
@@ -92,7 +92,7 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `boribox-invoice-${sale.invoice_number}-${paperWidth}mm.bin`;
+    a.download = `pharmapos-invoice-${sale.invoice_number}-${paperWidth}mm.bin`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -102,7 +102,7 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
     const url = rasterResult.canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `boribox-invoice-${sale.invoice_number}.png`;
+    a.download = `pharmapos-invoice-${sale.invoice_number}.png`;
     a.click();
   };
 

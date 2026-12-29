@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "BoriBox",
+  "productName": "PharmaPOS",
   "version": "2.4.0",
-  "identifier": "com.softdows.boribox",
-  "mainBinaryName": "boribox-pharmacy",
+  "identifier": "com.itamadersomajinc.appname",
+  "mainBinaryName": "pharmapos-pharmacy",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:3000",
@@ -13,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "বোরিবক্স (BoriBox) - ফার্মেসি পিওএস ও ইনভেন্টরি",
+        "title": "ফার্মাপিওএস (PharmaPOS) - ফার্মেসি পিওএস ও ইনভেন্টরি",
         "width": 1280,
         "height": 800,
         "minWidth": 1024,
@@ -39,7 +39,7 @@
     ],
     "publisher": "SoftDows",
     "copyright": "SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত",
-    "shortDescription": "BoriBox Pharmacy POS App",
-    "longDescription": "BoriBox Offline-first Bengali Pharmacy POS & Inventory System"
+    "shortDescription": "PharmaPOS Pharmacy POS App",
+    "longDescription": "PharmaPOS Offline-first Bengali Pharmacy POS & Inventory System"
   }
 }

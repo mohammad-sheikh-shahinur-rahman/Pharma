@@ -1,7 +1,7 @@
 /**
  * AddProductModal.tsx
  * নতুন ওষুধ প্রোফাইল তৈরি - ডিজিডিএ (DGDA) কমপ্লায়েন্স ও মাল্টি-লেভেল ইউনিট কনফিগারেশন
- * BoriBox Pharmacy Management
+ * PharmaPOS Pharmacy Management
  */
 
 import React, { useState } from 'react';

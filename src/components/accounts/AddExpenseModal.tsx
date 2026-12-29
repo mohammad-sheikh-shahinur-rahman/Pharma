@@ -1,7 +1,7 @@
 /**
  * AddExpenseModal.tsx
  * ফার্মেসির দৈনন্দিন দোকান খরচ ও পেটি ক্যাশ এন্ট্রি
- * BoriBox Pharmacy Management (Step 9)
+ * PharmaPOS Pharmacy Management (Step 9)
  */
 
 import React, { useState } from 'react';

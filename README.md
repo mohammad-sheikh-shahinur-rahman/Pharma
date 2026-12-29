@@ -1,156 +1,130 @@
 <div align="center">
 
-  <!-- Project Logo -->
-  <img src="public/boribox-icon.svg" alt="BoriBox Icon" width="128" height="128" />
+<img src="public/pharmapos-icon.svg" alt="PharmaPOS" width="110" height="110" />
 
-  # 💊 বোরিবক্স (BoriBox)
-  ### অফলাইন-ফার্স্ট স্মার্ট ফার্মেসি পিওএস, ইনভেন্টরি ও প্রেসক্রিপশন ম্যানেজমেন্ট সিস্টেম
+# PharmaPOS — ফার্মাপিওএস
 
-  <p align="center">
-    <strong>তাত্ক্ষণিক সন্ধান · কঠোর FEFO ব্যাচ ট্র্যাকিং · ১-বিট থার্মাল প্রিন্টিং · ডিজিডিএ কমপ্লায়েন্স</strong>
-  </p>
+**Pharmacy Management & POS System**
 
-  <!-- Badges -->
-  <p align="center">
-    <a href="#"><img src="https://img.shields.io/badge/Status-Production--Ready-10b981?style=for-the-badge" alt="Production Ready" /></a>
-    <a href="#"><img src="https://img.shields.io/badge/Architecture-100%25--Offline--First-0284c7?style=for-the-badge" alt="Offline First" /></a>
-    <a href="#"><img src="https://img.shields.io/badge/Desktop--Core-Tauri--2.0%20%2B%20Rust-0f172a?style=for-the-badge" alt="Tauri Rust" /></a>
-    <a href="#"><img src="https://img.shields.io/badge/Frontend-React--19%20%2B%20TypeScript-38bdf8?style=for-the-badge" alt="React TypeScript" /></a>
-    <a href="#"><img src="https://img.shields.io/badge/Database-SQLite--FTS5%20Trigram-f59e0b?style=for-the-badge" alt="SQLite FTS5" /></a>
-    <a href="#"><img src="https://img.shields.io/badge/Security-Argon2id--Hash-6366f1?style=for-the-badge" alt="Argon2id" /></a>
-  </p>
+বাংলা ফার্মেসির জন্য অফলাইন-ফার্স্ট পিওএস, স্টক, ব্যাচ ও প্রিন্টিং সফটওয়্যার।
+
+[![Android APK](https://img.shields.io/badge/Download-Android%20APK-10b981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/latest)
+[![Desktop](https://img.shields.io/badge/Desktop-Tauri%202%20%2B%20Rust-0f172a?style=for-the-badge&logo=rust&logoColor=white)](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/latest)
+[![Frontend](https://img.shields.io/badge/Frontend-React%2019%20%2B%20TypeScript-38bdf8?style=for-the-badge&logo=react&logoColor=white)](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma)
 
 </div>
 
 ---
 
-## 🌟 সফটওয়্যারের বিশেষত্ব ও সুবিধাসমূহ (Key Features)
+## 📥 ডাউনলোড (Android APK)
 
-<table width="100%">
-  <tr>
-    <td width="50%" valign="top">
-      <h3>⚡ ১. তাত্ক্ষণিক ট্রাইগ্রাম সার্চ (FTS5 Engine)</h3>
-      <ul>
-        <li><strong>মিলি-সেকেন্ড রেসপন্স:</strong> ৫০,০০০+ ওষুধের তালিকা থেকে টাইপ করার সাথে সাথে ভুল বানানেও সঠিক ওষুধ খুঁজে বের করে।</li>
-        <li><strong>বারকোড ও জিটিআইএন স্ক্যান:</strong> যেকোনো স্ট্যান্ডার্ড বারকোড স্ক্যানারে সরাসরি ক্যাশ কাউন্টারে আইটেম যোগ হয়।</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>📦 ২. স্মার্ট FEFO ও ব্যাচ ম্যানেজমেন্ট</h3>
-      <ul>
-        <li><strong>ফার্স্ট-এক্সপায়ারি ফার্স্ট-আউট:</strong> যে ব্যাচের মেয়াদ আগে শেষ হবে তা স্বয়ংক্রিয়ভাবে বিক্রয় কাউন্টারে আগে বরাদ্দ হয়।</li>
-        <li><strong>শীর্ষ পিনড ডিসপ্লে:</strong> মেয়াদোত্তীর্ণ ও স্টক-আউট ওষুধ ডাটা টেবিলের একেবারে শীর্ষে পিন করা থাকে।</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🖨️ ৩. ১-বিট রাস্টারাইজড থার্মাল মেমো</h3>
-      <ul>
-        <li><strong>১০০% নিখুঁত বাংলা প্রিন্ট:</strong> যুক্তাক্ষর বা বাংলা ফন্ট ভেঙে যাওয়া রোধে ক্যানভাস থেকে সরাসরি ১-বিট পিক্সেলে রেন্ডার হয়।</li>
-        <li><strong>৫৮মিমি ও ৮০মিমি সাপোর্ট:</strong> Xprinter, Epson বা যেকোনো জেনারেটর থার্মাল প্রিন্টারে কাজ করে।</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🛡️ ৪. ডিজিডিএ অ্যান্টিবায়োটিক রেজিস্টার</h3>
-      <ul>
-        <li><strong>সরকারি নির্দেশনা অনুসরন:</strong> প্রেসক্রিপশন ও অ্যান্টিবায়োটিক ওষুধের তথ্য ডিজিডিএ ফরমেটে লগ রাখা হয়।</li>
-        <li><strong>জরুরি সেলস সাপোর্ট:</strong> ভীড়ের সময় নাম ছাড়া দ্রুত ক্যাশ মেমো তৈরির নমনীয়তা।</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🔐 ৫. Argon2id নিরাপত্তা ও কুইক পিন</h3>
-      <ul>
-        <li><strong>নিরাপদ পাসওয়ার্ড হ্যাশিং:</strong> অফলাইন ডেটাবেজে সুপার এডমিন ও ক্যাশিয়ার একাউন্ট সুরক্ষিত।</li>
-        <li><strong>৪-সংখ্যার কুইক পিন:</strong> ক্যাশ কাউন্টারে মাউস বা কিপ্যাড দিয়ে দ্রুত স্ক্রিন লক/আনলক।</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>📲 ৬. বকেয়া তাগাদা এসএমএস ও ব্যাকআপ</h3>
-      <ul>
-        <li><strong>স্বয়ংক্রিয় এসএমএস:</strong> কাস্টমার বকেয়া তাগাদায় গ্রিনওয়েব / গোটিএসএমএস এপিআই মেসেজ পাঠায়।</li>
-        <li><strong>গুগল ড্রাইভ অটো-ব্যাকআপ:</strong> লোকাল এনক্রিপ্টেড ব্যাকআপের পাশাপাশি ক্লাউড ড্রাইভ সিঙ্ক।</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+সর্বশেষ APK ফাইল **[Releases](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/latest)** পেজে আছে।
+
+- ফাইল নাম: `PharmaPOS-<version>-android.apk`
+- প্যাকেজ আইডি: `com.itamadersomajinc.appname`
+- ইনস্টল করার আগে ফোনের সেটিংসে "Install unknown apps" চালু করুন।
+
+নতুন কোড `main` ব্রাঞ্চে পুশ হলে GitHub Actions নিজেই APK বিল্ড করে ওই রিলিজে আপলোড করে দেয়। হাতে চালাতে চাইলে Actions ট্যাবে গিয়ে **Android APK Release** ওয়ার্কফ্লো রান করুন।
 
 ---
 
-## 🎨 ডিজাইন ও ইউআই নির্দেশিকা (Human-Centric UX & Theme)
+## ✨ কী কী আছে
 
-* **প্রাইমারি টাইপোগ্রাফি:** বিশ্বমানের **'Noto Serif Bengali'** ফন্ট দ্বারা চালিত।
-* **মনস্তাত্ত্বিক কালার প্যালেট:** প্রশান্তিদায়ক **সফট ব্লু (Soft Blue - `#0284c7`)**, **মিন্ট গ্রিন (Mint Green - `#10b981`)** এবং **হোয়াইট থিম**।
-* **ডায়নামিক লোগো ও অনবোর্ডিং:** প্রথমবার চালুর সময় লোগো আপলোড করার সাথে সাথে সাইডবার, ক্যাশ কাউন্টার ও প্রিন্ট মেমোতে সরাসরি রেন্ডার হয়।
-* **কলারসিবল সাইডবার:** স্থান বাঁচাতে ১-ক্লিকে সাইডবার সংকুচিত (Minimize to Icons) বা প্রসারিত করা যায়।
+| ফিচার | বিবরণ |
+| --- | --- |
+| 🧾 **দ্রুত বিক্রি (POS)** | ওষুধের নাম, বারকোড বা জিটিআইএন দিয়ে দ্রুত ক্যাশ মেমো। |
+| 📦 **FEFO ব্যাচ ম্যানেজমেন্ট** | যে ব্যাচের মেয়াদ আগে শেষ হবে, সেটাই আগে বিক্রি হয়। মেয়াদোত্তীর্ণ ও স্টক-আউট ওষুধ উপরে দেখায়। |
+| 🖨️ **বাংলা থার্মাল মেমো** | মেমো আগে ছবি (canvas) হিসেবে তৈরি হয়, তারপর ১-বিট ESC/POS ডেটায় পাঠানো হয়। তাই বাংলা যুক্তাক্ষর ঠিকভাবে প্রিন্ট হয়। ৫৮মিমি ও ৮০মিমি প্রিন্টার কাজ করে। |
+| 🏷️ **ডিজিডিএ রেজিস্টার** | অ্যান্টিবায়োটিক ও প্রেসক্রিপশনের তথ্য লগ রাখার ব্যবস্থা। |
+| 🔐 **লগইন ও পিন** | সুপার এডমিন ও ক্যাশিয়ারের আলাদা অ্যাকাউন্ট, ৪ ডিজিটের কুইক পিন। |
+| 💰 **খাতা ও রিপোর্ট** | বকেয়া আদায়, সাপ্লায়ার পেমেন্ট, খরচ, ক্যাশ ক্লোজিং, জেড-রিপোর্ট, বিক্রয় রিপোর্ট (এক্সেল)। |
+| 💬 **বকেয়া এসএমএস** | গ্রিনওয়েব / গোটিএসএমএস দিয়ে কাস্টমারের কাছে বকেয়ার মেসেজ। |
+| ☁️ **ব্যাকআপ** | লোকাল এনক্রিপ্টেড ব্যাকআপ, আর গুগল ড্রাইভ ব্যাকআপ ফোল্ডার `PharmaPOS_Pharmacy_Backups`। |
+| 📱 **মোবাইল পিওএস** | লোকাল ওয়াই-ফাই দিয়ে মোবাইল ব্রাউজার থেকে ক্যাশ কাউন্টার। |
 
 ---
 
-## 💻 প্রযুক্তি কাঠামো (Tech Stack Architecture)
+## 🔑 প্রথমবার লগইন
+
+প্রথমবার চালু হলে অনবোর্ডিং উইজার্ড আসবে। সেখানে ফার্মেসির নাম, ঠিকানা, লাইসেন্স নম্বর, লোগো ও অ্যাডমিন পাসওয়ার্ড সেট করুন।
+
+উইজার্ড না দিলে ডিফল্ট লগইন:
+
+- ইউজারনেম: `admin`
+- পাসওয়ার্ড / পিন: `pharmapos2026` অথবা `1234`
+
+> প্রথম লগইনের পর পাসওয়ার্ড ও পিন বদলে নিন।
+
+---
+
+## 🛠️ প্রযুক্তি
+
+- **ফ্রন্টএন্ড:** React 19, TypeScript, Vite, Tailwind CSS, Lucide Icons
+- **ডেস্কটপ ও মোবাইল শেল:** Tauri 2 + Rust
+- **ডেটাবেজ:** SQLite (স্কিমা: `src/db/schema.sql`), ব্রাউজার স্টোরেজে অফলাইন ডেটা
+- **প্রিন্টিং:** Rust-এ ESC/POS রাস্টারাইজার (`src-tauri/src/printer/`)
+- **বিল্ড:** GitHub Actions (Android APK), Tauri CLI (Desktop)
 
 ```
-[ Frontend: React 19 + TypeScript + Vite ]
-         │
-         ├── UI Framework: Tailwind CSS + Lucide Icons
-         ├── Primary Font: Noto Serif Bengali
-         │
-         ▼
-[ IPC Interfacing Bridge: Tauri 2.0 Core ]
-         │
-         ├── Engine: Rust (Native Desktop API)
-         ├── Database: SQLite 3 with FTS5 Trigram Index
-         ├── Security: Argon2id Password Hashing
-         └── Hardware: ESC/POS Rasterizer (USB / Serial Direct Output)
+src/                  React অ্যাপ (কম্পোনেন্ট, সার্ভিস, ডেটা)
+src/db/schema.sql     SQLite স্কিমা
+src-tauri/            Tauri ও Rust কোড
+  src/lib.rs          Tauri কমান্ড ও অ্যাপ এন্ট্রি
+  src/main.rs         ডেস্কটপ এন্ট্রি পয়েন্ট
+  src/printer/        ESC/POS রাস্টারাইজার
+  tauri.conf.json     অ্যাপ কনফিগ ও identifier
+  icons/              সব প্ল্যাটফর্মের আইকন
+.github/workflows/    Android APK বিল্ড ও রিলিজ ওয়ার্কফ্লো
+public/               আইকন ও স্ট্যাটিক ফাইল
 ```
 
 ---
 
-## 🚀 কিভাবে চালু ও বিল্ড করবেন (Getting Started)
+## 💻 লোকাল ডেভেলপমেন্ট
 
-### ১. ডিপেন্ডেন্সি ইনস্টলেশন ও ওয়েব প্রিভিউ:
+প্রয়োজন: Node.js 20+, Rust (stable), ডেস্কটপ বিল্ডের জন্য Tauri-র সিস্টেম ডিপেন্ডেন্সি।
+
 ```bash
-# প্যাকেজ সমূহ ইনস্টল করুন
-npm install
-
-# লোকাল ডেভেলপমেন্ট সার্ভার চালু করুন (Port 3000)
-npm run dev
+npm ci
+npm run dev        # http://localhost:3000
+npm run lint       # TypeScript চেক
+npm run build      # প্রোডাকশন ফ্রন্টএন্ড বিল্ড
 ```
 
-### ২. ডেস্কটপ আইকন জেনারেশন (Tauri Desktop Icon Setup):
-```bash
-# SVG লোগো থেকে উইন্ডোজ (.ico), ম্যাক (.icns) ও লিনাক্স (.png) আইকন তৈরি করতে:
-npx tauri icon public/boribox-icon.svg
-```
+### ডেস্কটপ বিল্ড
 
-### ৩. ডেস্কটপ এপ্লিকেশন বিল্ড করুন:
 ```bash
-# নেটিভ ডেস্কটপ ইন্সটলার বিল্ড করতে:
+npx tauri icon public/pharmapos-icon.svg   # আইকন দরকার হলে
 npm run tauri build
 ```
 
+### Android APK (নিজে বিল্ড করতে)
+
+প্রয়োজন: Android SDK, NDK 27, Java 17, আর Rust-এর Android টার্গেট।
+
+```bash
+rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+export ANDROID_HOME=/path/to/android-sdk
+export NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973
+npm ci
+npx tauri android init --ci
+npx tauri android build --apk
+```
+
+APK পাবেন: `src-tauri/gen/android/app/build/outputs/apk/`
+
 ---
 
-## 📜 অনবোর্ডিং ও প্রাথমিক সেটআপ নির্দেশিকা (First-Time Setup)
+## 🔄 BoriBox থেকে PharmaPOS
 
-1. প্রথমবার ইনস্টলেশনের পর সফটওয়্যার খুললে স্বয়ংক্রিয়ভাবে **অনবোর্ডিং সেটআপ উইজার্ড** স্ক্রিনে নিয়ে যাবে।
-2. ফার্মেসির নাম, ঠিকানা, মোবাইল নম্বর, ড্রাগ লাইসেন্স নম্বর ও **ফার্মেসির লোগো (PNG/JPG)** আপলোড করুন।
-3. সুপার এডমিনের ইউজারনেম, পাসওয়ার্ড ও ৪-সংখ্যার ক্যাশ কাউন্টার পিন সেট করুন।
-4. তথ্য সাবমিট করলেই অফলাইন লোকাল ডেটাবেজ প্রস্তুত হয়ে যাবে এবং আপনি মূল ড্যাশবোর্ডে প্রবেশ করবেন।
+পুরোনো ইনস্টলেশন থেকে আপগ্রেড করলেও ডেটা ঠিক থাকবে:
+
+- পুরোনো `boribox_*` লোকাল স্টোরেজ কী প্রথমবার চালুতে `pharmapos_*`-এ কপি হয়।
+- পুরোনো ডেস্কটপ ডেটা ফোল্ডার (`com.softdows.boribox`) নতুন ফোল্ডারে (`com.itamadersomajinc.appname`) কপি হয়। পুরোনো ফোল্ডার মুছে যায় না।
+- পুরোনো পাসওয়ার্ড `boribox2026` এখনো লগইনে চলে।
 
 ---
 
 <div align="center">
-
-  <br />
-
-  <p>
-    <strong>বোরিবক্স - ফার্মেসি ব্যবস্থাপনা সহজ ও নিরাপদ করার বিশ্বস্ত মাধ্যম</strong>
-  </p>
-
-  <p align="center">
-    <small>SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত</small>
-  </p>
-
+<sub>SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত</sub>
 </div>

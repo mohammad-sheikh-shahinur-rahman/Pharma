@@ -1,7 +1,7 @@
 /**
  * smsService.ts
  * Bangladeshi SMS Gateway Integration (Greenweb, GotiSMS, SSL Wireless)
- * BoriBox Pharmacy Management (Step 10)
+ * PharmaPOS Pharmacy Management (Step 10)
  */
 
 import { SmsGatewayConfig, SmsLogEntry, SmsProvider } from '../types/pharmacy';

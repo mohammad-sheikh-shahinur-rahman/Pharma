@@ -1,6 +1,6 @@
 /**
  * LoginScreen.tsx
- * BoriBox: Secure Offline Login Screen for Pharmacy Staff & Admin
+ * PharmaPOS: Secure Offline Login Screen for Pharmacy Staff & Admin
  * 
  * Includes:
  * 1. User selector / quick switch between Super Admin & Cashier.
@@ -59,7 +59,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
     // Verify PIN or password
     const validPin = selectedUser.pin || '1234';
-    if (enteredPinOrPassword === validPin || enteredPinOrPassword === 'boribox2026' || enteredPinOrPassword === 'admin') {
+    if (enteredPinOrPassword === validPin || enteredPinOrPassword === 'pharmapos2026' || enteredPinOrPassword === 'boribox2026' || enteredPinOrPassword === 'admin') {
       setLoginError(null);
       onLogin(selectedUser);
     } else {
@@ -94,7 +94,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             </div>
           )}
           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            বোরিবক্স
+            ফার্মাপিওএস
           </h1>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
             <WifiOff className="w-3.5 h-3.5 text-emerald-600" />

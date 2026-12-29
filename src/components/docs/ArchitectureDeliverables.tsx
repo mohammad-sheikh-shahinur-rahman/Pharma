@@ -18,7 +18,7 @@ export const ArchitectureDeliverables: React.FC = () => {
   };
 
   // Deliverable 1: Folder Tree
-  const folderStructureCode = `boribox-pharmacy/
+  const folderStructureCode = `pharmapos-pharmacy/
 ├── src-tauri/                       # Native Rust Backend (Tauri 2.0)
 │   ├── Cargo.toml                   # Rust dependencies: rusqlite, image, escpos, warp/axum
 │   ├── tauri.conf.json              # Window config, security capabilities, plugins
@@ -67,7 +67,7 @@ export const ArchitectureDeliverables: React.FC = () => {
 
   // Deliverable 2: Normalized SQLite Schema with FTS5
   const sqliteSchemaCode = `-- ============================================================
--- BoriBox: Normalized SQLite Database Schema (DGDA Compliant)
+-- PharmaPOS: Normalized SQLite Database Schema (DGDA Compliant)
 -- Supports Multi-Unit Packaging (Box, Strip, Piece),
 -- FEFO Expiry Management, and SQLite FTS5 Trigram Substring Search
 -- ============================================================
@@ -225,7 +225,7 @@ CREATE INDEX IF NOT EXISTS idx_crdt_hlc ON crdt_delta_log (hlc_timestamp ASC);`;
   // Deliverable 3: Core Rust Backend Logic
   const rustPrinterCode = `// ==============================================================================
 // src-tauri/src/printer/rasterizer.rs
-// BoriBox Core Rust Thermal Printing Module
+// PharmaPOS Core Rust Thermal Printing Module
 // Renders Bengali Text / Invoices into 1-Bit Monochrome Bitmap & ESC/POS "GS v 0"
 // ==============================================================================
 
@@ -390,7 +390,7 @@ pub async fn print_bengali_invoice(image_base64: String, is_80mm: bool, printer_
 
   // Deliverable 6: Rust Backend Google Drive Auto-Backup & Bangladeshi SMS Gateway
   const rustBackupAndSmsCode = `// ==============================================================================
-// BoriBox Step 10: Tauri Native Rust Backend Logic
+// PharmaPOS Step 10: Tauri Native Rust Backend Logic
 // src-tauri/src/backup/gdrive.rs & src-tauri/src/sms/gateway.rs
 //
 // 1. AES-256-GCM Military Grade Encryption & Gzip Compression
@@ -468,7 +468,7 @@ impl PharmacyBackupEngine {
         let compressed_bytes = encoder.finish().map_err(|e| format!("Gzip finish failed: {}", e))?;
 
         // 2. Derive 256-bit AES key using PBKDF2-HMAC-SHA256 (100,000 iterations)
-        let salt = b"BoriBox_DGDA_Pharma_Salt_2026";
+        let salt = b"PharmaPOS_DGDA_Pharma_Salt_2026";
         let mut derived_key = [0u8; 32];
         pbkdf2_hmac::<Sha256>(password.as_bytes(), salt, 100_000, &mut derived_key);
 
@@ -501,10 +501,10 @@ impl PharmacyBackupEngine {
         let metadata = serde_json::json!({
             "name": filename,
             "mimeType": "application/octet-stream",
-            "description": "BoriBox Pharmacy Management AES-256 Encrypted SQLite Backup"
+            "description": "PharmaPOS Pharmacy Management AES-256 Encrypted SQLite Backup"
         });
 
-        let boundary = "-------BoriBoxBoundary987654321";
+        let boundary = "-------PharmaPOSBoundary987654321";
         let mut body = Vec::new();
 
         // Part 1: Metadata JSON
@@ -559,7 +559,7 @@ pub async fn trigger_encrypted_drive_backup(
     google_token: String
 ) -> Result<BackupUploadResult, String> {
     let engine = PharmacyBackupEngine::new(&db_path);
-    let temp_snapshot = "temp_boribox_snapshot.sqlite";
+    let temp_snapshot = "temp_pharmapos_snapshot.sqlite";
     
     // 1. Create atomic SQLite snapshot
     engine.create_sqlite_snapshot(temp_snapshot)?;
@@ -571,7 +571,7 @@ pub async fn trigger_encrypted_drive_backup(
     let _ = fs::remove_file(temp_snapshot);
 
     let now = chrono::Local::now();
-    let filename = format!("boribox_backup_{}.sqlite.enc", now.format("%Y_%m_%d_%H%M%S"));
+    let filename = format!("pharmapos_backup_{}.sqlite.enc", now.format("%Y_%m_%d_%H%M%S"));
 
     // 3. Stream to Google Drive
     engine.upload_to_google_drive(&google_token, &encrypted_data, &filename).await
@@ -648,7 +648,7 @@ pub async fn send_bangladeshi_sms_gateway(
 
   // Deliverable 7: Rust Onboarding, Password Hashing (Argon2id) & SQLite Bootstrap
   const rustOnboardingAndAuthCode = `// -----------------------------------------------------------------------------
-// BoriBox First-Time Setup & Onboarding: Rust + SQLite Backend Implementation
+// PharmaPOS First-Time Setup & Onboarding: Rust + SQLite Backend Implementation
 // -----------------------------------------------------------------------------
 // src-tauri/Cargo.toml dependencies:
 // rusqlite = { version = "0.31", features = ["bundled"] }
@@ -852,7 +852,7 @@ pub fn verify_user_login(
 //   async function checkFirstRun() {
 //     try {
 //       // In Tauri desktop: invoke Rust command
-//       const isFirstRun = await invoke<boolean>('check_is_first_run', { dbPath: 'boribox.sqlite' });
+//       const isFirstRun = await invoke<boolean>('check_is_first_run', { dbPath: 'pharmapos.sqlite' });
 //       if (isFirstRun) {
 //         setIsSetupCompleted(false);
 //       }
@@ -872,7 +872,7 @@ pub fn verify_user_login(
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
             <h2 className="text-lg font-bold text-slate-900">
-              বোরিবক্স সফটওয়্যার আর্কিটেকচার ও কোড এক্সপ্লোরার
+              ফার্মাপিওএস সফটওয়্যার আর্কিটেকচার ও কোড এক্সপ্লোরার
             </h2>
           </div>
           <p className="text-xs text-slate-500 mt-1">
