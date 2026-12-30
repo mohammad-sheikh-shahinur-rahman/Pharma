@@ -408,6 +408,18 @@ export const SAMPLE_SALES_HISTORY: SaleTransaction[] = [];
 
 export const INITIAL_APP_USERS: AppUser[] = [];
 
+// Demo mode creates this Super Admin so the whole app works without setup.
+export const DEMO_ADMIN_USER: AppUser = {
+  id: 'usr-demo-admin',
+  name: 'ফার্মাসিস্ট সাব্বির হোসেন',
+  username: 'admin',
+  role: 'SUPER_ADMIN',
+  phone: '01711223344',
+  pin: '1234',
+  status: 'ACTIVE',
+  created_at: '2026-01-01',
+};
+
 export const INITIAL_SMS_CONFIG: SmsGatewayConfig = {
   provider: 'GREENWEB',
   api_token: '',
@@ -445,4 +457,14 @@ export const INITIAL_PHARMACY_PROFILE: PharmacyProfile = {
   vat_percentage: 0,
   default_discount: 0,
   printer_paper_width: '80mm',
+};
+
+// Demo mode profile shown when the app is used without onboarding.
+export const DEMO_PHARMACY_PROFILE: PharmacyProfile = {
+  ...INITIAL_PHARMACY_PROFILE,
+  pharmacy_name: 'জনতা মডেল ফার্মেসি',
+  owner_name: 'মো. সাব্বির হোসেন',
+  drug_license_no: 'DL-DHK-2026-8819',
+  address: 'হাউস #১২, রোড #৪, ধানমন্ডি, ঢাকা-১২০৫',
+  phone: '01711223344',
 };

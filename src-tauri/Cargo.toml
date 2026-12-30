@@ -1,6 +1,6 @@
 [package]
 name = "pharmapos-pharmacy"
-version = "1.1.0"
+version = "1.1.1"
 description = "Offline-first Bengali Pharmacy POS Desktop App"
 edition = "2021"
 build = "build.rs"

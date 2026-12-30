@@ -29,6 +29,8 @@ import {
   INITIAL_BACKUP_CONFIG,
   INITIAL_BACKUP_HISTORY,
   INITIAL_PHARMACY_PROFILE,
+  DEMO_ADMIN_USER,
+  DEMO_PHARMACY_PROFILE,
 } from './data/mockDatabase';
 import {
   Product,
@@ -196,10 +198,9 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState<AppUser>(() => {
     try {
       const saved = localStorage.getItem('pharmapos_current_user');
-      return saved ? JSON.parse(saved) : INITIAL_APP_USERS[0];
-    } catch {
-      return INITIAL_APP_USERS[0];
-    }
+      if (saved) return JSON.parse(saved);
+    } catch {}
+    return INITIAL_APP_USERS[0] || DEMO_ADMIN_USER;
   });
 
   // SMS Gateway Configuration State
@@ -537,6 +538,42 @@ export default function App() {
     setTimeout(() => setSmsFeedbackToast(null), 4000);
   };
 
+  // Demo mode: start the app without onboarding, with a demo admin and profile.
+  const handleStartDemoMode = () => {
+    let demoUsers = users;
+    if (demoUsers.length === 0) {
+      const demoAdmin: AppUser = {
+        ...DEMO_ADMIN_USER,
+        created_at: new Date().toISOString().split('T')[0],
+      };
+      demoUsers = [demoAdmin];
+      dbApi.saveUser(demoAdmin);
+      setUsers(demoUsers);
+    }
+
+    const demoUser = demoUsers[0];
+    setCurrentUser(demoUser);
+
+    const demoProfile: PharmacyProfile = pharmacyProfile.pharmacy_name
+      ? pharmacyProfile
+      : DEMO_PHARMACY_PROFILE;
+    if (demoProfile !== pharmacyProfile) {
+      handleUpdatePharmacyProfile(demoProfile);
+    }
+
+    try {
+      localStorage.setItem('pharmapos_current_user', JSON.stringify(demoUser));
+      localStorage.setItem('pharmapos_setup_completed', 'true');
+    } catch {}
+
+    setIsSetupCompleted(true);
+    setIsLoggedIn(true);
+
+    setSmsFeedbackToast({
+      text: 'ডেমো মোড চালু হয়েছে। সব মডিউল ডেমো ডেটা দিয়ে কাজ করছে।',
+    });
+  };
+
   // Complete First-Time Setup & Onboarding
   const handleCompleteOnboarding = (payload: OnboardingSetupPayload) => {
     // 1. Update Pharmacy Profile
@@ -604,13 +641,7 @@ export default function App() {
     return (
       <OnboardingWizard
         onCompleteSetup={handleCompleteOnboarding}
-        onSkipToDemo={() => {
-          setIsSetupCompleted(true);
-          setIsLoggedIn(true);
-          try {
-            localStorage.setItem('pharmapos_setup_completed', 'true');
-          } catch {}
-        }}
+        onSkipToDemo={handleStartDemoMode}
       />
     );
   }
