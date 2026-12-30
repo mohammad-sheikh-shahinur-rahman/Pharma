@@ -76,12 +76,31 @@ jobs:
         env:
           NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
 
-      - name: Collect APK
+      - name: Sign APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          mkdir -p release
-          APK=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -1)
+          set -euo pipefail
+          APK=$(find src-tauri/gen/android/app/build/outputs/apk -type f -name "*.apk" | head -1)
           test -n "$APK"
-          cp "$APK" "release/PharmaPOS-${APP_VERSION}-android.apk"
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          mkdir -p release
+          KEYSTORE="$RUNNER_TEMP/pharmapos-release.jks"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -n "$APKSIGNER"
+          OUT="release/PharmaPOS-${APP_VERSION}-android.apk"
+          "$APKSIGNER" sign \
+            --ks "$KEYSTORE" \
+            --ks-key-alias pharmapos \
+            --ks-pass "pass:$ANDROID_KEYSTORE_PASSWORD" \
+            --key-pass "pass:$ANDROID_KEYSTORE_PASSWORD" \
+            --out "$OUT" \
+            "$APK"
+          rm -f "$KEYSTORE"
+          "$APKSIGNER" verify --verbose --print-certs "$OUT"
           ls -lh release
 
       - name: Publish GitHub Release
@@ -90,9 +109,11 @@ jobs:
           tag_name: v${{ env.APP_VERSION }}
           name: PharmaPOS v${{ env.APP_VERSION }}
           body: |
-            PharmaPOS (ফার্মাপিওএস) Android APK — version ${{ env.APP_VERSION }}
+            **PharmaPOS — Pharmacy • POS • Possibilities**
+
+            Version ${{ env.APP_VERSION }} Android APK
 
             - Package: `com.itamadersomajinc.pharmapos`
-            - Install: download the APK below and allow "Install unknown apps" on the phone.
+            - Signed release APK. Install: download the APK below and allow "Install unknown apps" on the phone.
           files: release/PharmaPOS-${{ env.APP_VERSION }}-android.apk
           fail_on_unmatched_files: true

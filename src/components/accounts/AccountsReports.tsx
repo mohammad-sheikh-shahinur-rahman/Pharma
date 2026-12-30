@@ -374,7 +374,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
 
           <button
             onClick={() => setIsClosingModalOpen(true)}
-            className="flex items-center gap-2 px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+            className="flex items-center gap-2 px-3.5 py-2 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
           >
             <Lock className="w-4 h-4" />
             <span>ক্লোজিং</span>
@@ -390,7 +390,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
             <span className="text-xs font-semibold text-slate-500">
               {dateFilter === 'today' ? 'আজকের নিট বিক্রয়' : 'মোট নিট বিক্রয় (নির্বাচিত সময়)'}
             </span>
-            <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-navy-50 text-navy-700 flex items-center justify-center">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
@@ -456,7 +456,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
             </div>
             <div className="text-[11px] text-slate-500 font-medium mt-1 flex items-center justify-between">
               <span>ড্রয়ার খরচ: ৳ {toBengaliNumber(todaySalesStats.drawerExpenses.toFixed(0))}</span>
-              <span className="text-sky-700 font-semibold">
+              <span className="text-navy-700 font-semibold">
                 ডিজিটাল: ৳ {toBengaliNumber(todaySalesStats.digitalSales.toFixed(0))}
               </span>
             </div>
@@ -502,7 +502,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl font-bold transition-all ${
                 activeTab === tab.id
-                  ? 'bg-sky-600 text-white shadow-xs'
+                  ? 'bg-navy-600 text-white shadow-xs'
                   : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -560,9 +560,9 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
                   ৳ {toBengaliNumber(todaySalesStats.drawerExpenses.toFixed(2))}
                 </div>
               </div>
-              <div className="p-3 bg-sky-50 rounded-xl border border-sky-200/80">
-                <span className="text-sky-900 font-semibold text-[11px]">৪. ড্রয়ারে প্রত্যাশিত নগদ</span>
-                <div className="text-base font-bold font-mono text-sky-800 mt-1">
+              <div className="p-3 bg-navy-50 rounded-xl border border-navy-200/80">
+                <span className="text-navy-900 font-semibold text-[11px]">৪. ড্রয়ারে প্রত্যাশিত নগদ</span>
+                <div className="text-base font-bold font-mono text-navy-800 mt-1">
                   ৳{' '}
                   {toBengaliNumber(
                     (2000 + todaySalesStats.cashSales - todaySalesStats.drawerExpenses).toFixed(2)
@@ -645,7 +645,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
                           <td className="py-3 px-4 text-right font-mono font-semibold">
                             ৳ {toBengaliNumber(closing.expected_cash.toFixed(2))}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-bold text-sky-800">
+                          <td className="py-3 px-4 text-right font-mono font-bold text-navy-800">
                             ৳ {toBengaliNumber(closing.actual_cash.toFixed(2))}
                           </td>
                           <td className="py-3 px-4 text-right font-mono">
@@ -669,7 +669,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
                                 setActiveClosingForPrint(closing);
                                 setIsZReportModalOpen(true);
                               }}
-                              className="px-2.5 py-1 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-lg font-bold text-[11px] transition-colors flex items-center gap-1 mx-auto"
+                              className="px-2.5 py-1 bg-navy-50 hover:bg-navy-100 text-navy-700 rounded-lg font-bold text-[11px] transition-colors flex items-center gap-1 mx-auto"
                             >
                               <Printer className="w-3.5 h-3.5" />
                               <span>Z-রিপোর্ট প্রিন্ট</span>
@@ -748,7 +748,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
                 </div>
                 <div className="flex justify-between py-1.5 font-bold text-slate-900 bg-white px-3 rounded-lg border border-slate-200/60 mt-1">
                   <span>নিট বিক্রয় মূল্য (Net Sales):</span>
-                  <span className="font-mono text-sky-800">
+                  <span className="font-mono text-navy-800">
                     ৳ {toBengaliNumber(profitLossStats.netSales.toFixed(2))}
                   </span>
                 </div>
@@ -790,13 +790,13 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
               </div>
 
               {/* 4. Bottom Line: Net Profit */}
-              <div className="p-4 bg-sky-50 rounded-xl border border-sky-200 space-y-2">
+              <div className="p-4 bg-navy-50 rounded-xl border border-navy-200 space-y-2">
                 <div className="flex justify-between items-center">
                   <div>
-                    <span className="font-bold text-base text-sky-950">
+                    <span className="font-bold text-base text-navy-950">
                       প্রকৃত নিট মুনাফা (Net Bottom-line Profit)
                     </span>
-                    <p className="text-[11px] text-sky-700 mt-0.5">
+                    <p className="text-[11px] text-navy-700 mt-0.5">
                       সব খরচ ও ছাড় বাদ দিয়ে ফার্মেসির প্রকৃত নীট লাভ
                     </p>
                   </div>
@@ -837,7 +837,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
                   placeholder="ওষুধ বা জেনেরিক খুঁজুন..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
                 />
               </div>
             </div>
@@ -873,7 +873,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
                         <tr key={item.product.id} className="hover:bg-slate-50/80 transition-colors">
                           <td className="py-3 px-4">
                             <div className="flex items-center gap-2">
-                              <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-[10px] shrink-0">
+                              <span className="w-5 h-5 rounded-full bg-navy-100 text-navy-800 flex items-center justify-center font-bold text-[10px] shrink-0">
                                 {toBengaliNumber(idx + 1)}
                               </span>
                               <div>
@@ -1036,11 +1036,11 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
                 </p>
               </div>
 
-              <div className="p-3 bg-sky-50 border border-sky-200/80 rounded-xl text-right">
-                <span className="text-[11px] text-sky-800 font-semibold block">
+              <div className="p-3 bg-navy-50 border border-navy-200/80 rounded-xl text-right">
+                <span className="text-[11px] text-navy-800 font-semibold block">
                   মোট গ্রাহক বাকি পাওনা
                 </span>
-                <span className="text-xl font-bold font-mono text-sky-900">
+                <span className="text-xl font-bold font-mono text-navy-900">
                   ৳ {toBengaliNumber(customerTotalDue.toFixed(2))}
                 </span>
               </div>
@@ -1090,7 +1090,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
                           <div className="flex items-center justify-center gap-1.5">
                             <button
                               onClick={() => setSelectedCustomerDue(due)}
-                              className="px-2.5 py-1 bg-sky-600 hover:bg-sky-700 text-white rounded-lg font-bold text-[11px] transition-colors shadow-xs"
+                              className="px-2.5 py-1 bg-navy-600 hover:bg-navy-700 text-white rounded-lg font-bold text-[11px] transition-colors shadow-xs"
                             >
                               পরিশোধ
                             </button>
@@ -1134,7 +1134,7 @@ export const AccountsReports: React.FC<AccountsReportsProps> = ({
 
               <button
                 onClick={() => setIsExpenseModalOpen(true)}
-                className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold transition-colors shadow-xs flex items-center gap-1.5 self-start sm:self-auto"
+                className="px-4 py-2 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs font-bold transition-colors shadow-xs flex items-center gap-1.5 self-start sm:self-auto"
               >
                 <Plus className="w-4 h-4" />
                 <span>নতুন খরচ এন্ট্রি</span>

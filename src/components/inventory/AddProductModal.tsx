@@ -172,7 +172,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-200">
+            <div className="w-9 h-9 rounded-xl bg-navy-50 text-navy-700 flex items-center justify-center border border-navy-200">
               <FilePlus className="w-5 h-5" />
             </div>
             <div>
@@ -202,8 +202,8 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
         <form onSubmit={handleSubmit} className="mt-4 space-y-4 max-h-[75vh] overflow-y-auto pr-1">
           {/* Section 1: Basic Identity */}
           <div className="space-y-3">
-            <div className="text-xs font-bold text-sky-900 uppercase tracking-wider flex items-center gap-1.5">
-              <Package className="w-4 h-4 text-sky-600" />
+            <div className="text-xs font-bold text-navy-900 uppercase tracking-wider flex items-center gap-1.5">
+              <Package className="w-4 h-4 text-navy-600" />
               <span>১. ওষুধের প্রাথমিক পরিচয়</span>
             </div>
 
@@ -218,7 +218,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   placeholder="যেমন: Maxpro 20mg"
                   value={brandName}
                   onChange={(e) => setBrandName(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
 
@@ -232,7 +232,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   placeholder="যেমন: Esomeprazole"
                   value={genericName}
                   onChange={(e) => setGenericName(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
             </div>
@@ -243,7 +243,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 <select
                   value={manufacturer}
                   onChange={(e) => setManufacturer(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-navy-500"
                 >
                   <option value="Square Pharmaceuticals PLC">Square Pharmaceuticals PLC</option>
                   <option value="Beximco Pharmaceuticals Ltd.">Beximco Pharmaceuticals Ltd.</option>
@@ -264,7 +264,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 <select
                   value={dosageForm}
                   onChange={(e) => setDosageForm(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-500"
                 >
                   <option value="Tablet">ট্যাবলেট (Tablet)</option>
                   <option value="Capsule">ক্যাপসুল (Capsule)</option>
@@ -283,7 +283,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   placeholder="যেমন: 20 mg, 500 mg"
                   value={strength}
                   onChange={(e) => setStrength(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
             </div>
@@ -296,7 +296,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   placeholder="যেমন: Anti-ulcerant, Antibiotic, NSAID"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
 
@@ -306,20 +306,20 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   type="text"
                   value={barcodeGtin}
                   onChange={(e) => setBarcodeGtin(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 2: DGDA Compliance Controls */}
-          <div className="p-4 bg-sky-50/70 rounded-xl border border-sky-200 space-y-3">
-            <div className="text-xs font-bold text-sky-950 flex items-center justify-between">
+          <div className="p-4 bg-navy-50/70 rounded-xl border border-navy-200 space-y-3">
+            <div className="text-xs font-bold text-navy-950 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-sky-700" />
+                <ShieldCheck className="w-4 h-4 text-navy-700" />
                 <span>২. ডিজিডিএ (DGDA) রেগুলেটরি কমপ্লায়েন্স ইনপুট</span>
               </span>
-              <span className="text-[10px] text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full font-semibold">
+              <span className="text-[10px] text-navy-700 bg-navy-100 px-2 py-0.5 rounded-full font-semibold">
                 ঔষধ প্রশাসন অধিদপ্তর
               </span>
             </div>
@@ -335,7 +335,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   placeholder="যেমন: DAR-024-118"
                   value={dgdaDarNumber}
                   onChange={(e) => setDgdaDarNumber(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-sky-300 rounded-xl text-slate-900 font-mono uppercase focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-white border border-navy-300 rounded-xl text-slate-900 font-mono uppercase focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
                 <span className="text-[10px] text-slate-500 mt-0.5 block">লাইসেন্সপ্রাপ্ত রেজিস্ট্রেশন নম্বর</span>
               </div>
@@ -355,7 +355,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                       onClick={() => handleScheduleChange(s.id as DrugSchedule)}
                       className={`p-2 rounded-lg text-left text-[11px] font-semibold border transition-colors ${
                         schedule === s.id
-                          ? 'bg-sky-600 text-white border-sky-700 shadow-xs'
+                          ? 'bg-navy-600 text-white border-navy-700 shadow-xs'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -368,7 +368,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
 
             {/* Checkbox toggles for DGDA */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <label className="flex items-start gap-2.5 p-2.5 bg-white rounded-xl border border-sky-200 cursor-pointer hover:bg-sky-50/50">
+              <label className="flex items-start gap-2.5 p-2.5 bg-white rounded-xl border border-navy-200 cursor-pointer hover:bg-navy-50/50">
                 <input
                   type="checkbox"
                   checked={isAntibiotic}
@@ -389,12 +389,12 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 </div>
               </label>
 
-              <label className="flex items-start gap-2.5 p-2.5 bg-white rounded-xl border border-sky-200 cursor-pointer hover:bg-sky-50/50">
+              <label className="flex items-start gap-2.5 p-2.5 bg-white rounded-xl border border-navy-200 cursor-pointer hover:bg-navy-50/50">
                 <input
                   type="checkbox"
                   checked={isPrescriptionRequired}
                   onChange={(e) => setIsPrescriptionRequired(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 text-sky-600 rounded border-slate-300 focus:ring-sky-500"
+                  className="w-4 h-4 mt-0.5 text-navy-600 rounded border-slate-300 focus:ring-navy-500"
                 />
                 <div>
                   <span className="font-bold text-slate-900 block">প্রেসক্রিপশন আবশ্যক (Prescription Only)</span>
@@ -420,7 +420,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     onClick={() => setStorageTemp(t.value)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${
                       storageTemp === t.value
-                        ? 'bg-sky-100 text-sky-800 border-sky-300'
+                        ? 'bg-navy-100 text-navy-800 border-navy-300'
                         : 'bg-white text-slate-600 border-slate-200'
                     }`}
                   >
@@ -435,10 +435,10 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
           <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
             <div className="text-xs font-bold text-slate-900 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <Layers className="w-4 h-4 text-sky-600" />
+                <Layers className="w-4 h-4 text-navy-600" />
                 <span>৩. প্যাকেজিং সাইজ ও একক অনুপাত (Box / Strip / Piece)</span>
               </span>
-              <span className="text-[11px] font-semibold text-sky-700">বেস ইউনিট: পিস (Piece)</span>
+              <span className="text-[11px] font-semibold text-navy-700">বেস ইউনিট: পিস (Piece)</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -452,7 +452,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   required
                   value={piecesPerStrip}
                   onChange={(e) => setPiecesPerStrip(Math.max(1, parseInt(e.target.value) || 1))}
-                  className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 font-mono font-bold text-center focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 font-mono font-bold text-center focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
 
@@ -466,7 +466,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   required
                   value={stripsPerBox}
                   onChange={(e) => setStripsPerBox(Math.max(1, parseInt(e.target.value) || 1))}
-                  className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 font-mono font-bold text-center focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 font-mono font-bold text-center focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
 
@@ -474,7 +474,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
                   প্রতি বক্সে মোট পিস (Pieces/Box)
                 </label>
-                <div className="w-full p-2.5 bg-sky-50 border border-sky-300 rounded-xl text-sky-900 font-mono font-bold text-center text-sm">
+                <div className="w-full p-2.5 bg-navy-50 border border-navy-300 rounded-xl text-navy-900 font-mono font-bold text-center text-sm">
                   {toBengaliNumber(piecesPerBox)} পিস
                 </div>
               </div>
@@ -527,14 +527,14 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
 
               <div className="bg-white p-2.5 rounded-xl border border-slate-200">
                 <label className="block text-[10px] text-slate-500 mb-1 font-semibold">MRP (প্রতি পাতা)</label>
-                <div className="font-mono font-bold text-xs text-sky-800 mt-1">
+                <div className="font-mono font-bold text-xs text-navy-800 mt-1">
                   ৳ {toBengaliNumber(mrpPerStrip.toFixed(2))}
                 </div>
               </div>
 
               <div className="bg-white p-2.5 rounded-xl border border-slate-200">
                 <label className="block text-[10px] text-slate-500 mb-1 font-semibold">MRP (প্রতি বক্স)</label>
-                <div className="font-mono font-bold text-xs text-sky-800 mt-1">
+                <div className="font-mono font-bold text-xs text-navy-800 mt-1">
                   ৳ {toBengaliNumber(mrpPerBox.toFixed(2))}
                 </div>
               </div>
@@ -542,15 +542,15 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
           </div>
 
           {/* Section 5: Optional Initial Stock Batch */}
-          <div className="p-3.5 bg-sky-50/50 rounded-xl border border-sky-200 space-y-2.5">
+          <div className="p-3.5 bg-navy-50/50 rounded-xl border border-navy-200 space-y-2.5">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={includeInitialBatch}
                 onChange={(e) => setIncludeInitialBatch(e.target.checked)}
-                className="w-4 h-4 text-sky-600 rounded border-slate-300 focus:ring-sky-500"
+                className="w-4 h-4 text-navy-600 rounded border-slate-300 focus:ring-navy-500"
               />
-              <span className="font-bold text-sky-950 text-xs">
+              <span className="font-bold text-navy-950 text-xs">
                 সাথে সাথে প্রাথমিক ওপেনিং স্টক ব্যাচ রিসিভ করুন (FEFO Tracking)
               </span>
             </label>
@@ -565,7 +565,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     placeholder="BATCH-01"
                     value={initialBatchNumber}
                     onChange={(e) => setInitialBatchNumber(e.target.value)}
-                    className="w-full p-2 bg-white border border-sky-300 rounded-lg font-mono uppercase text-xs"
+                    className="w-full p-2 bg-white border border-navy-300 rounded-lg font-mono uppercase text-xs"
                   />
                 </div>
                 <div>
@@ -575,7 +575,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     required={includeInitialBatch}
                     value={initialExpiryDate}
                     onChange={(e) => setInitialExpiryDate(e.target.value)}
-                    className="w-full p-2 bg-white border border-sky-300 rounded-lg font-mono text-xs"
+                    className="w-full p-2 bg-white border border-navy-300 rounded-lg font-mono text-xs"
                   />
                 </div>
                 <div>
@@ -585,7 +585,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     min="1"
                     value={initialBoxes}
                     onChange={(e) => setInitialBoxes(Math.max(1, parseInt(e.target.value) || 1))}
-                    className="w-full p-2 bg-white border border-sky-300 rounded-lg font-mono font-bold text-center text-xs"
+                    className="w-full p-2 bg-white border border-navy-300 rounded-lg font-mono font-bold text-center text-xs"
                   />
                 </div>
                 <div>
@@ -594,7 +594,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     type="text"
                     value={initialRack}
                     onChange={(e) => setInitialRack(e.target.value)}
-                    className="w-full p-2 bg-white border border-sky-300 rounded-lg text-xs"
+                    className="w-full p-2 bg-white border border-navy-300 rounded-lg text-xs"
                   />
                 </div>
               </div>
@@ -612,7 +612,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold flex items-center gap-1.5 shadow-sm transition-colors"
+              className="px-5 py-2 rounded-xl bg-navy-600 hover:bg-navy-700 text-white font-bold flex items-center gap-1.5 shadow-sm transition-colors"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>ওষুধ ও প্রোফাইল সংরক্ষণ করুন</span>

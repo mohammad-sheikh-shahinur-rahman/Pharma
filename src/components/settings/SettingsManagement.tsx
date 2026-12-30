@@ -269,7 +269,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
   const handleDownloadLocalSnapshot = () => {
     const backupData = {
       app: 'PharmaPOS Pharmacy Management',
-      version: '2.4.0',
+      version: '1.0.0',
       exported_at: new Date().toISOString(),
       encryption: backupFormData.encryption_enabled ? 'AES-256-GCM-SIMULATED' : 'PLAIN',
       pharmacy_profile: pharmacyProfile,
@@ -347,7 +347,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               সিস্টেম সেটিংস ও অ্যাডমিনিস্ট্রেশন
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 border border-sky-200">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-navy-100 text-navy-800 border border-navy-200">
               ধাপ ১০ (চূড়ান্ত মডিউল)
             </span>
           </div>
@@ -423,7 +423,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
           onClick={() => setActiveTab('rbac')}
           className={`flex items-center gap-2 py-3 px-1 border-b-2 text-sm font-semibold transition-colors shrink-0 ${
             activeTab === 'rbac'
-              ? 'border-sky-600 text-sky-700 font-bold'
+              ? 'border-navy-600 text-navy-700 font-bold'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -438,7 +438,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
           onClick={() => setActiveTab('sms')}
           className={`flex items-center gap-2 py-3 px-1 border-b-2 text-sm font-semibold transition-colors shrink-0 ${
             activeTab === 'sms'
-              ? 'border-sky-600 text-sky-700 font-bold'
+              ? 'border-navy-600 text-navy-700 font-bold'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -453,13 +453,13 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
           onClick={() => setActiveTab('backup')}
           className={`flex items-center gap-2 py-3 px-1 border-b-2 text-sm font-semibold transition-colors shrink-0 ${
             activeTab === 'backup'
-              ? 'border-sky-600 text-sky-700 font-bold'
+              ? 'border-navy-600 text-navy-700 font-bold'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
           <Cloud className="w-4 h-4" />
           <span>গুগল ড্রাইভ অটো-ব্যাকআপ ও সিকিউরিটি</span>
-          <span className="px-1.5 py-0.2 text-[10px] rounded-full bg-sky-100 text-sky-800 font-bold">
+          <span className="px-1.5 py-0.2 text-[10px] rounded-full bg-navy-100 text-navy-800 font-bold">
             AES-256
           </span>
         </button>
@@ -468,7 +468,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
           onClick={() => setActiveTab('profile')}
           className={`flex items-center gap-2 py-3 px-1 border-b-2 text-sm font-semibold transition-colors shrink-0 ${
             activeTab === 'profile'
-              ? 'border-sky-600 text-sky-700 font-bold'
+              ? 'border-navy-600 text-navy-700 font-bold'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -487,7 +487,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-sky-600" />
+                  <ShieldCheck className="w-5 h-5 text-navy-600" />
                   <span>রোল পারমিশন ম্যাট্রিক্স (RBAC Access Matrix)</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -497,7 +497,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
 
               <button
                 onClick={() => setIsAddUserModalOpen(true)}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors self-start sm:self-auto"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-600 hover:bg-navy-700 text-white text-xs font-bold shadow-xs transition-colors self-start sm:self-auto"
               >
                 <Plus className="w-4 h-4" />
                 <span>নতুন ইউজার যোগ করুন</span>
@@ -576,7 +576,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
           {/* User List Table */}
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Users className="w-5 h-5 text-sky-600" />
+              <Users className="w-5 h-5 text-navy-600" />
               <span>নিবন্ধিত ইউজার অ্যাকাউন্ট তালিকা</span>
             </h3>
 
@@ -602,7 +602,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                           <div className="font-bold text-slate-900 flex items-center gap-1.5">
                             <span>{u.name}</span>
                             {isCurrent && (
-                              <span className="px-1.5 py-0.2 text-[9px] bg-sky-100 text-sky-800 rounded font-semibold">
+                              <span className="px-1.5 py-0.2 text-[9px] bg-navy-100 text-navy-800 rounded font-semibold">
                                 বর্তমান ইউজার
                               </span>
                             )}
@@ -667,7 +667,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                     : 'কাস্টম REST গেটওয়ে'}
                 </div>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-navy-50 text-navy-600 flex items-center justify-center font-bold">
                 <Smartphone className="w-5 h-5" />
               </div>
             </div>
@@ -726,7 +726,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
             >
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <MessageSquare className="w-5 h-5 text-sky-600" />
+                  <MessageSquare className="w-5 h-5 text-navy-600" />
                   <span>এসএমএস গেটওয়ে এপিআই সেটিংস</span>
                 </h3>
                 <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
@@ -736,7 +736,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                     onChange={(e) =>
                       setSmsFormData({ ...smsFormData, is_enabled: e.target.checked })
                     }
-                    className="w-4 h-4 rounded text-sky-600 focus:ring-sky-500"
+                    className="w-4 h-4 rounded text-navy-600 focus:ring-navy-500"
                   />
                   <span>গেটওয়ে চালু রাখুন</span>
                 </label>
@@ -775,7 +775,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                       }
                       className={`p-2.5 rounded-xl border text-xs font-semibold text-center transition-all ${
                         smsFormData.provider === p.id
-                          ? 'border-sky-600 bg-sky-50 text-sky-900 font-bold ring-2 ring-sky-500/20'
+                          ? 'border-navy-600 bg-navy-50 text-navy-900 font-bold ring-2 ring-navy-500/20'
                           : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -798,7 +798,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                       setSmsFormData({ ...smsFormData, api_token: e.target.value })
                     }
                     placeholder="যেমন: 29849204918239019283"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 pr-10"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500 pr-10"
                     required
                   />
                   <button
@@ -824,7 +824,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                       setSmsFormData({ ...smsFormData, sender_id: e.target.value })
                     }
                     placeholder="যেমন: PharmaPOS"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                   <span className="text-[10px] text-slate-400">
                     বিটিআরসি অনুমোদিত আলফানিউমেরিক মাস্কিং নাম
@@ -842,7 +842,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                       setSmsFormData({ ...smsFormData, endpoint_url: e.target.value })
                     }
                     placeholder="https://..."
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
               </div>
@@ -866,17 +866,17 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                       due_reminder_template: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 leading-relaxed"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500 leading-relaxed"
                 />
                 <div className="flex flex-wrap gap-1.5 mt-1 text-[11px] text-slate-500">
                   <span className="font-semibold text-slate-600">প্যারামিটার ভেরিয়েবল:</span>
-                  <code className="bg-slate-100 px-1.5 py-0.5 rounded text-sky-800">
+                  <code className="bg-slate-100 px-1.5 py-0.5 rounded text-navy-800">
                     {'{গ্রাহকের_নাম}'}
                   </code>
-                  <code className="bg-slate-100 px-1.5 py-0.5 rounded text-sky-800">
+                  <code className="bg-slate-100 px-1.5 py-0.5 rounded text-navy-800">
                     {'{বকেয়ার_পরিমাণ}'}
                   </code>
-                  <code className="bg-slate-100 px-1.5 py-0.5 rounded text-sky-800">
+                  <code className="bg-slate-100 px-1.5 py-0.5 rounded text-navy-800">
                     {'{ফার্মেসির_নাম}'}
                   </code>
                 </div>
@@ -891,7 +891,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                     onChange={(e) =>
                       setSmsFormData({ ...smsFormData, sale_receipt_sms: e.target.checked })
                     }
-                    className="w-4 h-4 rounded text-sky-600 focus:ring-sky-500"
+                    className="w-4 h-4 rounded text-navy-600 focus:ring-navy-500"
                   />
                   <span>বিক্রয় সমাপ্ত হলে ক্রেতাকে ডিজিটাল ইনভয়েস এসএমএস পাঠান</span>
                 </label>
@@ -899,7 +899,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-xs transition-colors"
+                className="w-full py-2.5 rounded-xl bg-navy-600 hover:bg-navy-700 text-white font-bold text-xs shadow-xs transition-colors"
               >
                 এসএমএস সেটিংস সংরক্ষণ করুন
               </button>
@@ -925,7 +925,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                     value={testPhone}
                     onChange={(e) => setTestPhone(e.target.value)}
                     placeholder="01711223344"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -937,7 +937,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                     rows={3}
                     value={testMessage}
                     onChange={(e) => setTestMessage(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 leading-relaxed"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500 leading-relaxed"
                   />
                 </div>
 
@@ -979,7 +979,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
           {/* SMS Logs History Table */}
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Smartphone className="w-5 h-5 text-sky-600" />
+              <Smartphone className="w-5 h-5 text-navy-600" />
               <span>এসএমএস ট্রানজ্যাকশন ও ডেলিভারি হিস্ট্রি</span>
             </h3>
 
@@ -1058,7 +1058,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
             <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-500 font-medium">গুগল অ্যাকাউন্ট স্ট্যাটাস</span>
-                <Cloud className="w-5 h-5 text-sky-600" />
+                <Cloud className="w-5 h-5 text-navy-600" />
               </div>
               <div className="text-base font-bold text-slate-900 mt-1 flex items-center gap-1.5">
                 <span
@@ -1108,7 +1108,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
             <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Cloud className="w-5 h-5 text-sky-600" />
+                  <Cloud className="w-5 h-5 text-navy-600" />
                   <span>গুগল ড্রাইভ অথেনটিকেশন ও ব্যাকআপ শিডিউল</span>
                 </h3>
               </div>
@@ -1117,7 +1117,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
                   <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                    <Cloud className="w-4 h-4 text-sky-600" />
+                    <Cloud className="w-4 h-4 text-navy-600" />
                     <span>গুগল ড্রাইভ এপিআই (v3) সংযোগ</span>
                   </div>
                   <p className="text-[11px] text-slate-500 leading-relaxed">
@@ -1141,7 +1141,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors shadow-xs shrink-0 flex items-center justify-center gap-2 ${
                     backupFormData.is_google_connected
                       ? 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
-                      : 'bg-sky-600 text-white hover:bg-sky-700'
+                      : 'bg-navy-600 text-white hover:bg-navy-700'
                   }`}
                 >
                   {isGoogleOAuthProcessing ? (
@@ -1177,7 +1177,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                       }}
                       className={`p-3 rounded-xl border text-xs text-left transition-all ${
                         backupFormData.auto_backup_frequency === freq.id
-                          ? 'border-sky-600 bg-sky-50 text-sky-900 font-bold ring-2 ring-sky-500/20'
+                          ? 'border-navy-600 bg-navy-50 text-navy-900 font-bold ring-2 ring-navy-500/20'
                           : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -1187,7 +1187,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                           name="backup_freq"
                           checked={backupFormData.auto_backup_frequency === freq.id}
                           readOnly
-                          className="text-sky-600"
+                          className="text-navy-600"
                         />
                         <span>{freq.label}</span>
                       </div>
@@ -1240,7 +1240,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                   type="button"
                   onClick={handleTriggerDriveBackup}
                   disabled={isBackingUpToDrive}
-                  className="w-full p-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-xs transition-colors flex items-center justify-center gap-2.5 disabled:opacity-60"
+                  className="w-full p-3.5 rounded-xl bg-navy-600 hover:bg-navy-700 text-white font-bold text-xs shadow-xs transition-colors flex items-center justify-center gap-2.5 disabled:opacity-60"
                 >
                   {isBackingUpToDrive ? (
                     <>
@@ -1280,7 +1280,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
           {/* Backup History Table */}
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Database className="w-5 h-5 text-sky-600" />
+              <Database className="w-5 h-5 text-navy-600" />
               <span>ব্যাকআপ স্ন্যাপশট হিস্ট্রি ও স্টোরেজ তালিকা</span>
             </h3>
 
@@ -1300,7 +1300,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                   {backupHistory.map((bk) => (
                     <tr key={bk.id} className="hover:bg-slate-50/50">
                       <td className="p-3 font-mono font-bold text-slate-800 flex items-center gap-1.5">
-                        <FileCheck className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                        <FileCheck className="w-3.5 h-3.5 text-navy-600 shrink-0" />
                         <span>{bk.filename}</span>
                       </td>
                       <td className="p-3 font-mono text-slate-600">
@@ -1310,7 +1310,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                         <span
                           className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                             bk.storage_type === 'GOOGLE_DRIVE'
-                              ? 'bg-sky-100 text-sky-800'
+                              ? 'bg-navy-100 text-navy-800'
                               : 'bg-slate-100 text-slate-700'
                           }`}
                         >
@@ -1355,7 +1355,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
 
           <div>
             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Store className="w-5 h-5 text-sky-600" />
+              <Store className="w-5 h-5 text-navy-600" />
               <span>ফার্মেসির সাধারণ প্রোফাইল ও ইনভয়েস হেডার</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -1374,7 +1374,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                 onChange={(e) =>
                   setProfileFormData({ ...profileFormData, pharmacy_name: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                 required
               />
             </div>
@@ -1389,7 +1389,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                 onChange={(e) =>
                   setProfileFormData({ ...profileFormData, owner_name: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
               />
             </div>
 
@@ -1403,7 +1403,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                 onChange={(e) =>
                   setProfileFormData({ ...profileFormData, drug_license_no: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                 required
               />
             </div>
@@ -1418,7 +1418,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                 onChange={(e) =>
                   setProfileFormData({ ...profileFormData, trade_license_no: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
               />
             </div>
 
@@ -1432,7 +1432,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                 onChange={(e) =>
                   setProfileFormData({ ...profileFormData, address: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
               />
             </div>
 
@@ -1446,7 +1446,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                 onChange={(e) =>
                   setProfileFormData({ ...profileFormData, phone: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
               />
             </div>
 
@@ -1464,7 +1464,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                     onChange={() =>
                       setProfileFormData({ ...profileFormData, printer_paper_width: '80mm' })
                     }
-                    className="text-sky-600"
+                    className="text-navy-600"
                   />
                   <span>৮০ মিমি (80mm - ৩ ইঞ্চি স্ট্যান্ডার্ড)</span>
                 </label>
@@ -1477,7 +1477,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                     onChange={() =>
                       setProfileFormData({ ...profileFormData, printer_paper_width: '58mm' })
                     }
-                    className="text-sky-600"
+                    className="text-navy-600"
                   />
                   <span>৫৮ মিমি (58mm - ২ ইঞ্চি পস)</span>
                 </label>
@@ -1490,7 +1490,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
               <button
                 type="button"
                 onClick={onRerunOnboarding}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-navy-700 bg-navy-50 hover:bg-navy-100 border border-navy-200 transition-colors"
                 title="ফার্মেসির প্রথমবার অনবোর্ডিং সেটআপ উইজার্ড পুনরায় পরীক্ষা করুন"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -1500,7 +1500,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
 
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-xs transition-colors"
+              className="px-6 py-2.5 rounded-xl bg-navy-600 hover:bg-navy-700 text-white font-bold text-xs shadow-xs transition-colors"
             >
               প্রোফাইল পরিবর্তন সংরক্ষণ করুন
             </button>
@@ -1514,7 +1514,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Users className="w-5 h-5 text-sky-600" />
+                <Users className="w-5 h-5 text-navy-600" />
                 <span>নতুন ইউজার নিবন্ধন</span>
               </h3>
               <button
@@ -1535,7 +1535,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                   value={newUserName}
                   onChange={(e) => setNewUserName(e.target.value)}
                   placeholder="যেমন: সাব্বির রহমান"
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   required
                 />
               </div>
@@ -1549,7 +1549,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                   value={newUserUsername}
                   onChange={(e) => setNewUserUsername(e.target.value)}
                   placeholder="sabbir_pos"
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   required
                 />
               </div>
@@ -1561,7 +1561,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                 <select
                   value={newUserRole}
                   onChange={(e) => setNewUserRole(e.target.value as UserRole)}
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                 >
                   <option value="CASHIER">ক্যাশিয়ার (সীমিত এক্সেস - লাভ/ক্রয়মূল্য ছাড়া)</option>
                   <option value="SUPER_ADMIN">সুপার এডমিন (সম্পূর্ণ এক্সেস)</option>
@@ -1577,7 +1577,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                   value={newUserPhone}
                   onChange={(e) => setNewUserPhone(e.target.value)}
                   placeholder="017xxxxxxxx"
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
 
@@ -1591,7 +1591,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                   value={newUserPin}
                   onChange={(e) => setNewUserPin(e.target.value)}
                   placeholder="যেমন: 1234"
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
 
@@ -1605,7 +1605,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-xs"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-navy-600 hover:bg-navy-700 text-white shadow-xs"
                 >
                   ইউজার সংরক্ষণ করুন
                 </button>

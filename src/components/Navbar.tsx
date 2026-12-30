@@ -21,7 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 h-16">
         {/* Zone 1: Brand Wordmark */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center font-bold text-base shadow-xs">
+          <div className="w-8 h-8 rounded-lg bg-navy-600 text-white flex items-center justify-center font-bold text-base shadow-xs">
             ফ
           </div>
           <div className="flex flex-col">
@@ -29,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
               ফার্মাপিওএস <span className="text-xs font-normal text-slate-400 font-sans">PharmaPOS</span>
             </span>
             <span className="text-[10px] text-slate-500 font-medium">
-              সহজ ফার্মেসি সফটওয়্যার
+              Pharmacy • POS • Possibilities
             </span>
           </div>
         </div>
@@ -40,14 +40,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
             onClick={() => setActiveTab('pos')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-colors shrink-0 ${
               activeTab === 'pos'
-                ? 'bg-sky-100/70 text-sky-800 font-bold'
+                ? 'bg-navy-100/70 text-navy-800 font-bold'
                 : 'hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
-            <ShoppingCart className="w-4 h-4 text-sky-600" />
+            <ShoppingCart className="w-4 h-4 text-navy-600" />
             <span>ক্যাশ কাউন্টার</span>
             {cartCount > 0 && (
-              <span className="ml-1 px-1.5 py-0.2 text-xs rounded-full bg-sky-600 text-white font-bold font-mono">
+              <span className="ml-1 px-1.5 py-0.2 text-xs rounded-full bg-navy-600 text-white font-bold font-mono">
                 {toBengaliNumber(cartCount)}
               </span>
             )}
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
             onClick={() => setActiveTab('inventory')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-colors shrink-0 ${
               activeTab === 'inventory'
-                ? 'bg-sky-100/70 text-sky-800 font-bold'
+                ? 'bg-navy-100/70 text-navy-800 font-bold'
                 : 'hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
             onClick={() => setActiveTab('dgda')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-colors shrink-0 ${
               activeTab === 'dgda'
-                ? 'bg-sky-100/70 text-sky-800 font-bold'
+                ? 'bg-navy-100/70 text-navy-800 font-bold'
                 : 'hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -81,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
             onClick={() => setActiveTab('lan_crdt')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-colors shrink-0 ${
               activeTab === 'lan_crdt'
-                ? 'bg-sky-100/70 text-sky-800 font-bold'
+                ? 'bg-navy-100/70 text-navy-800 font-bold'
                 : 'hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
             onClick={() => setActiveTab('docs')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-colors shrink-0 ${
               activeTab === 'docs'
-                ? 'bg-sky-100/70 text-sky-800 font-bold'
+                ? 'bg-navy-100/70 text-navy-800 font-bold'
                 : 'hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
 
           <button
             onClick={() => setActiveTab('pos')}
-            className="px-3.5 py-1.5 text-xs font-bold text-white bg-sky-600 rounded-lg hover:bg-sky-700 transition-colors shadow-xs"
+            className="px-3.5 py-1.5 text-xs font-bold text-white bg-navy-600 rounded-lg hover:bg-navy-700 transition-colors shadow-xs"
           >
             নতুন বিক্রয়
           </button>
@@ -122,31 +122,31 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
       <div className="md:hidden grid grid-cols-5 border-t border-slate-200 bg-slate-50/90 text-center text-xs py-1.5 px-2 gap-1 font-bangla">
         <button
           onClick={() => setActiveTab('pos')}
-          className={`py-1 rounded ${activeTab === 'pos' ? 'bg-sky-600 text-white font-bold' : 'text-slate-600'}`}
+          className={`py-1 rounded ${activeTab === 'pos' ? 'bg-navy-600 text-white font-bold' : 'text-slate-600'}`}
         >
           কাউন্টার
         </button>
         <button
           onClick={() => setActiveTab('inventory')}
-          className={`py-1 rounded ${activeTab === 'inventory' ? 'bg-sky-600 text-white font-bold' : 'text-slate-600'}`}
+          className={`py-1 rounded ${activeTab === 'inventory' ? 'bg-navy-600 text-white font-bold' : 'text-slate-600'}`}
         >
           স্টক
         </button>
         <button
           onClick={() => setActiveTab('dgda')}
-          className={`py-1 rounded ${activeTab === 'dgda' ? 'bg-sky-600 text-white font-bold' : 'text-slate-600'}`}
+          className={`py-1 rounded ${activeTab === 'dgda' ? 'bg-navy-600 text-white font-bold' : 'text-slate-600'}`}
         >
           রেজিস্টার
         </button>
         <button
           onClick={() => setActiveTab('lan_crdt')}
-          className={`py-1 rounded ${activeTab === 'lan_crdt' ? 'bg-sky-600 text-white font-bold' : 'text-slate-600'}`}
+          className={`py-1 rounded ${activeTab === 'lan_crdt' ? 'bg-navy-600 text-white font-bold' : 'text-slate-600'}`}
         >
           মোবাইল
         </button>
         <button
           onClick={() => setActiveTab('docs')}
-          className={`py-1 rounded ${activeTab === 'docs' ? 'bg-sky-600 text-white font-bold' : 'text-slate-600'}`}
+          className={`py-1 rounded ${activeTab === 'docs' ? 'bg-navy-600 text-white font-bold' : 'text-slate-600'}`}
         >
           কোড
         </button>

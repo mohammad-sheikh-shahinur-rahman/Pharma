@@ -192,7 +192,7 @@ export const ZReportPrintModal: React.FC<ZReportPrintModalProps> = ({
                 <span>প্রত্যাশিত ড্রয়ার ক্যাশ:</span>
                 <span className="font-mono">৳ {toBengaliNumber(closing.expected_cash.toFixed(2))}</span>
               </div>
-              <div className="flex justify-between text-[12px] font-bold text-sky-800">
+              <div className="flex justify-between text-[12px] font-bold text-navy-800">
                 <span>প্রকৃত গণনাকৃত ক্যাশ:</span>
                 <span className="font-mono">৳ {toBengaliNumber(closing.actual_cash.toFixed(2))}</span>
               </div>
@@ -261,7 +261,7 @@ export const ZReportPrintModal: React.FC<ZReportPrintModalProps> = ({
             </button>
             <button
               onClick={handlePrint}
-              className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5"
             >
               <Printer className="w-4 h-4" />
               <span>Z-রিপোর্ট প্রিন্ট করুন</span>

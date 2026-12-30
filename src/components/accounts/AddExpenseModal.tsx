@@ -73,9 +73,9 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
     <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 font-bangla">
       <div className="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-sky-50/50">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-navy-50/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-navy-600 text-white flex items-center justify-center shadow-xs">
               <Receipt className="w-5 h-5" />
             </div>
             <div>
@@ -111,7 +111,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
                 const opt = CATEGORY_OPTIONS.find((c) => c.value === e.target.value);
                 if (opt && !title) setTitle(opt.label);
               }}
-              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
             >
               {CATEGORY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -130,7 +130,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
               placeholder="উদা: বিকেলের চা-নাস্তা / রিকশা ভাড়া / প্রিন্টার পেপার"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
             />
           </div>
 
@@ -148,7 +148,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
                   placeholder="০.০০"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value ? parseFloat(e.target.value) : '')}
-                  className="w-full pl-8 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                  className="w-full pl-8 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
                 />
               </div>
             </div>
@@ -165,7 +165,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
                   if (m !== 'CASH') setIsPaidFromDrawer(false);
                   else setIsPaidFromDrawer(true);
                 }}
-                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
               >
                 <option value="CASH">ক্যাশ (নগদ)</option>
                 <option value="BKASH">বিকাশ (bKash)</option>
@@ -190,7 +190,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
                 type="checkbox"
                 checked={isPaidFromDrawer}
                 onChange={(e) => setIsPaidFromDrawer(e.target.checked)}
-                className="w-4 h-4 text-sky-600 rounded-sm border-slate-300 focus:ring-sky-500 cursor-pointer"
+                className="w-4 h-4 text-navy-600 rounded-sm border-slate-300 focus:ring-navy-500 cursor-pointer"
               />
             </div>
           )}
@@ -202,7 +202,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
                 type="text"
                 value={recordedBy}
                 onChange={(e) => setRecordedBy(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
               />
             </div>
             <div>
@@ -212,7 +212,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
                 placeholder="রসিদ নম্বর বা মন্তব্য"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
               />
             </div>
           </div>
@@ -228,11 +228,11 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl font-bold shadow-xs transition-colors flex items-center gap-1.5"
+              className="px-5 py-2 bg-navy-600 hover:bg-navy-700 text-white rounded-xl font-bold shadow-xs transition-colors flex items-center gap-1.5"
             >
               <span>খরচ সংরক্ষণ করুন</span>
               {amount && Number(amount) > 0 && (
-                <span className="font-mono text-sky-100">
+                <span className="font-mono text-navy-100">
                   (৳ {toBengaliNumber(Number(amount).toFixed(0))})
                 </span>
               )}

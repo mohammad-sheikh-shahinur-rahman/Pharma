@@ -92,7 +92,7 @@ export const LanServerDashboard: React.FC<{ onOpenMobileView?: () => void }> = (
         <button
           onClick={handleTriggerManualSync}
           disabled={isSyncing}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold shadow-xs transition-colors"
+          className="flex items-center gap-1.5 px-3.5 py-2 bg-navy-600 hover:bg-navy-700 text-white rounded-lg text-xs font-bold shadow-xs transition-colors"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
           <span>{isSyncing ? 'সিঙ্ক হচ্ছে...' : 'সব ডিভাইস সিঙ্ক করুন'}</span>
@@ -103,7 +103,7 @@ export const LanServerDashboard: React.FC<{ onOpenMobileView?: () => void }> = (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Mobile QR Pairing (5 Cols) */}
         <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 flex flex-col items-center text-center shadow-xs">
-          <div className="w-10 h-10 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center mb-2">
+          <div className="w-10 h-10 rounded-lg bg-navy-50 text-navy-700 flex items-center justify-center mb-2">
             <QrCode className="w-5 h-5" />
           </div>
           <h3 className="text-sm font-bold text-slate-900">মোবাইল সংযোগ QR কোড</h3>
@@ -176,7 +176,7 @@ export const LanServerDashboard: React.FC<{ onOpenMobileView?: () => void }> = (
           {onOpenMobileView && (
             <button
               onClick={onOpenMobileView}
-              className="mt-3 w-full py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold transition-colors shadow-xs flex items-center justify-center gap-1.5"
+              className="mt-3 w-full py-2 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs font-bold transition-colors shadow-xs flex items-center justify-center gap-1.5"
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span>মোবাইল কাউন্টার প্রিভিউ টেস্ট করুন</span>
@@ -202,7 +202,7 @@ export const LanServerDashboard: React.FC<{ onOpenMobileView?: () => void }> = (
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700">
                       {node.deviceType === 'Desktop' ? (
-                        <Monitor className="w-4 h-4 text-sky-600" />
+                        <Monitor className="w-4 h-4 text-navy-600" />
                       ) : (
                         <Smartphone className="w-4 h-4 text-emerald-600" />
                       )}
@@ -231,7 +231,7 @@ export const LanServerDashboard: React.FC<{ onOpenMobileView?: () => void }> = (
           {/* Sync Activity */}
           <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
             <h3 className="text-xs font-bold text-slate-900 mb-2.5 flex items-center gap-1.5">
-              <ArrowRightLeft className="w-4 h-4 text-sky-600" />
+              <ArrowRightLeft className="w-4 h-4 text-navy-600" />
               <span>সাম্প্রতিক ডাটা আদান-প্রদান</span>
             </h3>
 

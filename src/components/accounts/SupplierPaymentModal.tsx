@@ -48,9 +48,9 @@ export const SupplierPaymentModal: React.FC<SupplierPaymentModalProps> = ({
     <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 font-bangla">
       <div className="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-sky-50/50">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-navy-50/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-navy-600 text-white flex items-center justify-center shadow-xs">
               <Building2 className="w-5 h-5" />
             </div>
             <div>
@@ -117,7 +117,7 @@ export const SupplierPaymentModal: React.FC<SupplierPaymentModalProps> = ({
               <button
                 type="button"
                 onClick={() => setAmount(bill.due_amount)}
-                className="text-[11px] text-sky-600 hover:text-sky-800 font-bold underline"
+                className="text-[11px] text-navy-600 hover:text-navy-800 font-bold underline"
               >
                 সম্পূর্ণ বকেয়া (৳ {toBengaliNumber(bill.due_amount.toFixed(0))}) নির্বাচন করুন
               </button>
@@ -132,7 +132,7 @@ export const SupplierPaymentModal: React.FC<SupplierPaymentModalProps> = ({
                 placeholder="০.০০"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value ? parseFloat(e.target.value) : '')}
-                className="w-full pl-8 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                className="w-full pl-8 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 font-mono font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
               />
             </div>
           </div>
@@ -153,7 +153,7 @@ export const SupplierPaymentModal: React.FC<SupplierPaymentModalProps> = ({
                   onClick={() => setMethod(m.id as any)}
                   className={`p-2 rounded-lg border text-center font-medium transition-all ${
                     method === m.id
-                      ? 'bg-sky-50 border-sky-500 text-sky-800 font-bold'
+                      ? 'bg-navy-50 border-navy-500 text-navy-800 font-bold'
                       : 'border-slate-200 hover:bg-slate-50 text-slate-700'
                   }`}
                 >
@@ -172,7 +172,7 @@ export const SupplierPaymentModal: React.FC<SupplierPaymentModalProps> = ({
               placeholder="উদা: চেক নং ৪৪৯১০ অথবা পে-স্লিপ নম্বর"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
             />
           </div>
 

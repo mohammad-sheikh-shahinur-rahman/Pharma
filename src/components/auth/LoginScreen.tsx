@@ -89,13 +89,16 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               className="inline-block w-16 h-16 rounded-2xl object-contain bg-white border border-slate-200 p-1.5 shadow-xs mb-1"
             />
           ) : (
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-600 text-white font-bold text-2xl shadow-sm mb-1">
-              {pharmacyProfile.pharmacy_name ? pharmacyProfile.pharmacy_name.charAt(0) : 'ব'}
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-600 text-white font-bold text-2xl shadow-sm mb-1">
+              {pharmacyProfile.pharmacy_name ? pharmacyProfile.pharmacy_name.charAt(0) : 'ফ'}
             </div>
           )}
           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             ফার্মাপিওএস
           </h1>
+          <p className="text-[11px] font-semibold tracking-wide text-navy-700">
+            Pharmacy • POS • Possibilities
+          </p>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
             <WifiOff className="w-3.5 h-3.5 text-emerald-600" />
             <span>১০০% অফলাইন সিস্টেম সচল</span>
@@ -112,7 +115,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 className="w-9 h-9 rounded-xl object-contain bg-white border border-slate-200 p-0.5 shrink-0"
               />
             ) : (
-              <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-xl bg-navy-50 text-navy-700 flex items-center justify-center font-bold">
                 <Store className="w-5 h-5" />
               </div>
             )}
@@ -126,7 +129,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             </div>
           </div>
           <span className="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-bold">
-            সংস্করণ ২.৪
+            সংস্করণ ১.০
           </span>
         </div>
 
@@ -165,7 +168,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       }}
                       className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-xs transition-all ${
                         isSelected
-                          ? 'border-sky-600 bg-sky-50 text-sky-900 font-bold ring-2 ring-sky-500/20'
+                          ? 'border-navy-600 bg-navy-50 text-navy-900 font-bold ring-2 ring-navy-500/20'
                           : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -211,7 +214,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={enteredPinOrPassword}
                   onChange={(e) => setEnteredPinOrPassword(e.target.value)}
                   placeholder="পিন লিখুন (যেমন: 1234)"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-center tracking-widest text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 pr-10 text-sm"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-center tracking-widest text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500 pr-10 text-sm"
                   autoFocus
                 />
                 <button
@@ -248,7 +251,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-xs transition-colors"
+              className="w-full py-2.5 rounded-xl bg-navy-600 hover:bg-navy-700 text-white font-bold text-xs shadow-xs transition-colors"
             >
               সফটওয়্যারে প্রবেশ করুন
             </button>
@@ -259,7 +262,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             <button
               type="button"
               onClick={onRerunOnboarding}
-              className="text-xs text-sky-700 hover:text-sky-800 font-semibold inline-flex items-center gap-1.5"
+              className="text-xs text-navy-700 hover:text-navy-800 font-semibold inline-flex items-center gap-1.5"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>প্রথমবারের অনবোর্ডিং সেটআপ উইজার্ড পুনরায় দেখুন</span>

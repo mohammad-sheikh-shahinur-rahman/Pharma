@@ -178,14 +178,14 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
       <div className="sm:mx-auto sm:w-full sm:max-w-2xl my-auto">
         {/* Brand Header */}
         <div className="text-center space-y-2 mb-6">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-600 text-white font-bold text-2xl shadow-xs mb-1">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-600 text-white font-bold text-2xl shadow-xs mb-1">
             ফ
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             ফার্মাপিওএস
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-md mx-auto">
-            ফার্মেসি ব্যবস্থাপনা সফটওয়্যার · প্রাথমিক অনবোর্ডিং নির্দেশিকা
+            Pharmacy • POS • Possibilities · প্রাথমিক অনবোর্ডিং নির্দেশিকা
           </p>
         </div>
 
@@ -195,7 +195,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
             <div
               className={`flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all ${
                 currentStep === 1
-                  ? 'bg-sky-50 text-sky-800 border border-sky-200'
+                  ? 'bg-navy-50 text-navy-800 border border-navy-200'
                   : currentStep > 1
                   ? 'text-emerald-700 bg-emerald-50/60'
                   : 'text-slate-400'
@@ -204,7 +204,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
               {currentStep > 1 ? (
                 <Check className="w-4 h-4 text-emerald-600" />
               ) : (
-                <span className="w-5 h-5 rounded-full bg-sky-600 text-white text-[11px] flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-navy-600 text-white text-[11px] flex items-center justify-center">
                   ১
                 </span>
               )}
@@ -214,7 +214,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
             <div
               className={`flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all ${
                 currentStep === 2
-                  ? 'bg-sky-50 text-sky-800 border border-sky-200'
+                  ? 'bg-navy-50 text-navy-800 border border-navy-200'
                   : currentStep > 2
                   ? 'text-emerald-700 bg-emerald-50/60'
                   : 'text-slate-400'
@@ -225,7 +225,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
               ) : (
                 <span
                   className={`w-5 h-5 rounded-full text-[11px] flex items-center justify-center ${
-                    currentStep === 2 ? 'bg-sky-600 text-white' : 'bg-slate-200 text-slate-600'
+                    currentStep === 2 ? 'bg-navy-600 text-white' : 'bg-slate-200 text-slate-600'
                   }`}
                 >
                   ২
@@ -270,7 +270,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
             <form onSubmit={handleProceedToStep2} className="space-y-4">
               <div>
                 <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Store className="w-5 h-5 text-sky-600" />
+                  <Store className="w-5 h-5 text-navy-600" />
                   <span>ফার্মেসির বিবরণ ও লোগো</span>
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -317,7 +317,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                         htmlFor="pharmacy-logo-input"
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-2xs"
                       >
-                        <Upload className="w-3.5 h-3.5 text-sky-600" />
+                        <Upload className="w-3.5 h-3.5 text-navy-600" />
                         <span>{pharmacyLogo ? 'লোগো পরিবর্তন করুন' : 'লোগো আপলোড করুন'}</span>
                       </label>
 
@@ -350,7 +350,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={pharmacyName}
                     onChange={(e) => setPharmacyName(e.target.value)}
                     placeholder="যেমন: জনতা মডেল ফার্মেসি"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -364,7 +364,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={ownerName}
                     onChange={(e) => setOwnerName(e.target.value)}
                     placeholder="যেমন: মো. সাব্বির হোসেন"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -377,7 +377,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={drugLicenseNo}
                     onChange={(e) => setDrugLicenseNo(e.target.value)}
                     placeholder="যেমন: DL-DHK-2026-8819"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -391,7 +391,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="হাউস #১২, রোড #৪, ধানমন্ডি, ঢাকা"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -404,7 +404,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={pharmacyPhone}
                     onChange={(e) => setPharmacyPhone(e.target.value)}
                     placeholder="01711223344"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -419,7 +419,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                       onClick={() => setPrinterPaperWidth('80mm')}
                       className={`py-2 px-2.5 rounded-xl border text-xs font-semibold text-center transition-all ${
                         printerPaperWidth === '80mm'
-                          ? 'border-sky-600 bg-sky-50 text-sky-800 font-bold ring-2 ring-sky-500/20'
+                          ? 'border-navy-600 bg-navy-50 text-navy-800 font-bold ring-2 ring-navy-500/20'
                           : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -430,7 +430,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                       onClick={() => setPrinterPaperWidth('58mm')}
                       className={`py-2 px-2.5 rounded-xl border text-xs font-semibold text-center transition-all ${
                         printerPaperWidth === '58mm'
-                          ? 'border-sky-600 bg-sky-50 text-sky-800 font-bold ring-2 ring-sky-500/20'
+                          ? 'border-navy-600 bg-navy-50 text-navy-800 font-bold ring-2 ring-navy-500/20'
                           : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -453,7 +453,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
 
                 <button
                   type="submit"
-                  className="flex items-center gap-2 px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+                  className="flex items-center gap-2 px-6 py-2.5 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
                 >
                   <span>পরবর্তী ধাপ</span>
                   <ArrowRight className="w-4 h-4" />
@@ -487,7 +487,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={adminName}
                     onChange={(e) => setAdminName(e.target.value)}
                     placeholder="ফার্মাসিস্ট সাব্বির হোসেন"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -501,7 +501,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={adminUsername}
                     onChange={(e) => setAdminUsername(e.target.value)}
                     placeholder="admin"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -516,7 +516,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                       value={adminPassword}
                       onChange={(e) => setAdminPassword(e.target.value)}
                       placeholder="কমপক্ষে ৬ অক্ষর"
-                      className="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      className="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                       required
                     />
                     <button
@@ -538,7 +538,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="পুনরায় পাসওয়ার্ড দিন"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -553,7 +553,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={adminPin}
                     onChange={(e) => setAdminPin(e.target.value)}
                     placeholder="যেমন: 1234"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                   <span className="text-[10px] text-slate-400">
@@ -570,7 +570,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     value={adminPhone}
                     onChange={(e) => setAdminPhone(e.target.value)}
                     placeholder="01711223344"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
               </div>
@@ -596,7 +596,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="flex items-center gap-2 px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors disabled:opacity-60"
+                  className="flex items-center gap-2 px-6 py-2.5 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors disabled:opacity-60"
                 >
                   {isSaving ? (
                     <>
@@ -670,14 +670,14 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
 
                 <div className="flex justify-between py-1">
                   <span className="text-slate-500">ডেটাবেজ স্টোরেজ:</span>
-                  <span className="font-bold text-sky-800">১০০% অফলাইন লোকাল SQLite সচল</span>
+                  <span className="font-bold text-navy-800">১০০% অফলাইন লোকাল SQLite সচল</span>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={handleFinalLaunch}
-                className="w-full sm:w-auto px-8 py-3 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
+                className="w-full sm:w-auto px-8 py-3 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
               >
                 <span>সফটওয়্যার চালু করুন</span>
                 <ArrowRight className="w-4 h-4" />

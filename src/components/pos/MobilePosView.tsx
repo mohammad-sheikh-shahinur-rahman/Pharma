@@ -197,19 +197,19 @@ export const MobilePosView: React.FC<MobilePosViewProps> = ({
   return (
     <div className="max-w-md mx-auto min-h-screen bg-slate-50 flex flex-col font-bangla border-x border-slate-200 shadow-xl select-none">
       {/* Mobile Top Bar */}
-      <header className="bg-sky-600 text-white p-3.5 sticky top-0 z-20 flex items-center justify-between shadow-xs">
+      <header className="bg-navy-600 text-white p-3.5 sticky top-0 z-20 flex items-center justify-between shadow-xs">
         <div className="flex items-center gap-2">
           {onExitMobileView && (
             <button
               onClick={onExitMobileView}
-              className="p-1 hover:bg-sky-700 rounded-lg transition-colors text-sky-100 hover:text-white"
+              className="p-1 hover:bg-navy-700 rounded-lg transition-colors text-navy-100 hover:text-white"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
           )}
           <div>
             <h1 className="text-sm font-bold leading-tight">ফার্মাপিওএস মোবাইল কাউন্টার</h1>
-            <div className="flex items-center gap-1.5 text-[10px] text-sky-100">
+            <div className="flex items-center gap-1.5 text-[10px] text-navy-100">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               <span>ওয়াইফাই সিঙ্ক: 192.168.1.100 (সক্রিয়)</span>
             </div>
@@ -219,7 +219,7 @@ export const MobilePosView: React.FC<MobilePosViewProps> = ({
         <button
           onClick={simulateBarcodeScan}
           disabled={isScanning}
-          className="flex items-center gap-1 px-2.5 py-1.5 bg-sky-700 hover:bg-sky-800 text-white rounded-lg text-xs font-semibold"
+          className="flex items-center gap-1 px-2.5 py-1.5 bg-navy-700 hover:bg-navy-800 text-white rounded-lg text-xs font-semibold"
         >
           <Barcode className="w-3.5 h-3.5" />
           <span>{isScanning ? 'স্ক্যান হচ্ছে...' : 'ক্যামেরা স্ক্যান'}</span>
@@ -243,7 +243,7 @@ export const MobilePosView: React.FC<MobilePosViewProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="ওষুধ খুঁজুন..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 font-sans"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-500 font-sans"
           />
         </div>
       </div>
@@ -275,7 +275,7 @@ export const MobilePosView: React.FC<MobilePosViewProps> = ({
               <div className="flex items-center gap-1 shrink-0">
                 <button
                   onClick={() => addToCart(prod, 'strip', 1)}
-                  className="px-2.5 py-1.5 bg-sky-600 text-white font-bold rounded-lg text-xs shadow-xs active:scale-95 transition-transform"
+                  className="px-2.5 py-1.5 bg-navy-600 text-white font-bold rounded-lg text-xs shadow-xs active:scale-95 transition-transform"
                 >
                   +পাতা
                 </button>
@@ -377,20 +377,20 @@ export const MobilePosView: React.FC<MobilePosViewProps> = ({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="ক্রেতার নাম (ঐচ্ছিক)..."
-                  className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-sky-500 font-bangla"
+                  className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-500 font-bangla"
                 />
                 <input
                   type="text"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="মোবাইল (ঐচ্ছিক)..."
-                  className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-sky-500 font-mono"
+                  className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-500 font-mono"
                 />
               </div>
 
               <div className="flex justify-between text-sm font-bold text-slate-900">
                 <span>সর্বমোট বিল:</span>
-                <span className="font-mono text-base text-sky-800">
+                <span className="font-mono text-base text-navy-800">
                   ৳ {toBengaliNumber(totalBill.toFixed(2))}
                 </span>
               </div>

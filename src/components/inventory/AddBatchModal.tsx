@@ -153,7 +153,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-200">
+            <div className="w-9 h-9 rounded-xl bg-navy-50 text-navy-700 flex items-center justify-center border border-navy-200">
               <PackagePlus className="w-5 h-5" />
             </div>
             <div>
@@ -196,7 +196,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
                   setCustomCostPerPiece(p.cost_per_piece);
                 }
               }}
-              className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-sans focus:outline-none focus:ring-2 focus:ring-navy-500"
             >
               {products.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -219,13 +219,13 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
           </div>
 
           {/* Quantity & Dynamic Unit Conversion Box */}
-          <div className="p-3.5 bg-sky-50/60 rounded-xl border border-sky-200 space-y-2.5">
+          <div className="p-3.5 bg-navy-50/60 rounded-xl border border-navy-200 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-sky-900 flex items-center gap-1.5">
-                <Layers className="w-4 h-4 text-sky-600" />
+              <span className="font-bold text-navy-900 flex items-center gap-1.5">
+                <Layers className="w-4 h-4 text-navy-600" />
                 স্টকের পরিমাণ ও একক নির্বাচন (Dynamic Unit Conversion)
               </span>
-              <span className="text-[10px] text-sky-600 font-medium">বেস একক: পিস (Piece)</span>
+              <span className="text-[10px] text-navy-600 font-medium">বেস একক: পিস (Piece)</span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -238,7 +238,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
                   required
                   value={inputQuantity}
                   onChange={(e) => setInputQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-                  className="w-full p-2 bg-white border border-sky-300 rounded-lg text-slate-900 font-mono font-bold text-center text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2 bg-white border border-navy-300 rounded-lg text-slate-900 font-mono font-bold text-center text-sm focus:outline-none focus:ring-2 focus:ring-navy-500"
                 />
               </div>
 
@@ -247,7 +247,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
                 <select
                   value={inputUnit}
                   onChange={(e) => setInputUnit(e.target.value as UnitType)}
-                  className="w-full p-2 bg-white border border-sky-300 rounded-lg text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2 bg-white border border-navy-300 rounded-lg text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-navy-500"
                 >
                   <option value="box">বক্স (Box - {currentProduct?.pieces_per_box || 100} পিস)</option>
                   <option value="strip">পাতা (Strip - {currentProduct?.pieces_per_strip || 10} পিস)</option>
@@ -257,10 +257,10 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
             </div>
 
             {/* Live calculation banner */}
-            <div className="bg-white p-2.5 rounded-lg border border-sky-200 flex items-center justify-between">
+            <div className="bg-white p-2.5 rounded-lg border border-navy-200 flex items-center justify-between">
               <div>
                 <div className="text-[10px] text-slate-400">স্বয়ংক্রিয় রূপান্তর ফলাফল:</div>
-                <div className="text-xs font-bold text-sky-950 mt-0.5">
+                <div className="text-xs font-bold text-navy-950 mt-0.5">
                   {unitBreakdownText}
                 </div>
               </div>
@@ -286,7 +286,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
                 value={batchNumber}
                 onChange={(e) => setBatchNumber(e.target.value)}
                 placeholder="যেমন: BATCH-2026-X"
-                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-mono uppercase focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-mono uppercase focus:outline-none focus:ring-2 focus:ring-navy-500"
               />
               <span className="text-[10px] text-slate-400 mt-0.5 block">কোম্পানির প্রস্তুতকৃত ব্যাচ নম্বর</span>
             </div>
@@ -302,7 +302,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
                 required
                 value={expiryDate}
                 onChange={(e) => setExpiryDate(e.target.value)}
-                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-navy-500"
               />
               {expiryAnalysis && (
                 <div className="mt-1 flex items-center gap-1 text-[11px]">
@@ -326,7 +326,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
                 value={rackLocation}
                 onChange={(e) => setRackLocation(e.target.value)}
                 placeholder="যেমন: র্যাক A-02 অথবা ফ্রিজ-১"
-                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-500"
               />
             </div>
 
@@ -341,7 +341,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
                 value={supplierInvoiceNo}
                 onChange={(e) => setSupplierInvoiceNo(e.target.value)}
                 placeholder="যেমন: CH-8902"
-                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-navy-500"
               />
             </div>
           </div>
@@ -390,7 +390,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
           {/* CRDT backend indicator */}
           <div className="flex items-center justify-between text-[10px] text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
             <span className="flex items-center gap-1.5 text-slate-600">
-              <Cpu className="w-3 h-3 text-sky-600" />
+              <Cpu className="w-3 h-3 text-navy-600" />
               <span>CRDT SQLite Engine: HLC সিঙ্ক রেডি</span>
             </span>
             <span className="font-mono text-slate-500">Node: DESKTOP_MAIN</span>
@@ -407,7 +407,7 @@ export const AddBatchModal: React.FC<AddBatchModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold flex items-center gap-1.5 shadow-sm transition-colors"
+              className="px-5 py-2 rounded-xl bg-navy-600 hover:bg-navy-700 text-white font-bold flex items-center gap-1.5 shadow-sm transition-colors"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>স্টকে যুক্ত করুন ({toBengaliNumber(calculatedPieces)} পিস)</span>

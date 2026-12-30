@@ -417,7 +417,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
           {/* Search Box */}
           <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs flex flex-col gap-2.5">
             <div className="flex items-center justify-between text-[11px] text-slate-500 pb-0.5">
-              <div className="flex items-center gap-1.5 font-medium text-sky-800">
+              <div className="flex items-center gap-1.5 font-medium text-navy-800">
                 <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                 <span>SQLite FTS5 Trigram সার্চ ইঞ্জিন সক্রিয় (&lt;১ms)</span>
               </div>
@@ -438,7 +438,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                 }}
                 onKeyDown={handleSearchKeyDown}
                 placeholder="ওষুধের নাম লিখুন অথবা বারকোড স্ক্যান করুন..."
-                className="w-full pl-9 pr-14 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all font-sans"
+                className="w-full pl-9 pr-14 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-500 focus:bg-white transition-all font-sans"
                 autoFocus
               />
               <span className="absolute right-2.5 top-2.5 text-[11px] font-mono px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">
@@ -459,7 +459,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                   onClick={() => setSelectedCategory(tab.id)}
                   className={`px-3 py-1 rounded-md transition-colors font-medium ${
                     selectedCategory === tab.id
-                      ? 'bg-sky-600 text-white font-bold shadow-xs'
+                      ? 'bg-navy-600 text-white font-bold shadow-xs'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -499,7 +499,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                     }}
                     className={`p-3 bg-white rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
-                        ? 'border-sky-500 bg-sky-50/30'
+                        ? 'border-navy-500 bg-navy-50/30'
                         : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
                     }`}
                   >
@@ -547,19 +547,19 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                       >
                         <button
                           onClick={() => addToCart(prod, 'box', 1)}
-                          className="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-700 rounded transition-colors"
+                          className="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-navy-600 hover:text-white text-slate-700 rounded transition-colors"
                         >
                           +বক্স
                         </button>
                         <button
                           onClick={() => addToCart(prod, 'strip', 1)}
-                          className="px-2 py-1 text-xs font-semibold bg-sky-100 hover:bg-sky-600 hover:text-white text-sky-800 rounded transition-colors"
+                          className="px-2 py-1 text-xs font-semibold bg-navy-100 hover:bg-navy-600 hover:text-white text-navy-800 rounded transition-colors"
                         >
                           +পাতা
                         </button>
                         <button
                           onClick={() => addToCart(prod, 'piece', 1)}
-                          className="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-700 rounded transition-colors"
+                          className="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-navy-600 hover:text-white text-slate-700 rounded transition-colors"
                         >
                           +পিস
                         </button>
@@ -617,7 +617,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                       onClick={() => setSelectedCartIndex(index)}
                       className={`pt-2.5 pb-2 px-2.5 rounded-lg transition-all flex flex-col gap-1.5 cursor-pointer ${
                         isCartSelected
-                          ? 'bg-sky-50/70 border border-sky-300 ring-1 ring-sky-400/40'
+                          ? 'bg-navy-50/70 border border-navy-300 ring-1 ring-navy-400/40'
                           : 'hover:bg-slate-50 border border-transparent'
                       }`}
                     >
@@ -628,7 +628,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                               {item.product.brand_name}
                             </span>
                             {isCartSelected && (
-                              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-sky-600 text-white font-medium">
+                              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-navy-600 text-white font-medium">
                                 সক্রিয়
                               </span>
                             )}
@@ -654,7 +654,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                           <select
                             value={item.selected_unit}
                             onChange={(e) => updateCartItemUnit(item.id, e.target.value as UnitType)}
-                            className="text-xs bg-white border border-slate-300 rounded-md px-2 py-1 font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-sky-500 shadow-2xs"
+                            className="text-xs bg-white border border-slate-300 rounded-md px-2 py-1 font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-navy-500 shadow-2xs"
                           >
                             <option value="box">বক্স (Box)</option>
                             <option value="strip">পাতা (Strip)</option>
@@ -725,7 +725,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
               <div className="bg-white p-2.5 rounded-lg border border-slate-200 flex flex-col gap-1.5 shadow-2xs">
                 <div className="flex items-center justify-between text-xs text-slate-700 font-semibold">
                   <div className="flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-sky-600" />
+                    <User className="w-3.5 h-3.5 text-navy-600" />
                     <span>ক্রেতার তথ্য (ঐচ্ছিক)</span>
                     <span className="text-[10px] font-normal text-slate-400">· ভীড়ে খালি রাখুন</span>
                   </div>
@@ -748,14 +748,14 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="ক্রেতার নাম (ঐচ্ছিক)..."
-                    className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:bg-white transition-colors"
+                    className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-navy-500 focus:bg-white transition-colors"
                   />
                   <input
                     type="text"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="মোবাইল নম্বর (ঐচ্ছিক)..."
-                    className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:bg-white font-mono transition-colors"
+                    className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-navy-500 focus:bg-white font-mono transition-colors"
                   />
                 </div>
               </div>
@@ -773,7 +773,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                     onClick={() => setPaymentMethod(m.id as any)}
                     className={`py-1.5 px-1 rounded-md border text-center transition-colors ${
                       paymentMethod === m.id
-                        ? 'bg-sky-600 text-white border-sky-600 font-bold'
+                        ? 'bg-navy-600 text-white border-navy-600 font-bold'
                         : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -808,7 +808,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
 
                 <div className="flex justify-between text-sm font-bold text-slate-900 pt-1.5 border-t border-slate-200">
                   <span>সর্বমোট প্রদেয়:</span>
-                  <span className="font-mono text-base text-sky-800">
+                  <span className="font-mono text-base text-navy-800">
                     ৳ {toBengaliNumber(netPayable.toFixed(2))}
                   </span>
                 </div>
@@ -829,7 +829,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
                         }
                       }}
                       placeholder={netPayable > 0 ? netPayable.toFixed(0) : '০'}
-                      className="w-full px-2 py-1 text-xs font-mono font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
+                      className="w-full px-2 py-1 text-xs font-mono font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-500"
                     />
                   </div>
                   <div>
@@ -871,7 +871,7 @@ export const PosCashCounter: React.FC<PosCashCounterProps> = ({
           <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[10px]">Del</kbd> আইটেম মুছুন</span>
           <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[10px]">F4</kbd> কার্ট খালি</span>
         </div>
-        <div className="text-[11px] text-sky-800 font-medium">
+        <div className="text-[11px] text-navy-800 font-medium">
           ফার্মাপিওএস মাউস-লেস পিওএস
         </div>
       </div>

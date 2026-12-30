@@ -278,7 +278,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
               মোট {toBengaliNumber(summaryStats.totalBatches)} টি সক্রিয় ব্যাচ
             </div>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-100">
+          <div className="w-10 h-10 rounded-xl bg-navy-50 text-navy-700 flex items-center justify-center border border-navy-100">
             <Boxes className="w-5 h-5" />
           </div>
         </div>
@@ -342,7 +342,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
               onClick={() => setActiveTab('PRODUCTS')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 activeTab === 'PRODUCTS'
-                  ? 'bg-white text-sky-800 shadow-xs'
+                  ? 'bg-white text-navy-800 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -352,7 +352,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
               onClick={() => setActiveTab('BATCHES_FEFO')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 activeTab === 'BATCHES_FEFO'
-                  ? 'bg-white text-sky-800 shadow-xs'
+                  ? 'bg-white text-navy-800 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -377,13 +377,13 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
               onClick={() => setIsAddProductOpen(true)}
               className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-all shadow-2xs"
             >
-              <Plus className="w-4 h-4 text-sky-600" />
+              <Plus className="w-4 h-4 text-navy-600" />
               <span>নতুন ওষুধ</span>
             </button>
 
             <button
               onClick={() => handleOpenAddBatch()}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-xl transition-all shadow-xs"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-navy-600 hover:bg-navy-700 rounded-xl transition-all shadow-xs"
             >
               <PackagePlus className="w-4 h-4" />
               <span>ব্যাচ যোগ</span>
@@ -401,7 +401,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="ওষুধের নাম, জেনেরিক, প্রস্তুতকারক, ব্যাচ নম্বর বা র্যাক দিয়ে খুঁজুন..."
-              className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 font-sans"
+              className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-500 font-sans"
             />
             {searchTerm && (
               <button
@@ -421,7 +421,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
               <select
                 value={expiryFilter}
                 onChange={(e) => setExpiryFilter(e.target.value as ExpiryFilter)}
-                className="p-1.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-sky-500"
+                className="p-1.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-navy-500"
               >
                 <option value="ALL">সব মেয়াদ</option>
                 <option value="CRITICAL">জরুরি (≤৩০ দিন)</option>
@@ -437,7 +437,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
               <select
                 value={stockLevelFilter}
                 onChange={(e) => setStockLevelFilter(e.target.value as StockLevelFilter)}
-                className="p-1.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-sky-500"
+                className="p-1.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-navy-500"
               >
                 <option value="ALL">সব মজুদ</option>
                 <option value="LOW">স্বল্প স্টক (রিঅর্ডার)</option>
@@ -452,7 +452,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
               <select
                 value={dgdaFilter}
                 onChange={(e) => setDgdaFilter(e.target.value as DgdaFilter)}
-                className="p-1.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-sky-500"
+                className="p-1.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-navy-500"
               >
                 <option value="ALL">সব ক্যাটাগরি</option>
                 <option value="ANTIBIOTIC">অ্যান্টিবায়োটিক</option>
@@ -545,7 +545,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
                                   অ্যান্টিবায়োটিক
                                 </span>
                               ) : p.is_prescription_required ? (
-                                <span className="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold text-[10px]">
+                                <span className="px-1.5 py-0.5 rounded bg-navy-100 text-navy-800 font-semibold text-[10px]">
                                   প্রেসক্রিপশন
                                 </span>
                               ) : (
@@ -629,7 +629,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
                           <div className="flex items-center justify-end gap-1.5">
                             <button
                               onClick={() => handleOpenAddBatch(p.id)}
-                              className="px-2.5 py-1 bg-sky-50 text-sky-700 hover:bg-sky-100 font-semibold rounded-lg text-xs transition-colors"
+                              className="px-2.5 py-1 bg-navy-50 text-navy-700 hover:bg-navy-100 font-semibold rounded-lg text-xs transition-colors"
                               title="এই ওষুধে নতুন ব্যাচ যোগ করুন"
                             >
                               + স্টক
@@ -856,7 +856,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
                       </span>
                       <button
                         onClick={() => handleOpenAddBatch(p.id)}
-                        className="px-3 py-1 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-lg shadow-2xs transition-colors"
+                        className="px-3 py-1 bg-navy-600 hover:bg-navy-700 text-white font-bold rounded-lg shadow-2xs transition-colors"
                       >
                         + নতুন স্টক রিসিভ করুন
                       </button>
@@ -871,7 +871,7 @@ export const InventoryManagement: React.FC<InventoryManagementProps> = ({
         {/* Footer info banner */}
         <div className="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] text-slate-500">
           <div className="flex items-center gap-1.5">
-            <Info className="w-3.5 h-3.5 text-sky-600" />
+            <Info className="w-3.5 h-3.5 text-navy-600" />
             <span>
               ক্যাশ কাউন্টারে যেকোনো একক (বক্স, পাতা বা পিস) নির্বাচন করলে স্বয়ংক্রিয়ভাবে প্রাচীনতম মেয়াদযুক্ত ব্যাচ (FEFO) থেকে স্টক বাদ যাবে।
             </span>

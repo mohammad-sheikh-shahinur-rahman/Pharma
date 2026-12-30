@@ -4,9 +4,11 @@
 
 # PharmaPOS — ফার্মাপিওএস
 
-**Pharmacy Management & POS System**
+**Pharmacy • POS • Possibilities**
 
 বাংলা ফার্মেসির জন্য অফলাইন-ফার্স্ট পিওএস, স্টক, ব্যাচ ও প্রিন্টিং সফটওয়্যার।
+
+ব্র্যান্ড রঙ: **Navy Blue** (#0A2342, #133C6E) · **Green** (#10B981, #059669) · **White** (#FFFFFF)
 
 [![Android APK](https://img.shields.io/badge/Download-Android%20APK-10b981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/latest)
 [![Desktop](https://img.shields.io/badge/Desktop-Tauri%202%20%2B%20Rust-0f172a?style=for-the-badge&logo=rust&logoColor=white)](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/latest)
@@ -20,8 +22,9 @@
 
 সর্বশেষ APK ফাইল **[Releases](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/latest)** পেজে আছে।
 
-- ফাইল নাম: `PharmaPOS-<version>-android.apk`
+- ফাইল নাম: `PharmaPOS-<version>-android.apk` (বর্তমান সংস্করণ: `v1.0.0`)
 - প্যাকেজ আইডি: `com.itamadersomajinc.pharmapos`
+- APK-টি রিলিজ কী দিয়ে সাইন করা, তাই ফোনে সরাসরি ইনস্টল হয়।
 - ইনস্টল করার আগে ফোনের সেটিংসে "Install unknown apps" চালু করুন।
 
 নতুন কোড `main` ব্রাঞ্চে পুশ হলে GitHub Actions নিজেই APK বিল্ড করে ওই রিলিজে আপলোড করে দেয়। হাতে চালাতে চাইলে Actions ট্যাবে গিয়ে **Android APK Release** ওয়ার্কফ্লো রান করুন।

@@ -130,7 +130,7 @@ export const DgdaLogbook: React.FC<DgdaLogbookProps> = ({ sales }) => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="রোগীর নাম বা ডাক্তারের নাম দিয়ে খুঁজুন..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-500"
             />
           </div>
 
@@ -188,7 +188,7 @@ export const DgdaLogbook: React.FC<DgdaLogbookProps> = ({ sales }) => {
                     <div className="font-semibold text-slate-900">
                       {doctorDisplayName}
                     </div>
-                    <div className="text-[11px] text-sky-800 font-mono font-bold">
+                    <div className="text-[11px] text-navy-800 font-mono font-bold">
                       BMDC রেজি নং: {bmdcNo}
                     </div>
                     {p?.hospital_clinic && (

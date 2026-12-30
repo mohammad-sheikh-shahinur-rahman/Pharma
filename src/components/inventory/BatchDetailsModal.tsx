@@ -79,14 +79,14 @@ export const BatchDetailsModal: React.FC<BatchDetailsModalProps> = ({
         </div>
 
         {/* Summary Row */}
-        <div className="mt-4 p-3 bg-sky-50/70 rounded-xl border border-sky-200 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-4 p-3 bg-navy-50/70 rounded-xl border border-navy-200 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-navy-600 text-white flex items-center justify-center">
               <Boxes className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[10px] text-sky-800 font-medium">মোট মজুদ পরিমাণ</div>
-              <div className="text-sm font-bold text-sky-950 font-sans">
+              <div className="text-[10px] text-navy-800 font-medium">মোট মজুদ পরিমাণ</div>
+              <div className="text-sm font-bold text-navy-950 font-sans">
                 {totalBreakdown.formattedBengali} ({toBengaliNumber(totalPieces)} পিস)
               </div>
             </div>
@@ -97,7 +97,7 @@ export const BatchDetailsModal: React.FC<BatchDetailsModalProps> = ({
               onClose();
               onOpenAddBatchForProduct(product.id);
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-lg shadow-xs transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-navy-600 hover:bg-navy-700 text-white font-bold rounded-lg shadow-xs transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>এই ওষুধে নতুন ব্যাচ যুক্ত করুন</span>
@@ -108,7 +108,7 @@ export const BatchDetailsModal: React.FC<BatchDetailsModalProps> = ({
         <div className="mt-4 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-bold text-slate-700">
             <span className="flex items-center gap-1">
-              <Layers className="w-4 h-4 text-sky-600" />
+              <Layers className="w-4 h-4 text-navy-600" />
               <span>FEFO ভিত্তিক সক্রিয় ব্যাচের তালিকা (মেয়াদ অনুযায়ী সাজানো)</span>
             </span>
             <span className="text-[11px] text-slate-500 font-normal">

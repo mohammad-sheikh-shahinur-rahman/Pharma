@@ -78,9 +78,9 @@ export const CashierClosingModal: React.FC<CashierClosingModalProps> = ({
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 font-bangla">
       <div className="bg-white rounded-2xl max-w-xl w-full border border-slate-200 shadow-2xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-sky-50/70">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-navy-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-navy-600 text-white flex items-center justify-center shadow-xs">
               <Lock className="w-5 h-5" />
             </div>
             <div>
@@ -115,7 +115,7 @@ export const CashierClosingModal: React.FC<CashierClosingModalProps> = ({
               <select
                 value={shiftName}
                 onChange={(e) => setShiftName(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
               >
                 <option value="সারাদিনের হিসাব (Full Day)">সারাদিনের হিসাব (Full Day)</option>
                 <option value="সকালের শিফট (Morning Shift)">সকালের শিফট (Morning Shift)</option>
@@ -128,7 +128,7 @@ export const CashierClosingModal: React.FC<CashierClosingModalProps> = ({
                 type="text"
                 value={cashierName}
                 onChange={(e) => setCashierName(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
               />
             </div>
           </div>
@@ -168,11 +168,11 @@ export const CashierClosingModal: React.FC<CashierClosingModalProps> = ({
               </span>
             </div>
 
-            <div className="flex justify-between items-center py-1.5 bg-sky-50/80 px-2.5 rounded-lg border border-sky-100">
-              <span className="font-bold text-sky-950">
+            <div className="flex justify-between items-center py-1.5 bg-navy-50/80 px-2.5 rounded-lg border border-navy-100">
+              <span className="font-bold text-navy-950">
                 হিসাবকৃত প্রত্যাশিত ড্রয়ার ক্যাশ (Expected Cash):
               </span>
-              <span className="font-mono font-bold text-sm text-sky-900">
+              <span className="font-mono font-bold text-sm text-navy-900">
                 ৳ {toBengaliNumber(expectedCash.toFixed(2))}
               </span>
             </div>
@@ -184,7 +184,7 @@ export const CashierClosingModal: React.FC<CashierClosingModalProps> = ({
           </div>
 
           {/* Actual Cash Input & Variance calculation */}
-          <div className="p-4 bg-white rounded-xl border-2 border-sky-500/40 space-y-3">
+          <div className="p-4 bg-white rounded-xl border-2 border-navy-500/40 space-y-3">
             <div className="flex items-center justify-between">
               <div>
                 <label className="block font-bold text-slate-900 text-sm">
@@ -203,7 +203,7 @@ export const CashierClosingModal: React.FC<CashierClosingModalProps> = ({
                   placeholder="০.০০"
                   value={actualCash}
                   onChange={(e) => setActualCash(e.target.value ? parseFloat(e.target.value) : '')}
-                  className="w-full pl-7 pr-3 py-2 bg-sky-50/40 border border-sky-400 rounded-lg text-slate-900 font-mono font-bold text-base text-right focus:outline-hidden focus:ring-2 focus:ring-sky-500"
+                  className="w-full pl-7 pr-3 py-2 bg-navy-50/40 border border-navy-400 rounded-lg text-slate-900 font-mono font-bold text-base text-right focus:outline-hidden focus:ring-2 focus:ring-navy-500"
                 />
               </div>
             </div>
@@ -256,7 +256,7 @@ export const CashierClosingModal: React.FC<CashierClosingModalProps> = ({
               placeholder="উদা: ১০০০ টাকার ভাংতি কম ছিল অথবা ঘাটতির কারণ"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500"
             />
           </div>
 

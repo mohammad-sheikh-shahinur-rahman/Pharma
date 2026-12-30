@@ -86,7 +86,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
           </button>
           <button
             onClick={() => onNavigate('pos')}
-            className="flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
           >
             <ShoppingCart className="w-4 h-4" />
             <span>নতুন বিক্রয়</span>
@@ -100,7 +100,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
         <div className="bg-white p-5 rounded-2xl border border-slate-200/90 flex flex-col justify-between shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">আজকের মোট বিক্রয়</span>
-            <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-navy-50 text-navy-700 flex items-center justify-center">
               <Banknote className="w-4 h-4" />
             </div>
           </div>
@@ -162,7 +162,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
             <div className="text-2xl font-bold font-mono text-slate-900">
               {toBengaliNumber(antibioticSalesCount)} <span className="text-xs font-normal text-slate-500">টি</span>
             </div>
-            <div className="text-xs text-sky-700 font-semibold mt-1">
+            <div className="text-xs text-navy-700 font-semibold mt-1">
               প্রেসক্রিপশন রেজিস্টারে নথিভুক্ত
             </div>
           </div>
@@ -180,7 +180,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
             </div>
             <button
               onClick={() => onNavigate('inventory')}
-              className="text-xs text-sky-700 hover:text-sky-900 font-bold flex items-center gap-1"
+              className="text-xs text-navy-700 hover:text-navy-900 font-bold flex items-center gap-1"
             >
               <span>সব দেখুন</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -227,12 +227,12 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
         <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col gap-3">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-sky-600" />
+              <Receipt className="w-4 h-4 text-navy-600" />
               <h3 className="text-sm font-bold text-slate-900">সাম্প্রতিক বিক্রয় রশিদ</h3>
             </div>
             <button
               onClick={() => onNavigate('pos')}
-              className="text-xs text-sky-700 hover:text-sky-900 font-bold flex items-center gap-1"
+              className="text-xs text-navy-700 hover:text-navy-900 font-bold flex items-center gap-1"
             >
               <span>বিক্রয় কাউন্টার</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -245,7 +245,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                 <p>এখনো কোনো বিক্রয় রশিদ নেই।</p>
                 <button
                   onClick={() => onNavigate('pos')}
-                  className="px-4 py-2 bg-sky-50 text-sky-700 hover:bg-sky-100 rounded-xl text-xs font-bold transition-colors"
+                  className="px-4 py-2 bg-navy-50 text-navy-700 hover:bg-navy-100 rounded-xl text-xs font-bold transition-colors"
                 >
                   বিক্রয় শুরু করুন
                 </button>

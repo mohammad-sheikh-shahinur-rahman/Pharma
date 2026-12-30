@@ -139,7 +139,7 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
                 className="w-9 h-9 rounded-lg object-contain bg-white p-0.5 border border-slate-300 shrink-0"
               />
             ) : (
-              <div className="w-8 h-8 rounded-lg bg-sky-600 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-navy-600 flex items-center justify-center shrink-0">
                 <Printer className="w-4 h-4 text-white" />
               </div>
             )}
@@ -168,7 +168,7 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
               <button
                 onClick={() => setPaperWidth(58)}
                 className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
-                  paperWidth === 58 ? 'bg-sky-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                  paperWidth === 58 ? 'bg-navy-600 text-white' : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
                 ৫৮ মিমি
@@ -176,7 +176,7 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
               <button
                 onClick={() => setPaperWidth(80)}
                 className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
-                  paperWidth === 80 ? 'bg-sky-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                  paperWidth === 80 ? 'bg-navy-600 text-white' : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
                 ৮০ মিমি
@@ -224,7 +224,7 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
               <div className="bg-white p-4 rounded-lg border border-slate-200 text-xs space-y-2">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                   <span className="font-semibold text-slate-700">ESC/POS কমান্ড প্রটোকল:</span>
-                  <span className="font-mono text-sky-700 font-bold">GS v 0 m xL xH yL yH (Raster Bit Image)</span>
+                  <span className="font-mono text-navy-700 font-bold">GS v 0 m xL xH yL yH (Raster Bit Image)</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-slate-600 pt-1">
                   <div>
@@ -255,9 +255,9 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
                 </pre>
               </div>
 
-              <div className="p-3 bg-sky-50 rounded-lg border border-sky-100 text-xs text-sky-900 font-bangla">
+              <div className="p-3 bg-navy-50 rounded-lg border border-navy-100 text-xs text-navy-900 font-bangla">
                 <strong>টিপস:</strong> আপনি সরাসরি নিচে <code>.bin</code> ফাইল ডাউনলোড করে যেকোনো Xprinter, Epson, বা Bixolon প্রিন্টারে পাঠাতে পারেন:
-                <code className="block mt-1 font-mono text-[11px] text-sky-950 bg-white/70 p-1 rounded">
+                <code className="block mt-1 font-mono text-[11px] text-navy-950 bg-white/70 p-1 rounded">
                   # Linux/Mac: cat receipt.bin &gt; /dev/usb/lp0
                   <br />
                   # Windows: copy /b receipt.bin \\localhost\ThermalPrinter
@@ -310,7 +310,7 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
             </button>
             <button
               onClick={handleSimulatePrint}
-              className="flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-navy-600 hover:bg-navy-700 rounded-lg transition-colors shadow-sm"
             >
               <Printer className="w-4 h-4" />
               <span>থার্মাল প্রিন্ট করুন (Enter)</span>

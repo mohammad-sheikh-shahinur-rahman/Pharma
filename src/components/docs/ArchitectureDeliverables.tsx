@@ -870,7 +870,7 @@ pub fn verify_user_login(
       <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-navy-500"></span>
             <h2 className="text-lg font-bold text-slate-900">
               ফার্মাপিওএস সফটওয়্যার আর্কিটেকচার ও কোড এক্সপ্লোরার
             </h2>
@@ -882,7 +882,7 @@ pub fn verify_user_login(
 
         <div className="flex items-center gap-2 text-xs">
           <span className="text-slate-500">ডেলিভারেবল:</span>
-          <span className="font-mono font-bold text-sky-700 bg-sky-50 px-2 py-1 rounded border border-sky-100">
+          <span className="font-mono font-bold text-navy-700 bg-navy-50 px-2 py-1 rounded border border-navy-100">
             ৭টি মূল মডিউল প্রস্তুত
           </span>
         </div>
@@ -1017,7 +1017,7 @@ pub fn verify_user_login(
                 <span>{copiedId === 'pos' ? 'কপি হয়েছে' : 'কপি করুন'}</span>
               </button>
             </div>
-            <pre className="p-5 bg-slate-950 text-sky-200 text-xs font-mono overflow-x-auto leading-relaxed max-h-[60vh]">
+            <pre className="p-5 bg-slate-950 text-navy-200 text-xs font-mono overflow-x-auto leading-relaxed max-h-[60vh]">
               {reactPosExplanation}
             </pre>
           </div>
@@ -1095,7 +1095,7 @@ pub fn verify_user_login(
                 <span>{copiedId === 'rustAuth' ? 'কপি হয়েছে' : 'কপি করুন'}</span>
               </button>
             </div>
-            <pre className="p-5 bg-slate-950 text-sky-300 text-xs font-mono overflow-x-auto leading-relaxed max-h-[60vh]">
+            <pre className="p-5 bg-slate-950 text-navy-300 text-xs font-mono overflow-x-auto leading-relaxed max-h-[60vh]">
               {rustOnboardingAndAuthCode}
             </pre>
           </div>
