@@ -81,18 +81,18 @@ export function renderInvoiceToCanvas(
   }
 
   // 1. Header: Shop Name (Bold Bengali)
-  ctx.font = 'bold 22px "Hind Siliguri", "Noto Serif Bengali", sans-serif';
+  ctx.font = 'bold 22px "Hind Siliguri", "Noto Serif Bengali Variable", "Noto Serif Bengali", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(config.shopNameBn, width / 2, y);
   y += 26;
 
   // Subtitle / DGDA Reg
-  ctx.font = '13px "Hind Siliguri", "Noto Serif Bengali", sans-serif';
+  ctx.font = '13px "Hind Siliguri", "Noto Serif Bengali Variable", "Noto Serif Bengali", sans-serif';
   ctx.fillText(config.shopAddressBn, width / 2, y);
   y += 18;
   ctx.fillText(`মোবাইল: ${config.shopPhone}`, width / 2, y);
   y += 18;
-  ctx.font = '11px "JetBrains Mono", monospace';
+  ctx.font = '11px "JetBrains Mono Variable", "JetBrains Mono", monospace';
   ctx.fillText(config.dgdaLicense, width / 2, y);
   y += 22;
 
@@ -108,7 +108,7 @@ export function renderInvoiceToCanvas(
 
   // 2. Invoice Meta
   ctx.textAlign = 'left';
-  ctx.font = '12px "JetBrains Mono", monospace';
+  ctx.font = '12px "JetBrains Mono Variable", "JetBrains Mono", monospace';
   ctx.fillText(`ইনভয়েস: ${sale.invoice_number}`, paddingX, y);
   ctx.textAlign = 'right';
   ctx.fillText(sale.timestamp.split('T')[0], width - paddingX, y);
@@ -173,11 +173,11 @@ export function renderInvoiceToCanvas(
   // 4. Cart Items
   sale.items.forEach((item) => {
     ctx.textAlign = 'left';
-    ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+    ctx.font = 'bold 12px "Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif';
     ctx.fillText(item.product.brand_name, paddingX, y);
 
     ctx.textAlign = 'right';
-    ctx.font = '12px "JetBrains Mono", monospace';
+    ctx.font = '12px "JetBrains Mono Variable", "JetBrains Mono", monospace';
     ctx.fillText(`৳ ${item.final_price.toFixed(2)}`, width - paddingX, y);
     y += 16;
 
@@ -207,7 +207,7 @@ export function renderInvoiceToCanvas(
     ctx.font = isBold ? 'bold 14px "Hind Siliguri", sans-serif' : '12px "Hind Siliguri", sans-serif';
     ctx.fillText(labelBn, paddingX + 80, y);
     ctx.textAlign = 'right';
-    ctx.font = isBold ? 'bold 14px "JetBrains Mono", monospace' : '12px "JetBrains Mono", monospace';
+    ctx.font = isBold ? 'bold 14px "JetBrains Mono Variable", "JetBrains Mono", monospace' : '12px "JetBrains Mono Variable", "JetBrains Mono", monospace';
     ctx.fillText(`৳ ${amount.toFixed(2)}`, width - paddingX, y);
     y += 18;
   };
@@ -232,18 +232,18 @@ export function renderInvoiceToCanvas(
   y += 12;
 
   ctx.textAlign = 'center';
-  ctx.font = '11px "Hind Siliguri", "Noto Serif Bengali", sans-serif';
+  ctx.font = '11px "Hind Siliguri", "Noto Serif Bengali Variable", "Noto Serif Bengali", sans-serif';
   ctx.fillText('ধন্যবাদ! সুস্থ থাকুন, ভালো থাকুন।', width / 2, y);
   y += 16;
-  ctx.font = '10px "Hind Siliguri", "Noto Serif Bengali", sans-serif';
+  ctx.font = '10px "Hind Siliguri", "Noto Serif Bengali Variable", "Noto Serif Bengali", sans-serif';
   ctx.fillText('ওষুধ সরাসরি আলো ও শিশুদের নাগালের বাইরে রাখুন।', width / 2, y);
   y += 16;
   if (sale.has_antibiotic) {
-    ctx.font = 'bold 10px "Hind Siliguri", "Noto Serif Bengali", sans-serif';
+    ctx.font = 'bold 10px "Hind Siliguri", "Noto Serif Bengali Variable", "Noto Serif Bengali", sans-serif';
     ctx.fillText('সতর্কতা: চিকিৎসকের পরামর্শে পুরো কোর্স শেষ করুন।', width / 2, y);
     y += 16;
   }
-  ctx.font = '9px "Hind Siliguri", "Noto Serif Bengali", sans-serif';
+  ctx.font = '9px "Hind Siliguri", "Noto Serif Bengali Variable", "Noto Serif Bengali", sans-serif';
   ctx.fillText('SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত', width / 2, y);
 
   return canvas;

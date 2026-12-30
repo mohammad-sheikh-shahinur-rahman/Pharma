@@ -5,10 +5,10 @@ export default {
     extend: {
       fontFamily: {
         // Strictly Noto Serif Bengali for all Bengali UI text
-        sans: ['"Noto Serif Bengali"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        serif: ['"Noto Serif Bengali"', 'Georgia', 'serif'],
-        bangla: ['"Noto Serif Bengali"', 'serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Noto Serif Bengali Variable"', '"Noto Serif Bengali"', '"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Noto Serif Bengali Variable"', '"Noto Serif Bengali"', 'Georgia', 'serif'],
+        bangla: ['"Noto Serif Bengali Variable"', '"Noto Serif Bengali"', 'serif'],
+        mono: ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'monospace'],
       },
       colors: {
         pharmapos: {

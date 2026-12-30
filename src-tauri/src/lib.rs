@@ -1,6 +1,7 @@
 //! PharmaPOS Tauri core library.
 //! Shared by the desktop binary (`main.rs`) and the mobile (Android/iOS) entry point.
 
+mod database;
 mod printer;
 
 use base64::{Engine as _, engine::general_purpose};
@@ -131,6 +132,59 @@ async fn print_bengali_receipt(request: PrintRequest) -> Result<PrintResponse, S
     })
 }
 
+// -----------------------------------------------------------------------------
+// Native SQLite commands used by src/services/dbApi.ts
+// -----------------------------------------------------------------------------
+
+/// List every record of one collection (newest write first).
+#[tauri::command]
+fn db_list(
+    collection: String,
+    db: tauri::State<'_, database::Database>,
+) -> Result<Vec<serde_json::Value>, String> {
+    db.list(&collection)
+}
+
+/// Insert or replace one record of a collection.
+#[tauri::command]
+fn db_put(
+    collection: String,
+    id: String,
+    data: serde_json::Value,
+    db: tauri::State<'_, database::Database>,
+) -> Result<(), String> {
+    db.put(&collection, &id, &data)
+}
+
+/// Delete one record of a collection.
+#[tauri::command]
+fn db_delete(
+    collection: String,
+    id: String,
+    db: tauri::State<'_, database::Database>,
+) -> Result<(), String> {
+    db.delete(&collection, &id)
+}
+
+/// Read a small key/value flag.
+#[tauri::command]
+fn db_get_meta(
+    key: String,
+    db: tauri::State<'_, database::Database>,
+) -> Result<Option<String>, String> {
+    db.get_meta(&key)
+}
+
+/// Write a small key/value flag.
+#[tauri::command]
+fn db_set_meta(
+    key: String,
+    value: String,
+    db: tauri::State<'_, database::Database>,
+) -> Result<(), String> {
+    db.set_meta(&key, &value)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -138,9 +192,36 @@ pub fn run() {
             // Keep old desktop data usable after the identifier change.
             migrate_legacy_app_data("app data", app.path().app_data_dir());
             migrate_legacy_app_data("app local data", app.path().app_local_data_dir());
+
+            // Open the native SQLite database inside the app data folder.
+            match app.path().app_data_dir() {
+                Ok(dir) => {
+                    if let Err(e) = fs::create_dir_all(&dir) {
+                        eprintln!("Could not create app data folder: {}", e);
+                    } else {
+                        let db_path = dir.join("pharmapos.db");
+                        match database::Database::open(&db_path) {
+                            Ok(db) => {
+                                app.manage(db);
+                            }
+                            Err(e) => {
+                                eprintln!("Could not open database {}: {}", db_path.display(), e);
+                            }
+                        }
+                    }
+                }
+                Err(e) => eprintln!("Could not resolve app data folder: {}", e),
+            }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![print_bengali_receipt])
+        .invoke_handler(tauri::generate_handler![
+            print_bengali_receipt,
+            db_list,
+            db_put,
+            db_delete,
+            db_get_meta,
+            db_set_meta
+        ])
         .run(tauri::generate_context!())
         .expect("error while running PharmaPOS desktop application");
 }

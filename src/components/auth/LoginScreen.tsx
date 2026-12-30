@@ -129,7 +129,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             </div>
           </div>
           <span className="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-bold">
-            সংস্করণ ১.০
+            সংস্করণ ১.১
           </span>
         </div>
 
