@@ -7,8 +7,8 @@
  * 2. Pharmacy details: Name, Owner, Address, Phone, Drug License, Thermal printer width.
  * 3. Super Admin setup: Name, Username, Password (Argon2id compliant), Quick PIN.
  * 4. Step-by-step pure Bengali UI with Soft Blue / Mint Green / White theme.
- * 5. SoftDows official copyright branding integration:
- *    "SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত"
+ * 5. IT Amadersomaj Inc official copyright branding integration:
+ *    "IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত"
  */
 
 import React, { useState, useRef } from 'react';
@@ -668,10 +668,10 @@ export const Onboarding: React.FC<OnboardingProps> = ({
         </div>
       </div>
 
-      {/* SoftDows Official Ownership & Branding */}
+      {/* IT Amadersomaj Inc Official Ownership & Branding */}
       <footer className="mt-8 text-center">
         <p className="text-[11px] text-slate-400 font-medium">
-          SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
+          IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
         </p>
       </footer>
     </div>

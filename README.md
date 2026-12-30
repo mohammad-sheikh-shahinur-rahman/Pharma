@@ -22,7 +22,7 @@
 
 সর্বশেষ APK ফাইল **[Releases](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/latest)** পেজে আছে।
 
-- ফাইল নাম: `PharmaPOS-<version>-android.apk` (বর্তমান সংস্করণ: `v1.1.1`)
+- ফাইল নাম: `PharmaPOS-<version>-android.apk` (বর্তমান সংস্করণ: `v1.1.2`)
 - প্যাকেজ আইডি: `com.itamadersomajinc.pharmapos`
 - APK-টি রিলিজ কী দিয়ে সাইন করা, তাই ফোনে সরাসরি ইনস্টল হয়।
 - ইনস্টল করার আগে ফোনের সেটিংসে "Install unknown apps" চালু করুন।
@@ -129,5 +129,5 @@ APK পাবেন: `src-tauri/gen/android/app/build/outputs/apk/`
 ---
 
 <div align="center">
-<sub>SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত</sub>
+<sub>IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত</sub>
 </div>

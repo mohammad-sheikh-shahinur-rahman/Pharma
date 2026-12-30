@@ -244,7 +244,7 @@ export function renderInvoiceToCanvas(
     y += 16;
   }
   ctx.font = '9px "Hind Siliguri", "Noto Serif Bengali Variable", "Noto Serif Bengali", sans-serif';
-  ctx.fillText('SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত', width / 2, y);
+  ctx.fillText('IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত', width / 2, y);
 
   return canvas;
 }

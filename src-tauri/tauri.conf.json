@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "PharmaPOS",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "identifier": "com.itamadersomajinc.pharmapos",
   "mainBinaryName": "pharmapos-pharmacy",
   "build": {
@@ -37,8 +37,8 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "publisher": "SoftDows",
-    "copyright": "SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত",
+    "publisher": "IT Amadersomaj Inc",
+    "copyright": "IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত",
     "shortDescription": "PharmaPOS — Pharmacy • POS • Possibilities",
     "longDescription": "PharmaPOS — Pharmacy • POS • Possibilities. Offline-first Bengali Pharmacy POS & Inventory System"
   }

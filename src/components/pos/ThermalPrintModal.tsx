@@ -275,10 +275,10 @@ export const ThermalPrintModal: React.FC<ThermalPrintModalProps> = ({
           </div>
         )}
 
-        {/* SoftDows Official Ownership & Branding */}
+        {/* IT Amadersomaj Inc Official Ownership & Branding */}
         <div className="px-6 py-2 bg-slate-50 border-t border-slate-100 text-center">
           <p className="text-[10px] text-slate-400 font-medium">
-            SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
+            IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
           </p>
         </div>
 

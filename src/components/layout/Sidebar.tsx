@@ -6,7 +6,7 @@
  * - Collapsible Sidebar: Smooth toggle button to minimize to w-20 / expand to w-64.
  * - Persistent Collapse Preference: Stored in localStorage.
  * - Dynamic Pharmacy Logo: Renders uploaded logo or custom initial.
- * - SoftDows Official Branding: "SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত"
+ * - IT Amadersomaj Inc Official Branding: "IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত"
  * - Strict Language Policy: Pure Bengali UI text (No mixing).
  * - Short naming: Max 1-2 words per module paired with clean modern icons.
  * - Palette: Soft Blue / Mint Green / White with Dark Grey text.
@@ -291,18 +291,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
       </div>
 
-      {/* SoftDows Official Ownership & Branding */}
+      {/* IT Amadersomaj Inc Official Ownership & Branding */}
       <div className="px-2 py-2 bg-slate-100/80 border-t border-slate-200/70 text-center">
         {isCollapsed ? (
           <span
             className="text-[10px] font-bold text-navy-800 font-mono"
-            title="SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত"
+            title="IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত"
           >
             SD
           </span>
         ) : (
           <p className="text-[10px] text-slate-500 font-medium leading-normal tracking-tight animate-in fade-in duration-200">
-            SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
+            IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
           </p>
         )}
       </div>

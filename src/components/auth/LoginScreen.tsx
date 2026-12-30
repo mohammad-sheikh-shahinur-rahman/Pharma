@@ -129,7 +129,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             </div>
           </div>
           <span className="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-bold">
-            সংস্করণ ১.১.১
+            সংস্করণ ১.১.২
           </span>
         </div>
 
@@ -270,10 +270,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           </div>
         </div>
 
-        {/* SoftDows Official Ownership & Branding */}
+        {/* IT Amadersomaj Inc Official Ownership & Branding */}
         <footer className="mt-6 text-center">
           <p className="text-[11px] text-slate-400 font-medium">
-            SoftDows দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
+            IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
           </p>
         </footer>
       </div>
