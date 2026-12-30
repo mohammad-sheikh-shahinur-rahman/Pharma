@@ -92,7 +92,7 @@ jobs:
           body: |
             PharmaPOS (ফার্মাপিওএস) Android APK — version ${{ env.APP_VERSION }}
 
-            - Package: `com.itamadersomajinc.appname`
+            - Package: `com.itamadersomajinc.pharmapos`
             - Install: download the APK below and allow "Install unknown apps" on the phone.
           files: release/PharmaPOS-${{ env.APP_VERSION }}-android.apk
           fail_on_unmatched_files: true

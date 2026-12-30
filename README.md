@@ -21,7 +21,7 @@
 সর্বশেষ APK ফাইল **[Releases](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/latest)** পেজে আছে।
 
 - ফাইল নাম: `PharmaPOS-<version>-android.apk`
-- প্যাকেজ আইডি: `com.itamadersomajinc.appname`
+- প্যাকেজ আইডি: `com.itamadersomajinc.pharmapos`
 - ইনস্টল করার আগে ফোনের সেটিংসে "Install unknown apps" চালু করুন।
 
 নতুন কোড `main` ব্রাঞ্চে পুশ হলে GitHub Actions নিজেই APK বিল্ড করে ওই রিলিজে আপলোড করে দেয়। হাতে চালাতে চাইলে Actions ট্যাবে গিয়ে **Android APK Release** ওয়ার্কফ্লো রান করুন।
@@ -120,7 +120,7 @@ APK পাবেন: `src-tauri/gen/android/app/build/outputs/apk/`
 পুরোনো ইনস্টলেশন থেকে আপগ্রেড করলেও ডেটা ঠিক থাকবে:
 
 - পুরোনো `boribox_*` লোকাল স্টোরেজ কী প্রথমবার চালুতে `pharmapos_*`-এ কপি হয়।
-- পুরোনো ডেস্কটপ ডেটা ফোল্ডার (`com.softdows.boribox`) নতুন ফোল্ডারে (`com.itamadersomajinc.appname`) কপি হয়। পুরোনো ফোল্ডার মুছে যায় না।
+- পুরোনো ডেস্কটপ ডেটা ফোল্ডার (`com.softdows.boribox`) নতুন ফোল্ডারে (`com.itamadersomajinc.pharmapos`) কপি হয়। পুরোনো ফোল্ডার মুছে যায় না।
 - পুরোনো পাসওয়ার্ড `boribox2026` এখনো লগইনে চলে।
 
 ---

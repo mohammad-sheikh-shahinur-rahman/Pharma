@@ -46,7 +46,7 @@ fn copy_dir_all(src: &Path, dst: &Path) -> std::io::Result<()> {
 }
 
 /// Copy data from the old app folder (`com.softdows.boribox`) into the new
-/// identifier folder (`com.itamadersomajinc.appname`). This keeps the old
+/// identifier folder (`com.itamadersomajinc.pharmapos`). This keeps the old
 /// desktop SQLite database, backups and webview storage usable after the rename.
 /// The old folder is left untouched. Runs once, then writes a marker file.
 fn migrate_legacy_app_data(label: &str, new_dir: Result<PathBuf, tauri::Error>) {
