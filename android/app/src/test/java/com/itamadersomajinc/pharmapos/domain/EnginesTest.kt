@@ -210,7 +210,7 @@ class AnalyticsTest {
         assertEquals(2, analytics.size)
         assertEquals("prod-001", analytics.first().product.id)
         assertEquals(100, analytics.first().quantityPieces)
-        assertEquals(1, analytics.first { it.product.id == "prod-003" }.quantityPieces)
+        assertEquals(12, analytics.first { it.product.id == "prod-003" }.quantityPieces) // 1 strip of Napa Extra = 12 pcs
     }
 
     @Test fun buildsClosingFromLiveReconciliation() {
@@ -255,7 +255,7 @@ class AnalyticsTest {
         assertEquals(SeedData.initialProducts.size, rows.size)
         val seclo = rows.first { it.product.id == "prod-001" }
         assertEquals(395, seclo.totalPieces)
-        assertEquals("3 বক্স, 9 পাতা, 5 পিস", seclo.breakdown.formattedBengali)
+        assertEquals("৩ বক্স, ৯ পাতা, ৫ পিস", seclo.breakdown.formattedBengali)
         assertEquals("batch-sec-01", seclo.earliestBatch?.id)
         assertEquals(com.itamadersomajinc.pharmapos.domain.engine.ExpiryStatus.EXPIRED, seclo.expiryAnalysis?.status)
 
@@ -337,7 +337,9 @@ class ReceiptFormatterTest {
 
     @Test fun zReportContainsReconciliation() {
         val stats = Analytics.todaySalesStats(listOf(sale), emptyList(), LocalDate.of(2026, 12, 31))
-        val closing = Analytics.buildClosing("c1", "2026-12-31", "সারাদিনের হিসাব (Full Day)", "ক্যাশিয়ার", 2000.0, stats, 2000.0, "2026-12-31T20:00:00Z", null)
+        // Cash sale of 700 -> expected drawer = 2000 + 700; counted cash 2700 balances exactly.
+        val closing = Analytics.buildClosing("c1", "2026-12-31", "সারাদিনের হিসাব (Full Day)", "ক্যাশিয়ার", 2000.0, stats, 2700.0, "2026-12-31T20:00:00Z", null)
+        assertEquals(0.0, closing.variance, 0.001)
         val text = ReceiptFormatter.zReportText(closing, profile)
         assertTrue(text.contains("Z-রিপোর্ট"))
         assertTrue(text.contains("জনতা মডেল ফার্মেসি"))
