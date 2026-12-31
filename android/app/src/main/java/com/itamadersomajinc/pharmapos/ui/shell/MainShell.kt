@@ -207,7 +207,7 @@ fun MainShell(
                     SettingsScreen(
                         currentUser = user,
                         themeMode = state.themeMode,
-                        onSwitchRole = onSwitchRole,
+                        onSwitchRole = { onSwitchRole(if (user.isSuperAdmin) "CASHIER" else "SUPER_ADMIN") },
                         onLogout = onLogout,
                         onRerunOnboarding = onRerunOnboarding,
                         onSetTheme = onSetTheme,

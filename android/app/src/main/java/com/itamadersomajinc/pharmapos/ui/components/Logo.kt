@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,9 +37,10 @@ fun PharmacyLogo(path: String?, size: Dp = 36.dp, fallback: String = "ফ") {
         }
     }
     val shape = RoundedCornerShape(12.dp)
-    if (bitmap != null) {
+    val image = bitmap
+    if (image != null) {
         Image(
-            bitmap = bitmap!!,
+            bitmap = image,
             contentDescription = "লোগো",
             contentScale = ContentScale.Fit,
             modifier = Modifier.size(size).clip(shape).background(androidx.compose.ui.graphics.Color.White)
