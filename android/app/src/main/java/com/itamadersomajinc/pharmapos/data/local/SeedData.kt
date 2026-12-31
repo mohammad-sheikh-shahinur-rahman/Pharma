@@ -9,7 +9,7 @@ import com.itamadersomajinc.pharmapos.domain.model.StockBatch
 
 /** Seed catalogue and defaults ported from the original mockDatabase.ts. */
 object SeedData {
-    const val APP_VERSION = "2.0.0"
+    const val APP_VERSION = "2.0.1"
 
     val initialProducts: List<Product> = listOf(
         Product(

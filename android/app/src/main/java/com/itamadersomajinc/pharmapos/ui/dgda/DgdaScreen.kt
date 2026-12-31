@@ -14,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -162,7 +163,7 @@ fun DgdaScreen(onMessage: (String) -> Unit, viewModel: DgdaViewModel = hiltViewM
         }
 
         if (state.filtered.isEmpty()) {
-            Text("কোনো অ্যান্টিবায়োটিক বিক্রয় রেকর্ড নেই। POS-এ অ্যান্টিবায়োটিক বিক্রি করলে এখানে স্বয়ংক্রিয়ভাবে যুক্ত হবে।", fontSize = 12.sp, color = Slate500, modifier = Modifier.fillMaxWidth().padding(20.dp))
+            Text("কোনো অ্যান্টিবায়োটিক বিক্রয় রেকর্ড নেই। POS-এ অ্যান্টিবায়োটিক বিক্রি করলে এখানে স্বয়ংক্রিয়ভাবে যুক্ত হবে।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().padding(20.dp))
         }
 
         state.filtered.forEach { sale ->
@@ -172,7 +173,7 @@ fun DgdaScreen(onMessage: (String) -> Unit, viewModel: DgdaViewModel = hiltViewM
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(sale.invoice_number, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-                            Text("${bn(sale.timestamp.take(10))} · ক্যাশিয়ার: ${sale.cashier_name} · ${sale.payment_method}", fontSize = 10.sp, color = Slate500)
+                            Text("${bn(sale.timestamp.take(10))} · ক্যাশিয়ার: ${sale.cashier_name} · ${sale.payment_method}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Badge(
                             if (p != null) "প্রেসক্রিপশন নিবন্ধিত" else "তথ্য ছাড়া",
@@ -185,14 +186,14 @@ fun DgdaScreen(onMessage: (String) -> Unit, viewModel: DgdaViewModel = hiltViewM
                                 Text(
                                     "${item.product.brand_name} (${item.product.generic_name})" + if (item.product.is_antibiotic) " · অ্যান্টিবায়োটিক" else "",
                                     fontSize = 11.sp, fontWeight = if (item.product.is_antibiotic) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (item.product.is_antibiotic) Rose700 else androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
+                                    color = if (item.product.is_antibiotic) MaterialTheme.colorScheme.error else androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.weight(1f)
                                 )
-                                Text("${bn(item.quantity)} ${com.itamadersomajinc.pharmapos.domain.engine.UnitCalculator.unitLabelBn(item.selected_unit)}", fontSize = 10.sp, color = Slate500)
+                                Text("${bn(item.quantity)} ${com.itamadersomajinc.pharmapos.domain.engine.UnitCalculator.unitLabelBn(item.selected_unit)}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Text(
                                 "ব্যাচ: ${item.allocated_batches.joinToString(", ") { it.batch_number }.ifEmpty { "—" }}",
-                                fontSize = 10.sp, color = Slate500, fontFamily = FontFamily.Monospace
+                                fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace
                             )
                             Spacer(Modifier.height(2.dp))
                         }
@@ -203,14 +204,14 @@ fun DgdaScreen(onMessage: (String) -> Unit, viewModel: DgdaViewModel = hiltViewM
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             Text("রোগী: ${p.patient_name.ifBlank { sale.customer_name ?: "সাধারণ ক্রেতা" }}${if (p.patient_age > 0) " (${bn(p.patient_age)} বছর)" else ""} · ${if (p.patient_gender == "Female") "মহিলা" else if (p.patient_gender == "Other") "অন্যান্য" else "পুরুষ"}", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                            Text("মোবাইল: ${p.patient_phone.ifBlank { sale.customer_phone ?: "—" }}", fontSize = 11.sp, color = Slate500)
-                            Text("ডাক্তার: ${p.doctor_name.ifBlank { "মৌখিক পরামর্শ / অনুল্লেখিত" }}${if (p.doctor_bmdc_reg.isNotBlank()) " (BMDC: ${p.doctor_bmdc_reg})" else ""}", fontSize = 11.sp, color = Slate500)
-                            if (p.hospital_clinic.isNotBlank()) Text("হাসপাতাল/ক্লিনিক: ${p.hospital_clinic}", fontSize = 11.sp, color = Slate500)
-                            if (p.indication.isNotBlank()) Text("রোগের কারণ: ${p.indication}", fontSize = 11.sp, color = Slate500)
-                            Text("প্রেসক্রিপশনের তারিখ: ${bn(p.prescription_date.ifBlank { sale.timestamp.take(10) })}", fontSize = 10.sp, color = Slate500)
+                            Text("মোবাইল: ${p.patient_phone.ifBlank { sale.customer_phone ?: "—" }}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("ডাক্তার: ${p.doctor_name.ifBlank { "মৌখিক পরামর্শ / অনুল্লেখিত" }}${if (p.doctor_bmdc_reg.isNotBlank()) " (BMDC: ${p.doctor_bmdc_reg})" else ""}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (p.hospital_clinic.isNotBlank()) Text("হাসপাতাল/ক্লিনিক: ${p.hospital_clinic}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (p.indication.isNotBlank()) Text("রোগের কারণ: ${p.indication}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("প্রেসক্রিপশনের তারিখ: ${bn(p.prescription_date.ifBlank { sale.timestamp.take(10) })}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     } else {
-                        Text("ভীড়ের সময় তথ্য ছাড়া সরাসরি বিক্রয় (ঐচ্ছিক নীতি অনুযায়ী)।", fontSize = 11.sp, color = Amber700)
+                        Text("ভীড়ের সময় তথ্য ছাড়া সরাসরি বিক্রয় (ঐচ্ছিক নীতি অনুযায়ী)।", fontSize = 11.sp, color = com.itamadersomajinc.pharmapos.ui.components.warningColor())
                     }
                 }
             }

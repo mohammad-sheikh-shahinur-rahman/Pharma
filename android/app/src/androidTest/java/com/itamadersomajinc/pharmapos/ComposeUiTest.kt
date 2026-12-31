@@ -17,6 +17,7 @@ import com.itamadersomajinc.pharmapos.domain.model.StockBatch
 import com.itamadersomajinc.pharmapos.ui.dashboard.DashboardContent
 import com.itamadersomajinc.pharmapos.ui.dashboard.DashboardUiState
 import com.itamadersomajinc.pharmapos.ui.docs.DocsScreen
+import com.itamadersomajinc.pharmapos.ui.inventory.AddProductDialog
 import com.itamadersomajinc.pharmapos.ui.navigation.Routes
 import com.itamadersomajinc.pharmapos.ui.pos.PosContent
 import com.itamadersomajinc.pharmapos.ui.pos.PosUiState
@@ -170,8 +171,22 @@ class ComposeUiTest {
         composeRule.setContent { PharmaPosTheme { DocsScreen() } }
         composeRule.onNodeWithText("PharmaPOS · নেটিভ অ্যান্ড্রয়েড আর্কিটেকচার").assertIsDisplayed()
         composeRule.onNodeWithText("Kotlin + Compose").assertExists()
-        composeRule.onNodeWithText("সংস্করণ ২.০.০").assertExists()
+        composeRule.onNodeWithText("সংস্করণ ২.০.১").assertExists()
         assertNull(null)
+    }
+
+    @Test fun addProductFormOpensCompanyPickerAndSelectsCompany() {
+        composeRule.setContent {
+            PharmaPosTheme {
+                AddProductDialog(onDismiss = {}, onSave = { _, _ -> })
+            }
+        }
+        composeRule.onNodeWithText("নতুন ওষুধ যোগ করুন").assertIsDisplayed()
+        composeRule.onNodeWithTag("picker_manufacturer").performScrollTo().performClick()
+        // The bottom sheet shows the custom entry row and the searchable list.
+        composeRule.onNodeWithText("তালিকায় নেই? নিজে লিখুন").assertExists()
+        composeRule.onNodeWithText("Square Pharmaceuticals PLC").performClick()
+        composeRule.onNodeWithText("Square Pharmaceuticals PLC").assertExists()
     }
 
     @Test fun expiryStatusBadgeThresholds() {

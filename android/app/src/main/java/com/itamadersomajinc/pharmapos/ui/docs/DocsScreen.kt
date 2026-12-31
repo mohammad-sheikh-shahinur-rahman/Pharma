@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -102,7 +103,7 @@ fun DocsScreen() {
         PharmaCard {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("PharmaPOS · নেটিভ অ্যান্ড্রয়েড আর্কিটেকচার", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                Text("Pharmacy Management & POS System", fontSize = 12.sp, color = Slate500)
+                Text("Pharmacy Management & POS System", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Badge("সংস্করণ ${bn(SeedData.APP_VERSION)}", BadgePalette(Navy50, Navy700))
                     Spacer(Modifier.width(6.dp))
@@ -110,8 +111,8 @@ fun DocsScreen() {
                     Spacer(Modifier.width(6.dp))
                     Badge("অফলাইন-ফার্স্ট", BadgePalette(Indigo50, Indigo700))
                 }
-                Text("Pharmacy • POS • Possibilities", fontSize = 11.sp, color = Slate500)
-                Text("তৈরি ও রক্ষণাবেক্ষণ: IT Amadersomaj Inc", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Navy700)
+                Text("Pharmacy • POS • Possibilities", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("তৈরি ও রক্ষণাবেক্ষণ: IT Amadersomaj Inc", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             }
         }
 
@@ -123,12 +124,12 @@ fun DocsScreen() {
         sections.forEach { section ->
             PharmaCard(contentPadding = PaddingValues(14.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(section.title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Navy700)
+                    Text(section.title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                     section.lines.forEach { line ->
                         Row(Modifier.fillMaxWidth()) {
-                            Text("•", fontSize = 12.sp, color = Navy700, fontWeight = FontWeight.Bold)
+                            Text("•", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.width(6.dp))
-                            Text(line, fontSize = 12.sp, color = Slate500, lineHeight = 18.sp, modifier = Modifier.weight(1f))
+                            Text(line, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 18.sp, modifier = Modifier.weight(1f))
                         }
                     }
                 }

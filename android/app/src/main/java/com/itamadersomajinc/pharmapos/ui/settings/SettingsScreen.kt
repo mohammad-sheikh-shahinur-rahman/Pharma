@@ -194,7 +194,7 @@ private fun ProfileTab(
             AppTextField(address, { address = it }, "ঠিকানা", singleLine = false, required = false)
             AppTextField(phone, { phone = it }, "মোবাইল নম্বর", keyboardType = KeyboardType.Phone, required = false)
             AppTextField(email, { email = it }, "ইমেইল", keyboardType = KeyboardType.Email, required = false)
-            Text("থার্মাল প্রিন্টার পেপার প্রস্থ", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Slate500)
+            Text("থার্মাল প্রিন্টার পেপার প্রস্থ", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 SelectChip("৫৮ মিমি", paper == "58mm", { paper = "58mm" })
                 SelectChip("৮০ মিমি", paper == "80mm", { paper = "80mm" })
@@ -229,7 +229,7 @@ private fun ProfileTab(
                     SelectChip(label, themeMode == id, { onSetTheme(id) })
                 }
             }
-            Text("নির্বাচিত থিম সাথে সাথে প্রয়োগ হয় এবং DataStore-এ সংরক্ষিত থাকে।", fontSize = 11.sp, color = Slate500)
+            Text("নির্বাচিত থিম সাথে সাথে প্রয়োগ হয় এবং DataStore-এ সংরক্ষিত থাকে।", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 
@@ -245,7 +245,7 @@ private fun ProfileTab(
                     onRerunOnboarding,
                     icon = Icons.Default.Refresh,
                     containerColor = Amber50,
-                    contentColor = Amber700,
+                    contentColor = com.itamadersomajinc.pharmapos.ui.components.warningColor(),
                     modifier = Modifier.weight(1f),
                     minHeight = 42.dp
                 )
@@ -254,14 +254,14 @@ private fun ProfileTab(
                     onLogout,
                     icon = Icons.Default.Logout,
                     containerColor = Rose50,
-                    contentColor = Rose700,
+                    contentColor = MaterialTheme.colorScheme.error,
                     modifier = Modifier.weight(1f),
                     minHeight = 42.dp
                 )
             }
             Text(
                 "PharmaPOS v${SeedData.APP_VERSION} · Pharmacy Management & POS System\nPharmacy • POS • Possibilities · IT Amadersomaj Inc",
-                fontSize = 11.sp, color = Slate500
+                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
@@ -278,20 +278,20 @@ private fun UsersTab(
     PharmaCard {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Security, contentDescription = null, tint = Navy700, modifier = Modifier.width(20.dp))
+                Icon(Icons.Default.Security, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.width(20.dp))
                 Spacer(Modifier.width(6.dp))
                 Text("ভূমিকা ও অনুমতি ম্যাট্রিক্স (RBAC)", fontSize = 14.sp, fontWeight = FontWeight.Bold)
             }
             Row(Modifier.fillMaxWidth()) {
-                Text("মডিউল", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Slate500, modifier = Modifier.weight(1f))
-                Text("সুপার এডমিন", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Slate500, modifier = Modifier.width(76.dp))
-                Text("ক্যাশিয়ার", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Slate500, modifier = Modifier.width(60.dp))
+                Text("মডিউল", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                Text("সুপার এডমিন", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(76.dp))
+                Text("ক্যাশিয়ার", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(60.dp))
             }
             rbacRows.forEach { row ->
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(row.feature, fontSize = 12.sp, modifier = Modifier.weight(1f))
-                    Text(if (row.admin) "✓ সম্পূর্ণ" else "✗", fontSize = 11.sp, color = if (row.admin) Green700 else Rose700, modifier = Modifier.width(76.dp))
-                    Text(if (row.cashier) "✓ সীমিত" else "✗ নিষিদ্ধ", fontSize = 11.sp, color = if (row.cashier) Green700 else Rose700, modifier = Modifier.width(60.dp))
+                    Text(if (row.admin) "✓ সম্পূর্ণ" else "✗", fontSize = 11.sp, color = if (row.admin) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error, modifier = Modifier.width(76.dp))
+                    Text(if (row.cashier) "✓ সীমিত" else "✗ নিষিদ্ধ", fontSize = 11.sp, color = if (row.cashier) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error, modifier = Modifier.width(60.dp))
                 }
             }
         }
@@ -301,7 +301,7 @@ private fun UsersTab(
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text("ব্যবহারকারী তালিকা (${bn(users.size)})", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                AppButton("নতুন ব্যবহারকারী", onAddUser, icon = Icons.Default.Add, containerColor = Navy50, contentColor = Navy700, minHeight = 36.dp)
+                AppButton("নতুন ব্যবহারকারী", onAddUser, icon = Icons.Default.Add, containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, minHeight = 36.dp)
             }
             users.forEach { user ->
                 Column(
@@ -315,8 +315,8 @@ private fun UsersTab(
                             if (user.isSuperAdmin) BadgePalette(Indigo50, Indigo700) else BadgePalette(Green50, Green700)
                         )
                     }
-                    Text("ইউজারনেম: ${user.username} · পিন: ${user.pin.ifBlank { Validators.DEFAULT_PIN }} · মোবাইল: ${user.phone.ifBlank { "—" }}", fontSize = 11.sp, color = Slate500, fontFamily = FontFamily.Monospace)
-                    Text("যোগদান: ${bn(user.created_at)} · অবস্থা: ${user.status}${if (user.id == currentUser.id) " · বর্তমান ব্যবহারকারী" else ""}", fontSize = 10.sp, color = Slate500)
+                    Text("ইউজারনেম: ${user.username} · পিন: ${user.pin.ifBlank { Validators.DEFAULT_PIN }} · মোবাইল: ${user.phone.ifBlank { "—" }}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace)
+                    Text("যোগদান: ${bn(user.created_at)} · অবস্থা: ${user.status}${if (user.id == currentUser.id) " · বর্তমান ব্যবহারকারী" else ""}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -326,7 +326,7 @@ private fun UsersTab(
                     modifier = Modifier.weight(1f),
                     minHeight = 42.dp
                 )
-                AppButton("লগআউট", onLogout, icon = Icons.Default.Logout, containerColor = Rose50, contentColor = Rose700, modifier = Modifier.weight(1f), minHeight = 42.dp)
+                AppButton("লগআউট", onLogout, icon = Icons.Default.Logout, containerColor = Rose50, contentColor = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f), minHeight = 42.dp)
             }
         }
     }
@@ -368,9 +368,9 @@ private fun AddUserDialog(
                 val err = Validators.validateNewUser(name, username)
                     ?: if (pin.length != 4) "৪-সংখ্যার পিন দিন (ডিফল্ট 1234)।" else null
                 if (err != null) error = err else onSave(name, username, role, phone, pin)
-            }) { Text("যোগ করুন", color = Navy700, fontWeight = FontWeight.Bold) }
+            }) { Text("যোগ করুন", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = Slate500) } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = MaterialTheme.colorScheme.onSurfaceVariant) } }
     )
 }
 
@@ -409,7 +409,7 @@ private fun SmsTab(
             AppTextField(senderId, { senderId = it }, "সেন্ডার আইডি", required = false)
             AppTextField(endpoint, { endpoint = it }, "এন্ডপয়েন্ট URL", required = false)
             SelectChip(if (enabled) "✓ গেটওয়ে সক্রিয়" else "গেটওয়ে নিষ্ক্রিয়", enabled, { enabled = !enabled })
-            Text("ডিফল্ট টেমপ্লেট (বকেয়া রিমাইন্ডার): ${config.due_reminder_template}", fontSize = 11.sp, color = Slate500)
+            Text("ডিফল্ট টেমপ্লেট (বকেয়া রিমাইন্ডার): ${config.due_reminder_template}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             AppButton(
                 "কনফিগারেশন সংরক্ষণ করুন",
                 { onSave(config.copy(provider = provider, api_token = token.trim(), sender_id = senderId.trim(), endpoint_url = endpoint.trim(), is_enabled = enabled)) },
@@ -439,26 +439,26 @@ private fun SmsTab(
                     }
                 },
                 enabled = !isBusy,
-                containerColor = Green700,
+                containerColor = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier.fillMaxWidth(),
                 minHeight = 44.dp
             )
-            Text("ফার্মেসি: ${pharmacyName.ifBlank { "ফার্মাপিওস" }} · নেটওয়ার্ক না থাকলে মেসেজ লোকালি কিউ হবে (অফলাইন ফলব্যাক)।", fontSize = 10.sp, color = Slate500)
+            Text("ফার্মেসি: ${pharmacyName.ifBlank { "ফার্মাপিওস" }} · নেটওয়ার্ক না থাকলে মেসেজ লোকালি কিউ হবে (অফলাইন ফলব্যাক)।", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 
     PharmaCard(contentPadding = PaddingValues(12.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("এসএমএস লগ (${bn(logs.size)})", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            if (logs.isEmpty()) Text("এখনো কোনো এসএমএস পাঠানো হয়নি।", fontSize = 12.sp, color = Slate500)
+            if (logs.isEmpty()) Text("এখনো কোনো এসএমএস পাঠানো হয়নি।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             logs.take(15).forEach { log ->
                 Column(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("${log.recipient_name} · ${log.recipient_phone}", fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                         Badge(log.status, if (log.status == "SENT") BadgePalette(Green50, Green700) else BadgePalette(Rose50, Rose700))
                     }
-                    Text(log.message, fontSize = 11.sp, color = Slate500, maxLines = 2)
-                    Text("${log.provider} · ${log.sent_at.take(19).replace("T", " ")} · ${log.response_code ?: ""}", fontSize = 10.sp, color = Slate500, fontFamily = FontFamily.Monospace)
+                    Text(log.message, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                    Text("${log.provider} · ${log.sent_at.take(19).replace("T", " ")} · ${log.response_code ?: ""}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace)
                 }
             }
         }
@@ -479,7 +479,7 @@ private fun BackupTab(
     PharmaCard {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Storage, contentDescription = null, tint = Navy700, modifier = Modifier.width(20.dp))
+                Icon(Icons.Default.Storage, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.width(20.dp))
                 Spacer(Modifier.width(6.dp))
                 Text("ব্যাকআপ কনফিগারেশন", fontSize = 14.sp, fontWeight = FontWeight.Bold)
             }
@@ -488,7 +488,7 @@ private fun BackupTab(
             KeyValueRow("এনক্রিপশন", config.encryption_algorithm)
             SelectChip(if (config.encryption_enabled) "✓ AES-256-GCM এনক্রিপশন চালু" else "এনক্রিপশন বন্ধ", config.encryption_enabled, { onEncryption(!config.encryption_enabled) })
             Spacer(Modifier.height(2.dp))
-            Text("গুগল ড্রাইভ কানেকশন (কনফিগারেশন)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Slate500)
+            Text("গুগল ড্রাইভ কানেকশন (কনফিগারেশন)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
             InfoBanner(
                 "গুগল ড্রাইভ ক্লাউড আপলোড এই সংস্করণে বাস্তবায়িত হয়নি; ব্যাকআপ ফাইল AES-256-GCM এনক্রিপ্ট করে ফোনের স্টোরেজ ও Downloads/PharmaPOS ফোল্ডারে সংরক্ষিত হয়।",
                 BadgePalette(Indigo50, Indigo700)
@@ -506,19 +506,19 @@ private fun BackupTab(
                 modifier = Modifier.fillMaxWidth(),
                 minHeight = 44.dp
             )
-            Text("ব্যাকআপে সম্পূর্ণ ডেটাবেজ JSON স্ন্যাপশট (ফার্মেসি প্রোফাইল, ওষুধ, ব্যাচ, বিক্রয়, খরচ, বকেয়া, ক্লোজিং, ব্যবহারকারী) অন্তর্ভুক্ত থাকে।", fontSize = 10.sp, color = Slate500)
+            Text("ব্যাকআপে সম্পূর্ণ ডেটাবেজ JSON স্ন্যাপশট (ফার্মেসি প্রোফাইল, ওষুধ, ব্যাচ, বিক্রয়, খরচ, বকেয়া, ক্লোজিং, ব্যবহারকারী) অন্তর্ভুক্ত থাকে।", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 
     PharmaCard(contentPadding = PaddingValues(12.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("ব্যাকআপ ইতিহাস (${bn(history.size)})", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            if (history.isEmpty()) Text("এখনো কোনো ব্যাকআপ নেই।", fontSize = 12.sp, color = Slate500)
+            if (history.isEmpty()) Text("এখনো কোনো ব্যাকআপ নেই।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             history.take(10).forEach { b ->
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(b.filename, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-                        Text("${b.created_at} · ${bn(b.size_kb)} KB · ${b.storage_type}${if (b.is_encrypted) " · এনক্রিপ্টেড" else ""}", fontSize = 10.sp, color = Slate500)
+                        Text("${b.created_at} · ${bn(b.size_kb)} KB · ${b.storage_type}${if (b.is_encrypted) " · এনক্রিপ্টেড" else ""}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Badge(b.status, BadgePalette(Green50, Green700))
                 }

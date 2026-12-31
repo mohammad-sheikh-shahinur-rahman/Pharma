@@ -119,15 +119,15 @@ fun LoginContent(
             PharmacyLogo(profile.logo_url, size = 60.dp, fallback = profile.pharmacy_name.take(1).ifEmpty { "ফ" })
             Spacer(Modifier.height(8.dp))
             Text("ফার্মাপিওএস", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
-            Text("Pharmacy • POS • Possibilities", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Navy700)
+            Text("Pharmacy • POS • Possibilities", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(6.dp))
             Row(
-                modifier = Modifier.clip(RoundedCornerShape(50)).background(Green50).padding(horizontal = 12.dp, vertical = 4.dp),
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 12.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Default.WifiOff, contentDescription = null, tint = Green700, modifier = Modifier.size(14.dp))
+                Icon(Icons.Default.WifiOff, contentDescription = null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("১০০% অফলাইন সিস্টেম সচল", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Green700)
+                Text("১০০% অফলাইন সিস্টেম সচল", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.secondary)
             }
         }
         Spacer(Modifier.height(14.dp))
@@ -139,7 +139,7 @@ fun LoginContent(
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(profile.pharmacy_name.ifBlank { "জনতা মডেল ফার্মেসি" }, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                    Text(profile.drug_license_no.ifBlank { "ড্রাগ লাইসেন্সকৃত" }, fontSize = 11.sp, color = Slate500, maxLines = 1)
+                    Text(profile.drug_license_no.ifBlank { "ড্রাগ লাইসেন্সকৃত" }, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                 }
                 Badge("সংস্করণ ${bn(SeedData.APP_VERSION)}", statusPalette("navy"))
             }
@@ -151,7 +151,7 @@ fun LoginContent(
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("কাউন্টার ও স্টাফ লগইন", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    Text("লগইন করতে আপনার ব্যবহারকারী নির্বাচন করে ৪-সংখ্যার পিন দিন", fontSize = 12.sp, color = Slate500, textAlign = TextAlign.Center)
+                    Text("লগইন করতে আপনার ব্যবহারকারী নির্বাচন করে ৪-সংখ্যার পিন দিন", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 }
 
                 if (state.error != null) {
@@ -166,14 +166,14 @@ fun LoginContent(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(14.dp))
-                                .background(if (selected) com.itamadersomajinc.pharmapos.ui.theme.Navy50 else MaterialTheme.colorScheme.surface)
+                                .background(if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface)
                                 .clickable { onSelectUser(u) }
                                 .padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
                                 modifier = Modifier.size(30.dp).clip(CircleShape)
-                                    .background(if (u.isSuperAdmin) Indigo700 else Green700),
+                                    .background(if (u.isSuperAdmin) Indigo700 else MaterialTheme.colorScheme.secondary),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(if (u.isSuperAdmin) "অ্যা" else "ক্যা", color = White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
@@ -181,7 +181,7 @@ fun LoginContent(
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(u.name, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                                Text("@${u.username}", fontSize = 11.sp, color = Slate400, fontFamily = FontFamily.Monospace)
+                                Text("@${u.username}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f), fontFamily = FontFamily.Monospace)
                             }
                             Badge(
                                 if (u.isSuperAdmin) "সুপার এডমিন" else "ক্যাশিয়ার",
@@ -198,14 +198,14 @@ fun LoginContent(
                         value = state.entered,
                         onValueChange = onEnteredChange,
                         modifier = Modifier.fillMaxWidth().testTag("login_pin_input"),
-                        placeholder = { Text("পিন লিখুন (যেমন: 1234)", color = Slate400) },
+                        placeholder = { Text("পিন লিখুন (যেমন: 1234)", color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)) },
                         singleLine = true,
                         textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, fontSize = 16.sp),
                         visualTransformation = if (state.showPassword) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                         trailingIcon = {
                             IconButton(onClick = onTogglePassword) {
-                                Icon(if (state.showPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility, contentDescription = "পিন দেখুন", tint = Slate400)
+                                Icon(if (state.showPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility, contentDescription = "পিন দেখুন", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         },
                         shape = RoundedCornerShape(14.dp)
@@ -223,12 +223,12 @@ fun LoginContent(
                                         .weight(1f)
                                         .height(46.dp)
                                         .clip(RoundedCornerShape(14.dp))
-                                        .background(Slate100)
+                                        .background(MaterialTheme.colorScheme.surfaceVariant)
                                         .clickable { onKey(key) }
                                         .testTag("login_key_$key"),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(key, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Slate900, fontFamily = FontFamily.Monospace)
+                                    Text(key, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, fontFamily = FontFamily.Monospace)
                                 }
                             }
                         }
@@ -242,14 +242,14 @@ fun LoginContent(
                 )
 
                 TextButton(onClick = onRerunOnboarding, modifier = Modifier.fillMaxWidth().testTag("login_rerun_onboarding")) {
-                    Text("প্রথমবারের অনবোর্ডিং সেটআপ উইজার্ড পুনরায় দেখুন", fontSize = 12.sp, color = Navy700, fontWeight = FontWeight.Bold)
+                    Text("প্রথমবারের অনবোর্ডিং সেটআপ উইজার্ড পুনরায় দেখুন", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                 }
             }
         }
         Spacer(Modifier.height(16.dp))
         Text(
             "IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত",
-            fontSize = 11.sp, color = Slate500, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
+            fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
         )
     }
 }

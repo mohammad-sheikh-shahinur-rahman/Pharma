@@ -2,6 +2,7 @@ package com.itamadersomajinc.pharmapos.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -44,6 +46,7 @@ import com.itamadersomajinc.pharmapos.domain.engine.ExpiryAnalysis
 import com.itamadersomajinc.pharmapos.domain.engine.ExpiryStatus
 import com.itamadersomajinc.pharmapos.domain.engine.UnitCalculator
 import com.itamadersomajinc.pharmapos.ui.theme.Amber50
+import com.itamadersomajinc.pharmapos.ui.theme.Amber600
 import com.itamadersomajinc.pharmapos.ui.theme.Amber700
 import com.itamadersomajinc.pharmapos.ui.theme.Green50
 import com.itamadersomajinc.pharmapos.ui.theme.Navy100
@@ -81,9 +84,9 @@ fun statusPalette(key: String): BadgePalette = when (key) {
 fun Badge(text: String, palette: BadgePalette, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(50))
             .background(palette.bg)
-            .padding(horizontal = 8.dp, vertical = 3.dp)
+            .padding(horizontal = 9.dp, vertical = 3.dp)
     ) {
         Text(text = text, color = palette.fg, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
@@ -138,9 +141,9 @@ fun MetricCard(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text(title, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                 Box(
-                    modifier = Modifier.size(34.dp).clip(RoundedCornerShape(12.dp)).background(accent.bg),
+                    modifier = Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(accent.bg),
                     contentAlignment = Alignment.Center
-                ) { Icon(icon, contentDescription = null, tint = accent.fg, modifier = Modifier.size(18.dp)) }
+                ) { Icon(icon, contentDescription = null, tint = accent.fg, modifier = Modifier.size(19.dp)) }
             }
             Spacer(Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.Bottom) {
@@ -161,7 +164,7 @@ fun SectionHeader(title: String, icon: ImageVector? = null, modifier: Modifier =
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (icon != null) {
-                Icon(icon, contentDescription = null, tint = Navy700, modifier = Modifier.size(18.dp))
+                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
             }
             Text(title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -176,8 +179,8 @@ fun AppButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    containerColor: Color = Navy700,
-    contentColor: Color = Color.White,
+    containerColor: Color? = null,
+    contentColor: Color? = null,
     icon: ImageVector? = null,
     minHeight: Dp = 48.dp
 ) {
@@ -185,8 +188,14 @@ fun AppButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.height(minHeight),
-        shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = containerColor, contentColor = contentColor),
+        shape = RoundedCornerShape(16.dp),
+        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = containerColor ?: MaterialTheme.colorScheme.primary,
+            contentColor = contentColor ?: MaterialTheme.colorScheme.onPrimary,
+            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        ),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
     ) {
         if (icon != null) {
@@ -228,21 +237,24 @@ fun AppTextField(
             value = value,
             onValueChange = onValueChange,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = placeholder?.let { { Text(it, fontSize = 14.sp, color = Slate400) } },
+            placeholder = placeholder?.let { { Text(it, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)) } },
             singleLine = singleLine,
             maxLines = maxLines,
             enabled = enabled,
-            textStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp),
+            textStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface),
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             visualTransformation = visualTransformation,
             trailingIcon = trailingIcon,
-            prefix = leadingText?.let { { Text(it, color = Slate500, fontWeight = FontWeight.Bold) } },
-            shape = RoundedCornerShape(14.dp),
+            prefix = leadingText?.let { { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold) } },
+            shape = RoundedCornerShape(16.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surface,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                focusedBorderColor = Navy700,
-                unfocusedBorderColor = MaterialTheme.colorScheme.outline
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                cursorColor = MaterialTheme.colorScheme.primary
             )
         )
     }
@@ -251,7 +263,7 @@ fun AppTextField(
 @Composable
 fun ErrorBanner(text: String, modifier: Modifier = Modifier) {
     Row(
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Rose50).padding(12.dp),
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Rose50).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(8.dp).clip(RoundedCornerShape(4.dp)).background(Color(0xFFF43F5E)))
@@ -263,7 +275,7 @@ fun ErrorBanner(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun InfoBanner(text: String, palette: BadgePalette = BadgePalette(Green50, com.itamadersomajinc.pharmapos.ui.theme.Green700), modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(palette.bg).padding(12.dp)
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(palette.bg).padding(12.dp)
     ) { Text(text, color = palette.fg, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, lineHeight = 18.sp) }
 }
 
@@ -273,7 +285,7 @@ fun EmptyState(text: String, modifier: Modifier = Modifier) {
         text = text,
         modifier = modifier.fillMaxWidth().padding(32.dp),
         textAlign = TextAlign.Center,
-        color = Slate500,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 13.sp
     )
 }
@@ -288,22 +300,52 @@ fun KeyValueRow(label: String, value: String, valueColor: Color = MaterialTheme.
 }
 
 @Composable
-fun SelectChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Box(
+fun SelectChip(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    leadingIcon: ImageVector? = null
+) {
+    Row(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (selected) Navy700 else MaterialTheme.colorScheme.surfaceVariant)
+            .clip(RoundedCornerShape(50))
+            .background(if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
+            .border(
+                BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
+                RoundedCornerShape(50)
+            )
             .clickable { onClick() }
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(horizontal = 13.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
     ) {
+        if (leadingIcon != null) {
+            Icon(
+                leadingIcon, contentDescription = null,
+                tint = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(15.dp)
+            )
+            Spacer(Modifier.width(5.dp))
+        }
         Text(
             text,
             fontSize = 12.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+            color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
+
+/** Amber tone that stays readable in both light and dark themes. */
+@Composable
+fun warningColor(): Color = if (isSystemInDarkTheme()) Color(0xFFFBBF24) else Amber700
+
+/** Soft amber tone for secondary warning text on dark surfaces. */
+@Composable
+fun warningSoftColor(): Color = if (isSystemInDarkTheme()) Color(0xFFFDE68A) else Amber600
 
 @Composable
 fun DividerLine() {

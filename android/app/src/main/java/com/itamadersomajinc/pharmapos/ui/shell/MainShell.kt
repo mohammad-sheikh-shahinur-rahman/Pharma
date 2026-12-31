@@ -267,32 +267,32 @@ private fun AppHeader(
         PharmacyLogo(logoPath, size = 36.dp)
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(subtitle + " · PharmaPOS", fontSize = 10.sp, color = Slate400, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(subtitle + " · PharmaPOS", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
         }
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(12.dp))
-                .background(Slate100)
+                .background(MaterialTheme.colorScheme.surfaceVariant)
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
-                modifier = Modifier.size(22.dp).clip(CircleShape).background(if (isSuperAdmin) Indigo700 else Green700),
+                modifier = Modifier.size(22.dp).clip(CircleShape).background(if (isSuperAdmin) Indigo700 else MaterialTheme.colorScheme.secondary),
                 contentAlignment = Alignment.Center
             ) { Text(if (isSuperAdmin) "অ্যা" else "ক্যা", color = White, fontSize = 9.sp, fontWeight = FontWeight.Bold) }
             if (showQuickPos) {
                 Spacer(Modifier.width(6.dp))
                 IconButton(onClick = onQuickPos, modifier = Modifier.size(32.dp).testTag("header_quick_pos")) {
-                    Icon(Icons.Default.AddShoppingCart, contentDescription = "নতুন বিক্রয়", tint = Navy700, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.AddShoppingCart, contentDescription = "নতুন বিক্রয়", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                 }
             }
         }
         IconButton(onClick = onSettings, modifier = Modifier.testTag("header_settings")) {
-            Icon(Icons.Default.Settings, contentDescription = "সেটিংস", tint = Slate500, modifier = Modifier.size(20.dp))
+            Icon(Icons.Default.Settings, contentDescription = "সেটিংস", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
         }
         IconButton(onClick = onLogout, modifier = Modifier.testTag("header_logout")) {
-            Icon(Icons.Default.Logout, contentDescription = "লগআউট", tint = Slate500, modifier = Modifier.size(20.dp))
+            Icon(Icons.Default.Logout, contentDescription = "লগআউট", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -330,11 +330,11 @@ private fun BottomBar(route: String, cartCount: Int, onNavigate: (String) -> Uni
                 },
                 label = { Text(item.label, fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Navy700,
-                    selectedTextColor = Navy700,
-                    indicatorColor = com.itamadersomajinc.pharmapos.ui.theme.Navy50,
-                    unselectedIconColor = Slate500,
-                    unselectedTextColor = Slate500
+                    selectedIconColor = MaterialTheme.colorScheme.primary,
+                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             )
         }
@@ -345,11 +345,11 @@ private fun BottomBar(route: String, cartCount: Int, onNavigate: (String) -> Uni
             icon = { Icon(Icons.Default.Menu, contentDescription = "আরও") },
             label = { Text("আরও", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
             colors = NavigationBarItemDefaults.colors(
-                selectedIconColor = Navy700,
-                selectedTextColor = Navy700,
-                indicatorColor = com.itamadersomajinc.pharmapos.ui.theme.Navy50,
-                unselectedIconColor = Slate500,
-                unselectedTextColor = Slate500
+                selectedIconColor = MaterialTheme.colorScheme.primary,
+                selectedTextColor = MaterialTheme.colorScheme.primary,
+                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
             )
         )
     }
@@ -387,15 +387,15 @@ private fun MoreSheetContent(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(16.dp))
-                            .background(if (active) com.itamadersomajinc.pharmapos.ui.theme.Navy50 else Slate100)
+                            .background(if (active) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
                             .clickable { onNavigate(dest) }
                             .padding(14.dp)
                             .testTag("more_$dest"),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(icon, contentDescription = null, tint = if (active) Navy700 else Slate500, modifier = Modifier.size(18.dp))
+                        Icon(icon, contentDescription = null, tint = if (active) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (active) Navy700 else MaterialTheme.colorScheme.onSurface)
+                        Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (active) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }
@@ -403,12 +403,12 @@ private fun MoreSheetContent(
         }
         Spacer(Modifier.size(8.dp))
         Row(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Slate100).padding(12.dp),
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
                 Text(user.name, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(if (user.isSuperAdmin) "সুপার এডমিন (মালিক)" else "ক্যাশিয়ার (স্টাফ)", fontSize = 11.sp, color = Slate500)
+                Text(if (user.isSuperAdmin) "সুপার এডমিন (মালিক)" else "ক্যাশিয়ার (স্টাফ)", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             com.itamadersomajinc.pharmapos.ui.components.AppButton(
                 text = if (user.isSuperAdmin) "ক্যাশিয়ারে যান" else "এডমিনে যান",
@@ -423,11 +423,11 @@ private fun MoreSheetContent(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             com.itamadersomajinc.pharmapos.ui.components.AppButton(
                 text = "মোবাইল ভিউ", onClick = onMobilePos, icon = Icons.Default.Smartphone,
-                containerColor = Slate100, contentColor = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f)
+                containerColor = MaterialTheme.colorScheme.surfaceVariant, contentColor = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f)
             )
             com.itamadersomajinc.pharmapos.ui.components.AppButton(
                 text = "লগআউট", onClick = onLogout, icon = Icons.Default.Logout,
-                containerColor = com.itamadersomajinc.pharmapos.ui.theme.Rose50, contentColor = Rose700, modifier = Modifier.weight(1f)
+                containerColor = com.itamadersomajinc.pharmapos.ui.theme.Rose50, contentColor = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f)
             )
         }
     }

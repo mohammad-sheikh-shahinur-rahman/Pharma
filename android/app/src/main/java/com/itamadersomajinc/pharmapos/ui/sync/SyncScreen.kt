@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Storage
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -145,7 +146,7 @@ fun SyncScreen(
                 KeyValueRow("সর্বশেষ পরিবর্তন (HLC)", state.latestHlc)
                 Text(
                     "* মাল্টি-ডিভাইস LAN সিঙ্ক সার্ভার এই নেটিভ সংস্করণে নেই; CRDT লগ ভবিষ্যতের সিঙ্কের জন্য সব পরিবর্তন সংরক্ষণ করছে।",
-                    fontSize = 10.sp, color = Slate500
+                    fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -186,7 +187,7 @@ fun SyncScreen(
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text(b.filename, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-                                Text("${b.created_at} · ${bn(b.size_kb)} KB · ${b.storage_type}", fontSize = 10.sp, color = Slate500)
+                                Text("${b.created_at} · ${bn(b.size_kb)} KB · ${b.storage_type}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Badge(b.status, BadgePalette(Green50, Green700))
                         }
@@ -199,8 +200,8 @@ fun SyncScreen(
             text = "মোবাইল বিক্রয় কাউন্টার খুলুন",
             onClick = onOpenMobilePos,
             icon = Icons.Default.Smartphone,
-            containerColor = Green50,
-            contentColor = Green700,
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.fillMaxWidth(),
             minHeight = 46.dp
         )
@@ -210,7 +211,7 @@ fun SyncScreen(
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("CRDT পরিবর্তন ইতিহাস (সর্বশেষ ২০টি)", fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 if (state.crdtLog.isEmpty()) {
-                    Text("এখনো কোনো পরিবর্তন লগ নেই। বিক্রয় করলে এখানে HLC এন্ট্রি যুক্ত হবে।", fontSize = 12.sp, color = Slate500)
+                    Text("এখনো কোনো পরিবর্তন লগ নেই। বিক্রয় করলে এখানে HLC এন্ট্রি যুক্ত হবে।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 state.crdtLog.take(20).forEach { entry ->
                     Column(
@@ -219,9 +220,9 @@ fun SyncScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Badge("${entry.table_name} · ${entry.operation}", BadgePalette(Navy50, Navy700))
                             Spacer(Modifier.weight(1f))
-                            Text(entry.hlc_timestamp, fontSize = 10.sp, color = Slate500, fontFamily = FontFamily.Monospace)
+                            Text(entry.hlc_timestamp, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace)
                         }
-                        Text("রেকর্ড: ${entry.record_id} · নোড: ${entry.node_id}", fontSize = 10.sp, color = Slate500, fontFamily = FontFamily.Monospace)
+                        Text("রেকর্ড: ${entry.record_id} · নোড: ${entry.node_id}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace)
                     }
                 }
             }

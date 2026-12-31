@@ -66,7 +66,7 @@ fun ReceiptDialog(
         title = {
             Column {
                 Text(profile.pharmacy_name.ifBlank { "ক্যাশ মেমো" } + " · থার্মাল প্রিন্ট প্রিভিউ", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("${sale.invoice_number} · পরিষ্কার বাংলা ফন্ট রেন্ডার", fontSize = 11.sp, color = Slate500)
+                Text("${sale.invoice_number} · পরিষ্কার বাংলা ফন্ট রেন্ডার", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         text = {
@@ -86,7 +86,7 @@ fun ReceiptDialog(
                     ReceiptPaperPreview(sale, profile)
                     Text(
                         "* বাংলা যুক্তাক্ষর অক্ষত রাখতে মেমোটি ১-বিট বিটম্যাপে রূপান্তর করে ESC/POS হেডার ডেটায় পাঠানো হয়।",
-                        fontSize = 11.sp, color = Slate500
+                        fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else {
                     InfoBanner(
@@ -118,7 +118,7 @@ fun ReceiptDialog(
                             onMessage("ESC/POS ফাইল সংরক্ষিত হয়েছে: $path")
                         }.onFailure { onMessage(it.message ?: "ফাইল সংরক্ষণ ব্যর্থ হয়েছে") }
                     }
-                }) { Text("ESC/POS (.bin)", fontSize = 12.sp, color = Navy700, fontWeight = FontWeight.Bold) }
+                }) { Text("ESC/POS (.bin)", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
                 TextButton(onClick = {
                     val b = bitmap
                     if (b != null) {
@@ -132,8 +132,8 @@ fun ReceiptDialog(
                             onMessage("PNG ইমেজ সংরক্ষিত হয়েছে: $path")
                         }.onFailure { onMessage(it.message ?: "ছবি সংরক্ষণ ব্যর্থ হয়েছে") }
                     }
-                }) { Text("PNG", fontSize = 12.sp, color = Navy700, fontWeight = FontWeight.Bold) }
-                TextButton(onClick = onClose) { Text("বন্ধ", fontSize = 12.sp, color = Slate500) }
+                }) { Text("PNG", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
+                TextButton(onClick = onClose) { Text("বন্ধ", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         },
         dismissButton = {
@@ -148,7 +148,7 @@ fun ReceiptDialog(
                         }.onFailure { onMessage(it.message ?: "প্রিন্ট ব্যর্থ হয়েছে") }
                     }
                 },
-                containerColor = Navy700,
+                containerColor = MaterialTheme.colorScheme.primary,
                 minHeight = 40.dp
             )
         }
@@ -166,8 +166,8 @@ fun ReceiptPaperPreview(sale: SaleTransaction, profile: PharmacyProfile) {
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         Text(profile.pharmacy_name.ifBlank { "ফার্মাপিওএস মডেল ফার্মেসি" }, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.Black, modifier = Modifier.fillMaxWidth())
-        Text(profile.address, fontSize = 11.sp, color = Slate500)
-        Text("মোবাইল: ${profile.phone} · লাইসেন্স: ${profile.drug_license_no}", fontSize = 10.sp, color = Slate500)
+        Text(profile.address, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("মোবাইল: ${profile.phone} · লাইসেন্স: ${profile.drug_license_no}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         DashedLine()
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text("ইনভয়েস: ${sale.invoice_number}", fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = androidx.compose.ui.graphics.Color.Black)
@@ -197,7 +197,7 @@ fun ReceiptPaperPreview(sale: SaleTransaction, profile: PharmacyProfile) {
             }
             Text(
                 "${bn(item.quantity)} ${UnitCalculator.unitLabelBn(item.selected_unit)} (${bn(item.total_pieces)} পিস) · ব্যাচ: ${item.allocated_batches.joinToString(",") { it.batch_number }}",
-                fontSize = 10.sp, color = Slate500
+                fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         DashedLine()
@@ -208,7 +208,7 @@ fun ReceiptPaperPreview(sale: SaleTransaction, profile: PharmacyProfile) {
         ReceiptTotalRow("ফেরত:", taka(sale.change_returned))
         DashedLine()
         Text("ধন্যবাদ! আবার আসবেন।", fontSize = 11.sp, color = androidx.compose.ui.graphics.Color.Black, modifier = Modifier.fillMaxWidth())
-        Text("PharmaPOS · IT Amadersomaj Inc", fontSize = 9.sp, color = Slate500)
+        Text("PharmaPOS · IT Amadersomaj Inc", fontSize = 9.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -223,6 +223,6 @@ private fun ReceiptTotalRow(label: String, value: String, bold: Boolean = false)
 @Composable
 private fun DashedLine() {
     Box(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-        Text("----------------------------------------", fontSize = 8.sp, color = Slate500, fontFamily = FontFamily.Monospace, maxLines = 1)
+        Text("----------------------------------------", fontSize = 8.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace, maxLines = 1)
     }
 }

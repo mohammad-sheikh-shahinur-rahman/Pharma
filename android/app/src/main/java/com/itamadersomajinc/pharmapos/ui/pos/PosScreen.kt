@@ -124,7 +124,7 @@ fun PosScreen(
             text = { Text("আপনি কি কার্টের সমস্ত ওষুধ মুছে ফেলতে চান?") },
             confirmButton = {
                 TextButton(onClick = { viewModel.clearCart(); showClearConfirm = false }) {
-                    Text("হ্যাঁ, খালি করুন", color = Rose700, fontWeight = FontWeight.Bold)
+                    Text("হ্যাঁ, খালি করুন", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = { TextButton(onClick = { showClearConfirm = false }) { Text("বাতিল") } }
@@ -172,17 +172,17 @@ fun PosContent(
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Amber50).padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Default.Warning, contentDescription = null, tint = Amber700, modifier = Modifier.size(20.dp))
+                Icon(Icons.Default.Warning, contentDescription = null, tint = com.itamadersomajinc.pharmapos.ui.components.warningColor(), modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("কার্টে অ্যান্টিবায়োটিক রয়েছে (তথ্য ঐচ্ছিক)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Amber700)
-                    Text("ভীড়ের মধ্যে তথ্য দেয়া সম্ভব না হলে সরাসরি বিল করতে পারবেন; নাম ও BMDC বাধ্যতামূলক নয়।", fontSize = 11.sp, color = Amber700)
+                    Text("কার্টে অ্যান্টিবায়োটিক রয়েছে (তথ্য ঐচ্ছিক)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = com.itamadersomajinc.pharmapos.ui.components.warningColor())
+                    Text("ভীড়ের মধ্যে তথ্য দেয়া সম্ভব না হলে সরাসরি বিল করতে পারবেন; নাম ও BMDC বাধ্যতামূলক নয়।", fontSize = 11.sp, color = com.itamadersomajinc.pharmapos.ui.components.warningColor())
                 }
             }
             AppButton(
                 text = if (state.prescription != null) "✓ প্রেসক্রিপশন সংরক্ষিত" else "প্রেসক্রিপশন দিন (ঐচ্ছিক)",
                 onClick = onOpenPrescription,
-                containerColor = if (state.prescription != null) Green600 else Amber700,
+                containerColor = if (state.prescription != null) Green600 else com.itamadersomajinc.pharmapos.ui.components.warningColor(),
                 modifier = Modifier.fillMaxWidth(),
                 minHeight = 42.dp
             )
@@ -192,10 +192,10 @@ fun PosContent(
         PharmaCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(12.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text("FTS5 Trigram সার্চ ইঞ্জিন সক্রিয় (<১ms)", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Navy700)
+                    Text("FTS5 Trigram সার্চ ইঞ্জিন সক্রিয় (<১ms)", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                     Text(
                         if (state.searchResults.isNotEmpty()) "${bn(state.searchResults.size)} টি ম্যাচ" else "কোনো ফলাফল নেই",
-                        fontSize = 10.sp, color = Slate400, fontFamily = FontFamily.Monospace
+                        fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f), fontFamily = FontFamily.Monospace
                     )
                 }
                 AppTextField(
@@ -221,7 +221,7 @@ fun PosContent(
         // Medicine list
         if (state.searchResults.isEmpty()) {
             PharmaCard {
-                Text("কোনো ওষুধ পাওয়া যায়নি। ওষুধের নাম বা জেনেরিক নাম লিখে খুঁজুন।", fontSize = 12.sp, color = Slate500, modifier = Modifier.fillMaxWidth().padding(12.dp))
+                Text("কোনো ওষুধ পাওয়া যায়নি। ওষুধের নাম বা জেনেরিক নাম লিখে খুঁজুন।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().padding(12.dp))
             }
         } else {
             state.searchResults.forEach { product ->
@@ -244,14 +244,14 @@ fun PosContent(
                     )
                     if (state.cart.isNotEmpty()) {
                         TextButton(onClick = onClearCart) {
-                            Icon(Icons.Default.Delete, contentDescription = null, tint = Rose700, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("খালি করুন", fontSize = 12.sp, color = Rose700, fontWeight = FontWeight.Bold)
+                            Text("খালি করুন", fontSize = 12.sp, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
                 if (state.cart.isEmpty()) {
-                    Text("কার্টে কোনো ওষুধ নেই। উপরের তালিকা থেকে ওষুধ যোগ করুন।", fontSize = 12.sp, color = Slate500, modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp))
+                    Text("কার্টে কোনো ওষুধ নেই। উপরের তালিকা থেকে ওষুধ যোগ করুন।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp))
                 } else {
                     state.cart.forEach { item ->
                         CartRow(
@@ -271,7 +271,7 @@ fun PosContent(
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text("ক্রেতার তথ্য (ঐচ্ছিক)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (state.customerName.isNotBlank() || state.customerPhone.isNotBlank()) {
-                        TextButton(onClick = onClearCustomer) { Text("মুছুন", fontSize = 11.sp, color = Slate400) }
+                        TextButton(onClick = onClearCustomer) { Text("মুছুন", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)) }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -300,11 +300,11 @@ fun PosContent(
                         shape = RoundedCornerShape(10.dp)
                     )
                     Spacer(Modifier.weight(1f))
-                    Text("- ${taka(state.discountAmount)}", fontSize = 13.sp, color = Green700, fontFamily = FontFamily.Monospace)
+                    Text("- ${taka(state.discountAmount)}", fontSize = 13.sp, color = MaterialTheme.colorScheme.secondary, fontFamily = FontFamily.Monospace)
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text("সর্বমোট প্রদেয়:", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                    Text(taka(state.netPayable), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Navy700, fontFamily = FontFamily.Monospace)
+                    Text(taka(state.netPayable), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, fontFamily = FontFamily.Monospace)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppTextField(
@@ -322,7 +322,7 @@ fun PosContent(
                             Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)).padding(horizontal = 12.dp),
                             contentAlignment = Alignment.CenterStart
                         ) {
-                            Text(taka(state.changeDue), fontSize = 14.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = Green700)
+                            Text(taka(state.changeDue), fontSize = 14.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.secondary)
                         }
                     }
                 }
@@ -362,7 +362,7 @@ private fun ProductRow(
                 Spacer(Modifier.weight(1f))
                 Text("প্রতি পাতা: ${taka(product.mrp_per_strip)}", fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
             }
-            Text("${product.generic_name} · ${product.manufacturer}", fontSize = 11.sp, color = Slate500, maxLines = 1)
+            Text("${product.generic_name} · ${product.manufacturer}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Badge("মজুদ: ${breakdown.formattedBengali}", com.itamadersomajinc.pharmapos.ui.components.BadgePalette(com.itamadersomajinc.pharmapos.ui.theme.Green50, Green700))
                 if (expiry != null && expiry.status != com.itamadersomajinc.pharmapos.domain.engine.ExpiryStatus.HEALTHY) {
@@ -393,11 +393,11 @@ private fun CartRow(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f)) {
                 Text(item.product.brand_name, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                Text("${item.product.generic_name} · ${item.product.dosage_form}", fontSize = 11.sp, color = Slate500)
+                Text("${item.product.generic_name} · ${item.product.dosage_form}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text(taka(item.final_price), fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-                Text("একক: ${taka(item.unit_price)}", fontSize = 10.sp, color = Slate400)
+                Text("একক: ${taka(item.unit_price)}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f))
             }
         }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -406,7 +406,7 @@ private fun CartRow(
             }
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("পরিমাণ", fontSize = 11.sp, color = Slate500, modifier = Modifier.weight(1f))
+            Text("পরিমাণ", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
             IconButton(onClick = { onQtyChange(item.id, -1) }, modifier = Modifier.size(32.dp)) {
                 Icon(Icons.Default.Remove, contentDescription = "কমান", modifier = Modifier.size(16.dp))
             }
@@ -415,13 +415,13 @@ private fun CartRow(
                 Icon(Icons.Default.Add, contentDescription = "বাড়ান", modifier = Modifier.size(16.dp))
             }
             IconButton(onClick = { onRemove(item.id) }, modifier = Modifier.size(32.dp)) {
-                Icon(Icons.Default.Delete, contentDescription = "মুছুন", tint = Slate400, modifier = Modifier.size(16.dp))
+                Icon(Icons.Default.Delete, contentDescription = "মুছুন", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
             }
         }
-        Text("= ${bn(item.total_pieces)} পিস", fontSize = 10.sp, color = Slate400, fontFamily = FontFamily.Monospace)
+        Text("= ${bn(item.total_pieces)} পিস", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f), fontFamily = FontFamily.Monospace)
         Text(
             "FEFO ব্যাচ: " + item.allocated_batches.joinToString(", ") { "${it.batch_number} (${bn(it.pieces_deducted)} পিস)" }.ifEmpty { "স্টক নেই" },
-            fontSize = 10.sp, color = Slate500, fontFamily = FontFamily.Monospace
+            fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace
         )
     }
 }
@@ -448,13 +448,13 @@ fun PrescriptionDialog(
         title = {
             Column {
                 Text("প্রেসক্রিপশন ও রোগীর তথ্য (ঐচ্ছিক)", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("ভীড়ের সময় তথ্য পূরণ বাধ্যতামূলক নয়। চাইলে এড়িয়ে যেতে পারেন।", fontSize = 11.sp, color = Slate500)
+                Text("ভীড়ের সময় তথ্য পূরণ বাধ্যতামূলক নয়। চাইলে এড়িয়ে যেতে পারেন।", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (antibioticNames.isNotEmpty()) {
-                    Text("শনাক্তকৃত অ্যান্টিবায়োটিক: ${antibioticNames.joinToString(", ")}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Rose700)
+                    Text("শনাক্তকৃত অ্যান্টিবায়োটিক: ${antibioticNames.joinToString(", ")}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error)
                 }
                 AppTextField(patientName, { patientName = it }, "রোগীর নাম", placeholder = "যেমন: রোগীর নাম")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -488,10 +488,10 @@ fun PrescriptionDialog(
                         indication = indication.trim()
                     )
                 )
-            }) { Text("সংরক্ষণ করুন", color = Navy700, fontWeight = FontWeight.Bold) }
+            }) { Text("সংরক্ষণ করুন", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("এড়িয়ে যান", color = Slate500) }
+            TextButton(onClick = onDismiss) { Text("এড়িয়ে যান", color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     )
 }

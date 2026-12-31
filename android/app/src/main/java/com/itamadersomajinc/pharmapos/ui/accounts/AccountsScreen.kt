@@ -193,15 +193,15 @@ private fun OverviewTab(state: AccountsUiState, onAddExpense: () -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("লাভ-ক্ষতি (P&L) বিবরণী · ${state.dateFilter.labelBn}", fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 KeyValueRow("মোট বিক্রয় (গ্রস)", taka(pnl.grossRevenue))
-                KeyValueRow("মোট ডিসকাউন্ট", "- ${taka(pnl.totalDiscount)}", Rose700)
+                KeyValueRow("মোট ডিসকাউন্ট", "- ${taka(pnl.totalDiscount)}", MaterialTheme.colorScheme.error)
                 KeyValueRow("নেট বিক্রয়", taka(pnl.netSales), bold = true)
                 KeyValueRow("বিক্রিত পণ্যের ক্রয়মূল্য (COGS)", "- ${taka(pnl.totalCOGS)}")
-                KeyValueRow("গ্রস মুনাফা", taka(pnl.grossProfit), Green700, bold = true)
-                KeyValueRow("পরিচালন খরচ", "- ${taka(pnl.totalOperatingExpense)}", Rose700)
-                KeyValueRow("নেট মুনাফা", taka(pnl.netProfit), if (pnl.netProfit >= 0) Green700 else Rose700, bold = true)
+                KeyValueRow("গ্রস মুনাফা", taka(pnl.grossProfit), MaterialTheme.colorScheme.secondary, bold = true)
+                KeyValueRow("পরিচালন খরচ", "- ${taka(pnl.totalOperatingExpense)}", MaterialTheme.colorScheme.error)
+                KeyValueRow("নেট মুনাফা", taka(pnl.netProfit), if (pnl.netProfit >= 0) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error, bold = true)
                 KeyValueRow("নেট মুনাফার হার", "${bn(fmtAmount(pnl.profitMarginPercent, 1))}%")
                 KeyValueRow("গ্রস মুনাফার হার", "${bn(fmtAmount(pnl.grossMarginPercent, 1))}%")
-                Text("* বিক্রয় তারিখ অনুযায়ী ফিল্টার করা হয়েছে; ওষুধের ক্রয়মূল্য বর্তমান মাস্টার ডেটা থেকে হিসাবকৃত।", fontSize = 10.sp, color = Slate500)
+                Text("* বিক্রয় তারিখ অনুযায়ী ফিল্টার করা হয়েছে; ওষুধের ক্রয়মূল্য বর্তমান মাস্টার ডেটা থেকে হিসাবকৃত।", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     } else {
@@ -219,11 +219,11 @@ private fun OverviewTab(state: AccountsUiState, onAddExpense: () -> Unit) {
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
                             Text(item.product.brand_name, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                            Text("${bn(item.quantityPieces)} পিস · ${bn(item.saleCount)} বার বিক্রয়", fontSize = 10.sp, color = Slate500)
+                            Text("${bn(item.quantityPieces)} পিস · ${bn(item.saleCount)} বার বিক্রয়", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text(taka(item.revenue), fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-                            Text("মুনাফা: ${taka(item.profit)}", fontSize = 10.sp, color = Green700)
+                            Text("মুনাফা: ${taka(item.profit)}", fontSize = 10.sp, color = MaterialTheme.colorScheme.secondary)
                         }
                     }
                 }
@@ -239,13 +239,13 @@ private fun OverviewTab(state: AccountsUiState, onAddExpense: () -> Unit) {
                 Badge("${bn(state.filteredSales.size)} টি", BadgePalette(Navy50, Navy700))
             }
             if (state.filteredSales.isEmpty()) {
-                Text("এই সময়ে কোনো বিক্রয় নেই।", fontSize = 12.sp, color = Slate500)
+                Text("এই সময়ে কোনো বিক্রয় নেই।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             state.filteredSales.take(15).forEach { sale ->
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(sale.invoice_number, fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-                        Text("${sale.timestamp.take(10)} · ${sale.payment_method} · ${sale.cashier_name}", fontSize = 10.sp, color = Slate500)
+                        Text("${sale.timestamp.take(10)} · ${sale.payment_method} · ${sale.cashier_name}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(taka(sale.net_payable), fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
                 }
@@ -257,10 +257,10 @@ private fun OverviewTab(state: AccountsUiState, onAddExpense: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text("খরচের খতিয়ান · ${state.dateFilter.labelBn}", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                AppButton("খরচ যোগ করুন", onAddExpense, icon = Icons.Default.Add, containerColor = Navy50, contentColor = Navy700, minHeight = 36.dp)
+                AppButton("খরচ যোগ করুন", onAddExpense, icon = Icons.Default.Add, containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, minHeight = 36.dp)
             }
             if (state.filteredExpenses.isEmpty()) {
-                Text("এই সময়ে কোনো খরচ নেই।", fontSize = 12.sp, color = Slate500)
+                Text("এই সময়ে কোনো খরচ নেই।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             state.filteredExpenses.forEach { exp ->
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -268,11 +268,11 @@ private fun OverviewTab(state: AccountsUiState, onAddExpense: () -> Unit) {
                         Text(exp.title, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         Text(
                             "${bn(exp.date)} · ${exp.payment_method}${if (exp.is_paid_from_drawer) " · ড্রয়ার" else ""} · ${exp.recorded_by}",
-                            fontSize = 10.sp, color = Slate500
+                            fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Badge(expenseCategoryLabel(exp.category), BadgePalette(Slate100, Slate500))
                     }
-                    Text("- ${taka(exp.amount)}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Rose700, fontFamily = FontFamily.Monospace)
+                    Text("- ${taka(exp.amount)}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error, fontFamily = FontFamily.Monospace)
                 }
             }
         }
@@ -297,15 +297,15 @@ private fun ClosingTab(state: AccountsUiState, onStartClosing: () -> Unit, onSho
     PharmaCard {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("লাইভ ড্রয়ার রিকনসিলিয়েশন (আজ)", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            Text("আজকের সমস্ত নগদ ক্যাশ বিক্রয় ও ড্রয়ার থেকে খরচ হিসাব করে প্রত্যাশিত ক্যাশ দেখানো হচ্ছে।", fontSize = 11.sp, color = Slate500)
+            Text("আজকের সমস্ত নগদ ক্যাশ বিক্রয় ও ড্রয়ার থেকে খরচ হিসাব করে প্রত্যাশিত ক্যাশ দেখানো হচ্ছে।", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             KeyValueRow("নগদ ক্যাশ বিক্রয়", taka(stats.cashSales))
             KeyValueRow("ডিজিটাল (বিকাশ/নগদ)", taka(stats.digitalSales))
             KeyValueRow("ব্যাংক কার্ড", taka(stats.cardSales))
-            KeyValueRow("ড্রয়ার থেকে খরচ", "- ${taka(stats.drawerExpenses)}", Rose700)
-            Box(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(12.dp)).background(Navy50).padding(10.dp)) {
+            KeyValueRow("ড্রয়ার থেকে খরচ", "- ${taka(stats.drawerExpenses)}", MaterialTheme.colorScheme.error)
+            Box(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)).padding(10.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("লাইভ প্রত্যাশিত ড্রয়ার ক্যাশ (প্রারম্ভিক ক্যাশ ছাড়া)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Navy700, modifier = Modifier.weight(1f))
-                    Text(taka(expected), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Navy700, fontFamily = FontFamily.Monospace)
+                    Text("লাইভ প্রত্যাশিত ড্রয়ার ক্যাশ (প্রারম্ভিক ক্যাশ ছাড়া)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+                    Text(taka(expected), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, fontFamily = FontFamily.Monospace)
                 }
             }
             AppButton("ক্যাশ ক্লোজিং সম্পন্ন করুন (Z-রিপোর্ট)", onStartClosing, icon = Icons.Default.Print, modifier = Modifier.fillMaxWidth(), minHeight = 46.dp)
@@ -314,7 +314,7 @@ private fun ClosingTab(state: AccountsUiState, onStartClosing: () -> Unit, onSho
 
     Text("সংরক্ষিত ক্লোজিং রেকর্ড (${state.dateFilter.labelBn})", fontSize = 14.sp, fontWeight = FontWeight.Bold)
     if (state.filteredClosings.isEmpty()) {
-        Text("এই সময়ে কোনো ক্যাশ ক্লোজিং রেকর্ড নেই।", fontSize = 12.sp, color = Slate500, modifier = Modifier.fillMaxWidth().padding(16.dp))
+        Text("এই সময়ে কোনো ক্যাশ ক্লোজিং রেকর্ড নেই।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().padding(16.dp))
     }
     state.filteredClosings.forEach { c ->
         PharmaCard(contentPadding = PaddingValues(12.dp)) {
@@ -322,10 +322,10 @@ private fun ClosingTab(state: AccountsUiState, onStartClosing: () -> Unit, onSho
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(c.shift_name, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                        Text("${bn(c.date)} · ক্যাশিয়ার: ${c.cashier_name}", fontSize = 11.sp, color = Slate500)
+                        Text("${bn(c.date)} · ক্যাশিয়ার: ${c.cashier_name}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     TextButton(onClick = { onShowZReport(c) }) {
-                        Text("Z-রিপোর্ট", fontSize = 12.sp, color = Navy700, fontWeight = FontWeight.Bold)
+                        Text("Z-রিপোর্ট", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                     }
                 }
                 KeyValueRow("প্রারম্ভিক ক্যাশ", taka(c.opening_cash))
@@ -345,7 +345,7 @@ private fun ClosingTab(state: AccountsUiState, onStartClosing: () -> Unit, onSho
                         }
                     )
                     Spacer(Modifier.weight(1f))
-                    Text(c.status, fontSize = 10.sp, color = Slate500, fontFamily = FontFamily.Monospace)
+                    Text(c.status, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace)
                 }
             }
         }
@@ -361,7 +361,7 @@ private fun DuesTab(state: AccountsUiState, onPaySupplier: (SupplierBill) -> Uni
 
     Text("সাপ্লায়ার বিল খাতা", fontSize = 14.sp, fontWeight = FontWeight.Bold)
     if (state.supplierBills.isEmpty()) {
-        Text("কোনো সাপ্লায়ার বিল নেই।", fontSize = 12.sp, color = Slate500, modifier = Modifier.fillMaxWidth().padding(16.dp))
+        Text("কোনো সাপ্লায়ার বিল নেই।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().padding(16.dp))
     }
     state.supplierBills.forEach { bill ->
         PharmaCard(contentPadding = PaddingValues(12.dp)) {
@@ -369,7 +369,7 @@ private fun DuesTab(state: AccountsUiState, onPaySupplier: (SupplierBill) -> Uni
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(bill.supplier_name, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                        Text("${bill.company} · ইনভয়েস: ${bill.invoice_no} · ${bn(bill.invoice_date)}", fontSize = 11.sp, color = Slate500)
+                        Text("${bill.company} · ইনভয়েস: ${bill.invoice_no} · ${bn(bill.invoice_date)}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Badge(
                         when (bill.status) {
@@ -386,11 +386,11 @@ private fun DuesTab(state: AccountsUiState, onPaySupplier: (SupplierBill) -> Uni
                 }
                 KeyValueRow("মোট বিল", taka(bill.total_amount))
                 KeyValueRow("পরিশোধিত", taka(bill.paid_amount))
-                KeyValueRow("বকেয়া", taka(bill.due_amount), if (bill.due_amount > 0) Rose700 else Green700, bold = true)
-                if (bill.last_payment_date != null) Text("সর্বশেষ পরিশোধ: ${bn(bill.last_payment_date)}", fontSize = 10.sp, color = Slate500)
+                KeyValueRow("বকেয়া", taka(bill.due_amount), if (bill.due_amount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary, bold = true)
+                if (bill.last_payment_date != null) Text("সর্বশেষ পরিশোধ: ${bn(bill.last_payment_date)}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (bill.due_amount > 0) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                        AppButton("পরিশোধ করুন", { onPaySupplier(bill) }, containerColor = Navy700, minHeight = 38.dp)
+                        AppButton("পরিশোধ করুন", { onPaySupplier(bill) }, containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary, minHeight = 38.dp)
                     }
                 }
             }
@@ -399,7 +399,7 @@ private fun DuesTab(state: AccountsUiState, onPaySupplier: (SupplierBill) -> Uni
 
     Text("গ্রাহক বকেয়া খাতা (বাকি বিক্রয়)", fontSize = 14.sp, fontWeight = FontWeight.Bold)
     if (state.customerDues.isEmpty()) {
-        Text("কোনো গ্রাহক বকেয়া নেই।", fontSize = 12.sp, color = Slate500, modifier = Modifier.fillMaxWidth().padding(16.dp))
+        Text("কোনো গ্রাহক বকেয়া নেই।", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().padding(16.dp))
     }
     state.customerDues.forEach { due ->
         PharmaCard(contentPadding = PaddingValues(12.dp)) {
@@ -407,7 +407,7 @@ private fun DuesTab(state: AccountsUiState, onPaySupplier: (SupplierBill) -> Uni
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(due.customer_name, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                        Text("${due.customer_phone} · ইনভয়েস: ${due.invoice_number} · ${bn(due.invoice_date)}", fontSize = 11.sp, color = Slate500)
+                        Text("${due.customer_phone} · ইনভয়েস: ${due.invoice_number} · ${bn(due.invoice_date)}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Badge(
                         if (due.status == "CLEARED") "পরিশোধিত" else if (due.status == "PARTIAL") "আংশিক" else "বকেয়া",
@@ -420,11 +420,11 @@ private fun DuesTab(state: AccountsUiState, onPaySupplier: (SupplierBill) -> Uni
                 }
                 KeyValueRow("মোট বিল", taka(due.total_bill))
                 KeyValueRow("পরিশোধিত", taka(due.paid_amount))
-                KeyValueRow("বকেয়া", taka(due.due_amount), if (due.due_amount > 0) Rose700 else Green700, bold = true)
-                if (!due.notes.isNullOrBlank()) Text("নোট: ${due.notes}", fontSize = 10.sp, color = Slate500)
+                KeyValueRow("বকেয়া", taka(due.due_amount), if (due.due_amount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary, bold = true)
+                if (!due.notes.isNullOrBlank()) Text("নোট: ${due.notes}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (due.due_amount > 0) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                        AppButton("আদায় করুন", { onCollectDue(due) }, containerColor = Green700, minHeight = 38.dp)
+                        AppButton("আদায় করুন", { onCollectDue(due) }, containerColor = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary, minHeight = 38.dp)
                     }
                 }
             }
@@ -448,7 +448,7 @@ fun AddExpenseDialog(cashierName: String, onDismiss: () -> Unit, onSave: (Pharma
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 error?.let { ErrorBanner(it) }
-                Text("খরচের ক্যাটাগরি", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Slate500)
+                Text("খরচের ক্যাটাগরি", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     listOf("RENT", "ELECTRICITY", "SALARY", "TRANSPORT", "MAINTENANCE", "OTHER").chunked(2).forEach { row ->
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -495,9 +495,9 @@ fun AddExpenseDialog(cashierName: String, onDismiss: () -> Unit, onSave: (Pharma
                         )
                     )
                 }
-            }) { Text("সংরক্ষণ করুন", color = Navy700, fontWeight = FontWeight.Bold) }
+            }) { Text("সংরক্ষণ করুন", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = Slate500) } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = MaterialTheme.colorScheme.onSurfaceVariant) } }
     )
 }
 
@@ -524,13 +524,13 @@ fun CashierClosingDialog(
         title = {
             Column {
                 Text("ক্যাশিয়ার শিফট ক্লোজিং", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("তারিখ: ${bn(state.today)} · ক্যাশিয়ার: ${state.cashierName}", fontSize = 11.sp, color = Slate500)
+                Text("তারিখ: ${bn(state.today)} · ক্যাশিয়ার: ${state.cashierName}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 error?.let { ErrorBanner(it) }
-                Text("শিফট নির্বাচন", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Slate500)
+                Text("শিফট নির্বাচন", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     listOf("সারাদিনের হিসাব (Full Day)", "সকালের শিফট (Morning)", "রাতের শিফট (Night)").forEach { s ->
                         SelectChip(s, shiftName == s, { shiftName = s }, Modifier.fillMaxWidth())
@@ -540,7 +540,7 @@ fun CashierClosingDialog(
                 KeyValueRow("নগদ ক্যাশ বিক্রয়", taka(stats.cashSales))
                 KeyValueRow("ডিজিটাল (বিকাশ/নগদ)", taka(stats.digitalSales))
                 KeyValueRow("ব্যাংক কার্ড", taka(stats.cardSales))
-                KeyValueRow("ড্রয়ার থেকে খরচ", "- ${taka(stats.drawerExpenses)}", Rose700)
+                KeyValueRow("ড্রয়ার থেকে খরচ", "- ${taka(stats.drawerExpenses)}", MaterialTheme.colorScheme.error)
                 KeyValueRow("প্রত্যাশিত ড্রয়ার ক্যাশ", taka(expected), bold = true)
                 AppTextField(actualText, { actualText = it.filter { c -> c.isDigit() || c == '.' }.take(9) }, "গণনাকৃত বাস্তব ড্রয়ার ক্যাশ (৳)", keyboardType = KeyboardType.Decimal, required = true)
                 if (actual != null) {
@@ -565,9 +565,9 @@ fun CashierClosingDialog(
                 } else if (actual != null) {
                     onSubmit(shiftName, opening, actual, notes.trim().ifBlank { null })
                 }
-            }) { Text("ক্লোজিং সম্পন্ন করুন", color = Navy700, fontWeight = FontWeight.Bold) }
+            }) { Text("ক্লোজিং সম্পন্ন করুন", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = Slate500) } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = MaterialTheme.colorScheme.onSurfaceVariant) } }
     )
 }
 
@@ -580,7 +580,7 @@ fun ZReportDialog(closing: CashierClosing, profile: PharmacyProfile, onClose: ()
         title = {
             Column {
                 Text("Z-রিপোর্ট প্রিভিউ", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("${bn(closing.date)} · ${closing.shift_name}", fontSize = 11.sp, color = Slate500)
+                Text("${bn(closing.date)} · ${closing.shift_name}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         text = {
@@ -614,12 +614,12 @@ fun ZReportDialog(closing: CashierClosing, profile: PharmacyProfile, onClose: ()
                     onMessage("Z-রিপোর্ট সিস্টেম প্রিন্টারে পাঠানো হয়েছে")
                 }.onFailure { onMessage(it.message ?: "প্রিন্ট ব্যর্থ") }
             }) {
-                Icon(Icons.Default.Print, contentDescription = null, tint = Navy700, modifier = Modifier.size(16.dp))
+                Icon(Icons.Default.Print, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("প্রিন্ট করুন", color = Navy700, fontWeight = FontWeight.Bold)
+                Text("প্রিন্ট করুন", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
         },
-        dismissButton = { TextButton(onClick = onClose) { Text("বন্ধ", color = Slate500) } }
+        dismissButton = { TextButton(onClick = onClose) { Text("বন্ধ", color = MaterialTheme.colorScheme.onSurfaceVariant) } }
     )
 }
 
@@ -634,7 +634,7 @@ fun SupplierPaymentDialog(bill: SupplierBill, onDismiss: () -> Unit, onPay: (Dou
         title = {
             Column {
                 Text("সাপ্লায়ার পরিশোধ", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("${bill.supplier_name} · ${bill.company} · বকেয়া: ${taka(bill.due_amount)}", fontSize = 11.sp, color = Slate500)
+                Text("${bill.supplier_name} · ${bill.company} · বকেয়া: ${taka(bill.due_amount)}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         text = {
@@ -642,7 +642,7 @@ fun SupplierPaymentDialog(bill: SupplierBill, onDismiss: () -> Unit, onPay: (Dou
                 error?.let { ErrorBanner(it) }
                 KeyValueRow("ইনভয়েস নম্বর", bill.invoice_no)
                 KeyValueRow("মোট বিল", taka(bill.total_amount))
-                KeyValueRow("বকেয়া পরিমাণ", taka(bill.due_amount), Rose700, bold = true)
+                KeyValueRow("বকেয়া পরিমাণ", taka(bill.due_amount), MaterialTheme.colorScheme.error, bold = true)
                 AppTextField(amountText, { amountText = it.filter { c -> c.isDigit() || c == '.' }.take(9) }, "পরিশোধের পরিমাণ (৳)", keyboardType = KeyboardType.Decimal, required = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("CASH" to "ক্যাশ", "BKASH" to "বিকাশ", "NAGAD" to "নগদ", "CARD" to "কার্ড").forEach { (m, label) ->
@@ -661,9 +661,9 @@ fun SupplierPaymentDialog(bill: SupplierBill, onDismiss: () -> Unit, onPay: (Dou
                 } else if (amount != null) {
                     onPay(amount, method)
                 }
-            }) { Text("পরিশোধ নিশ্চিত করুন", color = Navy700, fontWeight = FontWeight.Bold) }
+            }) { Text("পরিশোধ নিশ্চিত করুন", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = Slate500) } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = MaterialTheme.colorScheme.onSurfaceVariant) } }
     )
 }
 
@@ -679,7 +679,7 @@ fun CustomerDueDialog(due: CustomerDue, onDismiss: () -> Unit, onCollect: (Doubl
         title = {
             Column {
                 Text("গ্রাহক বকেয়া আদায়", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("${due.customer_name} · ${due.customer_phone} · বকেয়া: ${taka(due.due_amount)}", fontSize = 11.sp, color = Slate500)
+                Text("${due.customer_name} · ${due.customer_phone} · বকেয়া: ${taka(due.due_amount)}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         text = {
@@ -687,7 +687,7 @@ fun CustomerDueDialog(due: CustomerDue, onDismiss: () -> Unit, onCollect: (Doubl
                 error?.let { ErrorBanner(it) }
                 KeyValueRow("ইনভয়েস নম্বর", due.invoice_number)
                 KeyValueRow("মোট বিল", taka(due.total_bill))
-                KeyValueRow("বকেয়া পরিমাণ", taka(due.due_amount), Rose700, bold = true)
+                KeyValueRow("বকেয়া পরিমাণ", taka(due.due_amount), MaterialTheme.colorScheme.error, bold = true)
                 AppTextField(amountText, { amountText = it.filter { c -> c.isDigit() || c == '.' }.take(9) }, "আদায়ের পরিমাণ (৳)", keyboardType = KeyboardType.Decimal, required = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("CASH" to "ক্যাশ", "BKASH" to "বিকাশ", "NAGAD" to "নগদ", "CARD" to "কার্ড").forEach { (m, label) ->
@@ -706,8 +706,8 @@ fun CustomerDueDialog(due: CustomerDue, onDismiss: () -> Unit, onCollect: (Doubl
                 } else if (amount != null) {
                     onCollect(amount, note.trim().ifBlank { null }, method)
                 }
-            }) { Text("আদায় নিশ্চিত করুন", color = Navy700, fontWeight = FontWeight.Bold) }
+            }) { Text("আদায় নিশ্চিত করুন", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = Slate500) } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text("বাতিল", color = MaterialTheme.colorScheme.onSurfaceVariant) } }
     )
 }

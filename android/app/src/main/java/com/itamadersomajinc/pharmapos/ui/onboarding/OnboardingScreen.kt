@@ -152,14 +152,14 @@ fun OnboardingContent(
         // Brand header
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
-                modifier = Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(Navy700),
+                modifier = Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center
             ) { Text("ফ", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 24.sp) }
             Spacer(Modifier.height(8.dp))
             Text("ফার্মাপিওএস", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
             Text(
                 "Pharmacy • POS • Possibilities · প্রাথমিক অনবোর্ডিং নির্দেশিকা",
-                fontSize = 12.sp, color = Slate500, textAlign = TextAlign.Center
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center
             )
         }
         Spacer(Modifier.height(16.dp))
@@ -189,7 +189,7 @@ fun OnboardingContent(
         Spacer(Modifier.height(20.dp))
         Text(
             "IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত",
-            fontSize = 11.sp, color = Slate500, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
+            fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
         )
     }
 }
@@ -203,8 +203,8 @@ private fun StepBadge(step: Int, label: String, current: Int, modifier: Modifier
             .clip(RoundedCornerShape(12.dp))
             .background(
                 when {
-                    active -> if (step == 3) com.itamadersomajinc.pharmapos.ui.theme.Green50 else com.itamadersomajinc.pharmapos.ui.theme.Navy50
-                    done -> com.itamadersomajinc.pharmapos.ui.theme.Green50.copy(alpha = 0.6f)
+                    active -> if (step == 3) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.primaryContainer
+                    done -> MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
                     else -> Color.Transparent
                 }
             )
@@ -213,14 +213,14 @@ private fun StepBadge(step: Int, label: String, current: Int, modifier: Modifier
         horizontalArrangement = Arrangement.Center
     ) {
         if (done) {
-            Icon(Icons.Default.Check, contentDescription = null, tint = Green600, modifier = Modifier.size(16.dp))
+            Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(16.dp))
         } else {
             Box(
                 modifier = Modifier.size(18.dp).clip(CircleShape)
-                    .background(if (active) (if (step == 3) Green600 else Navy700) else Slate100),
+                    .background(if (active) (if (step == 3) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary) else MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {
-                Text(bn(step), fontSize = 10.sp, color = if (active) Color.White else Slate500, fontWeight = FontWeight.Bold)
+                Text(bn(step), fontSize = 10.sp, color = if (active) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
             }
         }
         Spacer(Modifier.width(4.dp))
@@ -228,7 +228,7 @@ private fun StepBadge(step: Int, label: String, current: Int, modifier: Modifier
             label,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            color = if (active || done) MaterialTheme.colorScheme.onSurface else Slate500,
+            color = if (active || done) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1
         )
     }
@@ -245,16 +245,16 @@ private fun Step1Content(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.Store, contentDescription = null, tint = Navy700)
+            Icon(Icons.Default.Store, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(8.dp))
             Column {
                 Text("ফার্মেসির বিবরণ ও লোগো", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                Text("এই তথ্য ইনভয়েস, হেডার ও প্রতিবেদনে দেখাবে", fontSize = 12.sp, color = Slate500)
+                Text("এই তথ্য ইনভয়েস, হেডার ও প্রতিবেদনে দেখাবে", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
         Column(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Slate100).padding(12.dp),
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text("ফার্মেসির লোগো (ঐচ্ছিক কিন্তু সুপারিশকৃত)", fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -265,7 +265,7 @@ private fun Step1Content(
                     Box(
                         modifier = Modifier.size(68.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface),
                         contentAlignment = Alignment.Center
-                    ) { Icon(Icons.Default.Image, contentDescription = null, tint = Slate500) }
+                    ) { Icon(Icons.Default.Image, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -279,11 +279,11 @@ private fun Step1Content(
                         minHeight = 42.dp
                     )
                     if (state.logoPath != null) {
-                        TextButton(onClick = onRemoveLogo) { Text("মুছুন", color = com.itamadersomajinc.pharmapos.ui.theme.Rose700, fontWeight = FontWeight.Bold) }
+                        TextButton(onClick = onRemoveLogo) { Text("মুছুন", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold) }
                     }
                 }
             }
-            Text("পিএনজি, জেপিজি বা ওয়েবপি ফরম্যাট (সর্বোচ্চ ২ মেগাবাইট)।", fontSize = 11.sp, color = Slate500)
+            Text("পিএনজি, জেপিজি বা ওয়েবপি ফরম্যাট (সর্বোচ্চ ২ মেগাবাইট)।", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
         AppTextField(state.pharmacyName, { v -> onStateChange { it.copy(pharmacyName = v) } }, "ফার্মেসির নাম", placeholder = "যেমন: জনতা মডেল ফার্মেসি", required = true)
@@ -302,7 +302,7 @@ private fun Step1Content(
         }
 
         TextButton(onClick = onSkipToDemo, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-            Text("ডেমো ডেটায় যান", color = Slate500, fontWeight = FontWeight.SemiBold)
+            Text("ডেমো ডেটায় যান", color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
         }
         AppButton("পরবর্তী ধাপ", onNext, icon = Icons.AutoMirrored.Filled.ArrowForward, modifier = Modifier.fillMaxWidth().testTag("onboarding_next"))
     }
@@ -317,11 +317,11 @@ private fun Step2Content(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.Security, contentDescription = null, tint = Navy700)
+            Icon(Icons.Default.Security, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(8.dp))
             Column {
                 Text("সুপার এডমিন অ্যাকাউন্ট তৈরি", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                Text("মালিক বা প্রধান ফার্মাসিস্টের অ্যাকাউন্ট", fontSize = 12.sp, color = Slate500)
+                Text("মালিক বা প্রধান ফার্মাসিস্টের অ্যাকাউন্ট", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         AppTextField(state.adminName, { v -> onStateChange { it.copy(adminName = v) } }, "সম্পূর্ণ নাম", placeholder = "ফার্মাসিস্টের পুরো নাম", required = true)
@@ -338,10 +338,10 @@ private fun Step2Content(
             visualTransformation = PasswordVisualTransformation(), keyboardType = KeyboardType.Password
         )
         Column(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(com.itamadersomajinc.pharmapos.ui.theme.Navy50).padding(12.dp)
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.primaryContainer).padding(12.dp)
         ) {
             Text("ক্যাশ কাউন্টার ৪-সংখ্যার দ্রুত পিন (Quick PIN) *", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Text("ক্যাশ কাউন্টারে দ্রুত আনলক করতে এই ৪-সংখ্যার পিনটি ব্যবহৃত হবে", fontSize = 11.sp, color = Slate500)
+            Text("ক্যাশ কাউন্টারে দ্রুত আনলক করতে এই ৪-সংখ্যার পিনটি ব্যবহৃত হবে", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(6.dp))
             AppTextField(
                 state.adminPin, { v -> onStateChange { it.copy(adminPin = v.filter { c -> c.isDigit() }.take(4)) } },
@@ -359,14 +359,14 @@ private fun Step2Content(
 private fun Step3Content(state: OnboardingUiState, onBack: () -> Unit, onFinish: () -> Unit) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(modifier = Modifier.size(64.dp).clip(CircleShape).background(com.itamadersomajinc.pharmapos.ui.theme.Green100), contentAlignment = Alignment.Center) {
-            Icon(Icons.Default.Check, contentDescription = null, tint = Green600, modifier = Modifier.size(32.dp))
+            Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(32.dp))
         }
         Text("সেটআপ সফলভাবে সম্পন্ন হয়েছে!", fontWeight = FontWeight.Bold, fontSize = 18.sp)
         Text(
             "আপনার ফার্মেসি প্রোফাইল, লোগো এবং সুপার এডমিন অ্যাকাউন্ট নিরাপদ স্থানীয় ডেটাবেজে সংরক্ষিত হয়েছে।",
-            fontSize = 12.sp, color = Slate500, textAlign = TextAlign.Center
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center
         )
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Slate100).padding(12.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(12.dp)) {
             SummaryRow("ফার্মেসির নাম", state.pharmacyName)
             SummaryRow("ড্রাগ লাইসেন্স নং", state.drugLicenseNo)
             SummaryRow("সুপার এডমিন", "${state.adminName} (@${state.adminUsername})")
@@ -383,7 +383,7 @@ private fun Step3Content(state: OnboardingUiState, onBack: () -> Unit, onFinish:
 @Composable
 private fun SummaryRow(label: String, value: String) {
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
-        Text(label, fontSize = 12.sp, color = Slate500)
+        Text(label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.width(8.dp))
         Text(value, fontSize = 12.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
     }

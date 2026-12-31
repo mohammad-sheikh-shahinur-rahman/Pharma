@@ -53,7 +53,7 @@ fun MobilePosScreen(
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Row(
-            modifier = Modifier.fillMaxWidth().background(Navy700).statusBarsPadding().padding(horizontal = 8.dp, vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary).statusBarsPadding().padding(horizontal = 8.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onExit, modifier = Modifier.size(40.dp)) {
@@ -107,7 +107,3 @@ fun MobilePosScreen(
     }
 }
 
-@Suppress("unused")
-private val unusedGreen = Green700
-@Suppress("unused")
-private val unusedSlate = Slate500
