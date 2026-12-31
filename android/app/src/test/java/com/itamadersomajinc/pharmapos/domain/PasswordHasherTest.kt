@@ -36,9 +36,9 @@ class PasswordHasherTest {
         val parts = stored.split('$')
         val tamperedHash = parts[5].dropLast(2) + "AA"
         assertFalse(PasswordHasher.verify("2580", parts[0] + "$" + parts[1] + "$" + parts[2] + "$" + parts[3] + "$" + parts[4] + "$" + tamperedHash))
-        assertFalse(PasswordHasher.verify("2580", "$argon2id$v=19$m=19456,t=2,p=1$notbase64$notbase64"))
-        assertFalse(PasswordHasher.verify("2580", "$argon2id$v=19$m=0,t=2,p=1$c2FsdHNhbHRzYWx0c2FsdA$aGFzaA"))
-        assertFalse(PasswordHasher.verify("2580", "$argon2id$broken"))
+        assertFalse(PasswordHasher.verify("2580", "\$argon2id\$v=19\$m=19456,t=2,p=1\$notbase64\$notbase64"))
+        assertFalse(PasswordHasher.verify("2580", "\$argon2id\$v=19\$m=0,t=2,p=1\$c2FsdHNhbHRzYWx0c2FsdA\$aGFzaA"))
+        assertFalse(PasswordHasher.verify("2580", "\$argon2id\$broken"))
     }
 
     @Test fun hashIfNeededLeavesBlankAndHashedValuesUntouched() {
