@@ -241,3 +241,51 @@ Release assets (https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releas
 - **Visual look on a device:** still no phone or emulator screen was viewed by a person. The new forms, pickers and theme-aware colors were checked only by the Compose UI tests (nodes, text, clicks) on the CI emulator; layout, spacing, Bengali text wrapping, bottom-sheet height and dark-theme contrast were **not** visually reviewed. Please check them on a phone.
 - **"All companies in Bangladesh":** the built-in list has 108 real manufacturer names. It is not guaranteed to be the complete DGDA register; any missing company can be typed with "নিজে লিখুন" and is then stored with the product.
 - **Real device flows** (legacy DB import, thermal printer, SMS delivery, API 26 device) remain unverified as listed in 3.2.
+
+---
+
+## 6. v2.1.0 — বাকি ফিচার: Argon2id, ক্যামেরা বারকোড, Google Drive ব্যাকআপ, বকেয়া SMS তাগাদা
+
+### 6.1 IMPLEMENTED
+
+- **Argon2id পাসওয়ার্ড/পিন হ্যাশিং:** নতুন `domain/engine/PasswordHasher.kt` (BouncyCastle `bcprov-jdk18on:1.78.1`, Argon2id `m=19456, t=2, p=1`, 16-বাইট র্যান্ডম সল্ট, 32-বাইট হ্যাশ)। সংরক্ষিত ফরম্যাট: `$argon2id$v=19$m=19456,t=2,p=1$<salt>$<hash>` (প্যাডিং ছাড়া Base64)। অনবোর্ডিং বুটস্ট্র্যাপ, ডেমো মোড ও সেটিংস থেকে নতুন ইউজার যোগ করলে পিন হ্যাশ হয়ে সেভ হয়। লগইনে হ্যাশ যাচাই হয়; পুরোনো প্লেইন পিন ও লিগ্যাসি শেয়ার্ড পাসওয়ার্ড (`boribox2026` ইত্যাদি) আগের মতোই কাজ করে এবং প্রথম সফল লগইনেই প্লেইন পিন হ্যাশে রূপান্তরিত হয়ে সেভ হয়। সেটিংসের ইউজার তালিকায় হ্যাশ দেখানো হয় না।
+- **ক্যামেরা বারকোড স্ক্যানার:** নতুন `ui/components/BarcodeScannerDialog.kt` — CameraX 1.4.1 `PreviewView` + `ImageAnalysis` ও ML Kit `barcode-scanning:17.3.0` (মডেল অ্যাপের ভেতরেই, অফলাইনে কাজ করে); রানটাইমে `CAMERA` অনুমতি চায়, `FORMAT_ALL_FORMATS` স্ক্যান করে প্রথম মান ফেরত দেয়। POS ও Mobile POS-এর সার্চ বক্সে স্ক্যান আইকন; `PosViewModel.onBarcodeScanned()` — `barcode_gtin`-এর সাথে হুবহু মিললে ১ স্ট্রিপ (FEFO নিয়মে) সরাসরি কার্টে যোগ হয় ও সার্চ খালি হয়, না মিললে কোডটি সার্চ বক্সে বসে।
+- **Google Drive অটো-ব্যাকআপ:** নতুন `domain/engine/GoogleDriveBackup.kt` (HttpURLConnection ভিত্তিক `HttpDriveTransport`): ব্যবহারকারীর নিজের Google Apps Script ওয়েব অ্যাপে JSON POST — `{action:"upload"|"ping", secret, fileName, folder, mimeType, contentBase64}`; উত্তর `{ok, fileId, url, message|error}`। `BackupConfig`-এ `drive_web_app_url`, `drive_shared_secret` যোগ হয়েছে। `BackupManager.createLocalSnapshot` লোকাল এনক্রিপ্টেড স্ন্যাপশট বানানোর পর কনফিগার থাকলে সেটি Drive-এ আপলোড করে `GOOGLE_DRIVE` টাইপের ইতিহাস এন্ট্রি (`SUCCESS`/`FAILED`, `drive_file_id`) রাখে; ব্যর্থ হলেও লোকাল ব্যাকআপ ঠিক থাকে। সেটিংস → ব্যাকআপ ট্যাবে URL/সিক্রেট ফিল্ড, "সংযুক্ত করুন ও যাচাই করুন" (ping) ও "সংযোগ বিচ্ছিন্ন" বাটন; README-তে Apps Script কোড ও ধাপ দেওয়া আছে। (OAuth ক্লায়েন্ট ও SHA-1 ছাড়া কাজ করার জন্য এই পদ্ধতি বেছে নেওয়া হয়েছে।)
+- **বকেয়া তাগাদা SMS:** আগে থেকেই থাকা আসল HTTP গেটওয়ে (`SmsGateway.sendSmsViaGateway` + `HttpSmsTransport`, ব্যর্থ হলে কিউ) ব্যবহার করে `AccountsViewModel.sendDueReminderSms()` যোগ হয়েছে — কনফিগার করা `due_reminder_template` কম্পাইল করে কাস্টমারের নম্বরে পাঠায় ও `sms_logs`-এ লগ করে। অ্যাকাউন্টস → বকেয়া ট্যাবের কাস্টমার কার্ডে (ফোন নম্বর থাকলে) "SMS তাগাদা" বাটন, ফলাফল বার্তা হিসেবে দেখায়।
+- **সংস্করণ:** `versionName "2.1.0"`, `versionCode 210`, `SeedData.APP_VERSION`, README ও UI টেস্টের প্রত্যাশিত লেখা হালনাগাদ।
+
+### 6.2 TESTED
+
+- নতুন `domain/PasswordHasherTest.kt` (৬টি): ফরম্যাট/সল্ট র‍্যান্ডমতা, সঠিক-ভুল সিক্রেট, নষ্ট/টেম্পার্ড হ্যাশ, `hashIfNeeded`, `verifyOrLegacy`, `isHashed`।
+- নতুন `domain/GoogleDriveBackupTest.kt` (৬টি): `isConfigured`, upload/ping বডির Base64 ও সিক্রেট, সফল/ব্যর্থ/HTTP-ত্রুটি/HTML উত্তর পার্স, ফেক `DriveTransport`-এ URL ও বডি যাচাই, সংযোগ না থাকলে অনুরোধ না পাঠানো, নেটওয়ার্ক এক্সসেপশন ধরা।
+- `PosViewModelTest.barcodeScanAddsMatchingProductAndFallsBackToSearch`: GTIN মিললে ১ স্ট্রিপ কার্টে ও সার্চ খালি; অজানা কোড সার্চে; ফাঁকা ইনপুট উপেক্ষিত।
+- `AuthViewModelTest.loginVerifiesArgon2idHashedPinAndUpgradesLegacyPlainPin`: হ্যাশড পিন ও লিগ্যাসি শেয়ার্ড পাসওয়ার্ড লগইন, ভুল পিন প্রত্যাখ্যান, প্লেইন পিন প্রথম লগইনেই হ্যাশে রূপান্তর ও পরে সেই পিনে লগইন।
+- `DatabaseTest`: অ্যাডমিন ও ডেমো ইউজারের পিন আর প্লেইন নয় — Argon2id হ্যাশ, সঠিক পিনে `verify` সত্য, ভুল পিনে মিথ্যা।
+- `ComposeUiTest.posShowsBarcodeScannerButtonWhenHandlerProvided` (স্ক্যান বাটন দেখায় ও ক্লিক হ্যান্ডলার ডাকে) এবং সংস্করণ লেখা `সংস্করণ ২.১.০`।
+- মোট: পূর্বের ৫৫টি JVM টেস্ট + ১৪টি নতুন = ৬৯টি (গণনা; লগে সংখ্যা ছাপা হয় না, `testDebugUnitTest` সফল), এবং ১৭টি ইনস্ট্রুমেন্টেড টেস্ট।
+
+### 6.3 VERIFIED (observed on CI)
+
+Run **"Android Native Release" #52980318658**, commit `a24bbe6c795def3dadba0c8da99f7d8cb3288149`, conclusion **success**:
+
+| Item | Observed |
+| --- | --- |
+| JVM unit tests | Job **JVM unit tests** = success; `:app:testDebugUnitTest` ও `BUILD SUCCESSFUL in 38s`। |
+| Instrumented tests | Job **Instrumentation tests (API 34 emulator)** = success; `Starting 17 tests on emulator-5554`, `Finished 17 tests`, `BUILD SUCCESSFUL in 4m 28s`। |
+| Release build | Job **Build signed APK + AAB and publish release** = success; `BUILD SUCCESSFUL in 3m 33s`। |
+| APK signature | `Verified using v2 scheme (APK Signature Scheme v2): true`; certificate SHA-256 `732d2b499fd47c4c9bffe421bcfb6d7b9359272e882f4cd24ff669ad95d1e3bd` (SHA-1 `b9742e9225c8777029fbf837e85033fe2cf0a79a`)। |
+| Release `v2.1.0` | Published (`PharmaPOS v2.1.0 (Native Android)`), assets ও SHA-256 ওয়ার্কফ্লো আউটপুট ও GitHub release API digest-এর সাথে মেলে। |
+
+Release assets (https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/tag/v2.1.0):
+
+| Asset | Size | SHA-256 |
+| --- | --- | --- |
+| `PharmaPOS-2.1.0-android.apk` | 41,269,455 bytes | `3d74947744cc0fb4087bbd67f41f2d08cef50b66b2407c6093457d66a8a0b45b` |
+| `PharmaPOS-2.1.0-android.aab` | 28,516,442 bytes | `18a02b2dc0d9835e374af67a34ec98f4f701b5b327e10fba8aedd0565af3b7fb` |
+
+### 6.4 NOT VERIFIED
+
+- **ক্যামেরা স্ক্যান (বাস্তব ডিভাইস):** CI এমুলেটরে ক্যামেরা/বারকোড স্ক্যান করা হয়নি; শুধু বাটন ও `onBarcodeScanned` যুক্তি টেস্ট হয়েছে। আসল ফোনে ক্যামেরা অনুমতি, ফোকাস ও বারকোড পড়া মিলিয়ে দেখতে হবে।
+- **Google Drive আপলোড (বাস্তব):** ফেক ট্রান্সপোর্টে কোড ও পার্সিং টেস্ট হয়েছে; আসল Apps Script ওয়েব অ্যাপে আপলোড/পিং কেউ চালিয়ে দেখেননি — ব্যবহারকারীকে README-এর ধাপে নিজের URL ও সিক্রেট বসিয়ে যাচাই করতে হবে।
+- **SMS ডেলিভারি:** আসল গেটওয়ে HTTP কল CI-তে পাঠানো হয়নি; শুধু বাটন/কোড পথ আছে, বাস্তব ডেলিভারি আগের মতোই অসত্যায়িত।
+- **UI দেখা:** নতুন ব্যাকআপ ট্যাব, স্ক্যান ডায়ালগ ও "SMS তাগাদা" বাটন কেউ চোখে দেখেননি; ফোনে দেখে নিন।
