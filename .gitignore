@@ -10,3 +10,12 @@ coverage/
 # Rust / Tauri build output
 src-tauri/target/
 src-tauri/gen/
+
+# Android / Gradle
+.gradle/
+android/.gradle/
+android/.kotlin/
+local.properties
+android/local.properties
+*.jks
+*.keystore
