@@ -47,7 +47,9 @@ class DatabaseTest {
         repository.ensureSeeded()
         val products = repository.products().first()
         assertEquals(10, products.size)
-        assertEquals("prod-001", products.first().id) // newest stamp first preserves seed order
+        // Product list order depends on device locale collation, so assert on the set of ids.
+        assertEquals(10, products.map { it.id }.toSet().size)
+        assertTrue(products.any { it.id == "prod-001" })
         assertEquals(12, repository.batches().first().size)
         assertEquals("", repository.profileOnce().pharmacy_name)
         assertEquals("GREENWEB", repository.smsConfig().first().provider)
