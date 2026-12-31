@@ -195,3 +195,49 @@ gradle testDebugUnitTest
 gradle assembleRelease bundleRelease
 # signed build: set ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD (optional ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD)
 ```
+
+---
+
+## 5. v2.0.1 — Company & medicine type lists, custom entry, UI/UX pass
+
+### 5.1 IMPLEMENTED
+
+- **Company list (Bangladesh):** `domain/model/CatalogData.kt` has 108 manufacturer names (Square, Incepta, Beximco, Renata, ACI, Healthcare, Eskayef, Opsonin, Acme, Aristopharma, Beacon, Popular, Radiant, Unimed, Drug International, Delta, Essential Drugs (EDCL), Gonoshasthaya, Ibn Sina, popular importers and others). Companies already saved with products are merged into the picker automatically.
+- **Medicine type lists:** 286 generic names, 60 dosage forms, 100 therapeutic categories, 8 storage conditions, 4 schedules. All are searchable.
+- **Custom entry everywhere:** the generic, company, dosage form, category and storage pickers have a "তালিকায় নেই? নিজে লিখুন" row. The typed name is saved with the product and appears first in later pickers. Schedule stays a fixed list because it drives the antibiotic/prescription rules.
+- **Picker UI:** new `ui/components/FormControls.kt` — `PickerField` (clickable field → searchable Material 3 `ModalBottomSheet` with option count, search box, check mark on the selected row and custom entry), `DatePickerField` (calendar button → Material 3 `DatePickerDialog`, typing still allowed), `FormSection`, `FullScreenFormDialog`.
+- **Add medicine / Add batch forms:** rebuilt as full-screen dialogs (`ui/inventory/InventoryForms.kt`) with fixed header, grouped sections, scroll body and bottom action bar that stays above the keyboard. Replaces the old cramped 2-column chip grid.
+- **Inventory screen:** LazyColumn list, responsive stat grid (4 across on ≥600 dp width, 2×2 on phones), segmented tabs, clear-search button, pill chips with icons, restyled product/batch cards via theme colors.
+- **UI/UX and dark theme pass:** common components refreshed (pill `Badge`, pill `SelectChip` with icon, rounded `AppTextField`, flatter `AppButton` with theme-aware default colors, theme-aware `SectionHeader`/`EmptyState`). Hard-coded light-only colors across accounts, POS, dashboard, settings, onboarding, login, shell, DGDA and sync were replaced with `MaterialTheme.colorScheme` tokens so light and dark themes are both readable. Icon-only fixes: `warningColor()` for amber text.
+- Version bumped to **2.0.1 (versionCode 201)**; `SeedData.APP_VERSION` updated; docs test expectation updated to `সংস্করণ ২.০.১`.
+
+### 5.2 TESTED
+
+- New JVM tests `domain/CatalogDataTest.kt` (5 cases): manufacturer list ≥80 and unique with known companies present; dosage forms ≥40 with known types; categories ≥60; generics ≥150; storage list; `merged()` keeps built-ins first and appends custom names; schedule labels.
+- New Compose UI test `ComposeUiTest.addProductFormOpensCompanyPickerAndSelectsCompany`: opens the add-medicine form, scrolls to the company picker, opens the bottom sheet, checks the custom-entry row, picks "Incepta Pharmaceuticals Ltd." and checks the field value.
+- Existing 50 JVM tests and 15 instrumented tests still pass.
+
+### 5.3 VERIFIED (observed on CI)
+
+Run **"Android Native Release" #52973279066**, commit `1590850a4d9569ee810857c898336221ceb9667c`, conclusion **success**:
+
+| Item | Observed |
+| --- | --- |
+| JVM unit tests | Job **JVM unit tests** = success; `BUILD SUCCESSFUL` (existing 50 + 5 new CatalogDataTest cases). |
+| Instrumented tests | Job **Instrumentation tests (API 34 emulator)** = success; `Starting 16 tests on emulator-5554`, `Finished 16 tests`, `BUILD SUCCESSFUL` (Database, Compose UI incl. new picker test, Navigation, App launch). |
+| Release build | Job **Build signed APK + AAB and publish release** = success; `PharmaPOS-2.0.1-android.apk` 15,442,284 bytes, `PharmaPOS-2.0.1-android.aab` 14,604,889 bytes. |
+| APK signature | `Verified using v2 scheme (APK Signature Scheme v2): true`; certificate SHA-256 `732d2b499fd47c4c9bffe421bcfb6d7b9359272e882f4cd24ff669ad95d1e3bd`. |
+| Release `v2.0.1` | Published, not draft, not prerelease; assets and SHA-256 match the workflow output and the GitHub release API digest. |
+
+Release assets (https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/tag/v2.0.1):
+
+| Asset | Size | SHA-256 |
+| --- | --- | --- |
+| `PharmaPOS-2.0.1-android.apk` | 15,442,284 bytes | `8592da29c716a922dfe357c5734bf2895fb18a4937decec05700f29127cb4e9d` |
+| `PharmaPOS-2.0.1-android.aab` | 14,604,889 bytes | `d815ee1d4ca9b5f13311814ea25c1cb51d59298153517da7b7445a111bbf61f2` |
+
+### 5.4 NOT VERIFIED
+
+- **Visual look on a device:** still no phone or emulator screen was viewed by a person. The new forms, pickers and theme-aware colors were checked only by the Compose UI tests (nodes, text, clicks) on the CI emulator; layout, spacing, Bengali text wrapping, bottom-sheet height and dark-theme contrast were **not** visually reviewed. Please check them on a phone.
+- **"All companies in Bangladesh":** the built-in list has 108 real manufacturer names. It is not guaranteed to be the complete DGDA register; any missing company can be typed with "নিজে লিখুন" and is then stored with the product.
+- **Real device flows** (legacy DB import, thermal printer, SMS delivery, API 26 device) remain unverified as listed in 3.2.
