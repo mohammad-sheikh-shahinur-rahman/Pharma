@@ -145,7 +145,8 @@ fun SettingsScreen(
                 history = state.backupHistory,
                 isBusy = state.isBusy,
                 onEncryption = { viewModel.setEncryption(it) },
-                onGoogle = { connected, email -> viewModel.setGoogleConnection(connected, email) },
+                onGoogleConnect = { url, secret -> viewModel.connectGoogleDrive(url, secret) },
+                onGoogleDisconnect = { viewModel.disconnectGoogleDrive() },
                 onBackup = { viewModel.runBackup() }
             )
         }
@@ -315,7 +316,10 @@ private fun UsersTab(
                             if (user.isSuperAdmin) BadgePalette(Indigo50, Indigo700) else BadgePalette(Green50, Green700)
                         )
                     }
-                    Text("ইউজারনেম: ${user.username} · পিন: ${user.pin.ifBlank { Validators.DEFAULT_PIN }} · মোবাইল: ${user.phone.ifBlank { "—" }}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace)
+                    Text(
+                        "ইউজারনেম: ${user.username} · পিন: ${if (com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.isHashed(user.pin)) "সেট (Argon2id হ্যাশড)" else user.pin.ifBlank { Validators.DEFAULT_PIN }} · মোবাইল: ${user.phone.ifBlank { "—" }}",
+                        fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FontFamily.Monospace
+                    )
                     Text("যোগদান: ${bn(user.created_at)} · অবস্থা: ${user.status}${if (user.id == currentUser.id) " · বর্তমান ব্যবহারকারী" else ""}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -471,10 +475,12 @@ private fun BackupTab(
     history: List<com.itamadersomajinc.pharmapos.domain.model.BackupSnapshot>,
     isBusy: Boolean,
     onEncryption: (Boolean) -> Unit,
-    onGoogle: (Boolean, String) -> Unit,
+    onGoogleConnect: (String, String) -> Unit,
+    onGoogleDisconnect: () -> Unit,
     onBackup: () -> Unit
 ) {
-    var googleEmail by remember(config) { mutableStateOf(config.google_account_email.ifBlank { "pharmacy@gmail.com" }) }
+    var driveUrl by remember(config.drive_web_app_url) { mutableStateOf(config.drive_web_app_url) }
+    var driveSecret by remember(config.drive_shared_secret) { mutableStateOf(config.drive_shared_secret) }
 
     PharmaCard {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -488,15 +494,29 @@ private fun BackupTab(
             KeyValueRow("এনক্রিপশন", config.encryption_algorithm)
             SelectChip(if (config.encryption_enabled) "✓ AES-256-GCM এনক্রিপশন চালু" else "এনক্রিপশন বন্ধ", config.encryption_enabled, { onEncryption(!config.encryption_enabled) })
             Spacer(Modifier.height(2.dp))
-            Text("গুগল ড্রাইভ কানেকশন (কনফিগারেশন)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("গুগল ড্রাইভ অটো-ব্যাকআপ (Apps Script ওয়েব অ্যাপ)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
             InfoBanner(
-                "গুগল ড্রাইভ ক্লাউড আপলোড এই সংস্করণে বাস্তবায়িত হয়নি; ব্যাকআপ ফাইল AES-256-GCM এনক্রিপ্ট করে ফোনের স্টোরেজ ও Downloads/PharmaPOS ফোল্ডারে সংরক্ষিত হয়।",
-                BadgePalette(Indigo50, Indigo700)
+                if (config.is_google_connected)
+                    "সংযুক্ত: প্রতিটি ব্যাকআপের এনক্রিপ্টেড কপি আপনার গুগল ড্রাইভের \"${config.drive_folder_name}\" ফোল্ডারে আপলোড হবে।"
+                else
+                    "একবার আপনার গুগল ড্রাইভে Apps Script ওয়েব অ্যাপ বসিয়ে URL ও সিক্রেট এখানে দিন। সেটআপ কোড README-এর \"গুগল ড্রাইভ ব্যাকআপ\" অংশে আছে।",
+                if (config.is_google_connected) BadgePalette(Green50, Green700) else BadgePalette(Indigo50, Indigo700)
             )
-            AppTextField(googleEmail, { googleEmail = it }, "গুগল অ্যাকাউন্ট ইমেইল", keyboardType = KeyboardType.Email, enabled = !config.is_google_connected, required = false)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                SelectChip(if (config.is_google_connected) "✓ সংযুক্ত" else "সংযুক্ত করুন", config.is_google_connected, { onGoogle(true, googleEmail) })
-                SelectChip("বিচ্ছিন্ন করুন", false, { onGoogle(false, googleEmail) })
+            AppTextField(driveUrl, { driveUrl = it }, "Apps Script ওয়েব অ্যাপ URL", placeholder = "https://script.google.com/macros/s/.../exec", enabled = !config.is_google_connected, required = false, keyboardType = KeyboardType.Uri)
+            AppTextField(
+                driveSecret, { driveSecret = it }, "শেয়ার্ড সিক্রেট (ঐচ্ছিক)", enabled = !config.is_google_connected, required = false,
+                visualTransformation = PasswordVisualTransformation()
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                AppButton(
+                    if (config.is_google_connected) "সংযোগ যাচাই করুন" else "সংযুক্ত করুন ও যাচাই করুন",
+                    { onGoogleConnect(driveUrl, driveSecret) },
+                    enabled = !isBusy && driveUrl.isNotBlank(),
+                    minHeight = 40.dp
+                )
+                if (config.is_google_connected) {
+                    SelectChip("বিচ্ছিন্ন করুন", false, onGoogleDisconnect)
+                }
             }
             AppButton(
                 if (isBusy) "ব্যাকআপ হচ্ছে..." else "এখনই ব্যাকআপ করুন",
@@ -518,9 +538,12 @@ private fun BackupTab(
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(b.filename, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-                        Text("${b.created_at} · ${bn(b.size_kb)} KB · ${b.storage_type}${if (b.is_encrypted) " · এনক্রিপ্টেড" else ""}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("${b.created_at} · ${bn(b.size_kb)} KB · ${if (b.storage_type == "GOOGLE_DRIVE") "Google Drive" else "লোকাল"}${if (b.is_encrypted) " · এনক্রিপ্টেড" else ""}${if (!b.drive_file_id.isNullOrBlank()) " · ফাইল আইডি: ${b.drive_file_id}" else ""}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Badge(b.status, BadgePalette(Green50, Green700))
+                    Badge(
+                        if (b.status == "SUCCESS") "সফল" else "ব্যর্থ",
+                        if (b.status == "SUCCESS") BadgePalette(Green50, Green700) else BadgePalette(Rose50, Rose700)
+                    )
                 }
             }
         }

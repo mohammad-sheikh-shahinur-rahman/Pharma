@@ -19,6 +19,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
@@ -146,5 +147,26 @@ class AccountsViewModel @Inject constructor(
         val date = _state.value.today.toString()
         val updated = Analytics.applyCustomerDuePayment(due, amount, note ?: "", date)
         viewModelScope.launch { repository.updateCustomerDue(updated) }
+    }
+
+    /** Sends the due-reminder SMS through the configured gateway and records it in the SMS log. */
+    fun sendDueReminderSms(due: CustomerDue, onResult: (String) -> Unit) {
+        viewModelScope.launch {
+            val smsConfig = repository.smsConfig().first()
+            val profile = repository.profile().first()
+            val message = com.itamadersomajinc.pharmapos.domain.engine.SmsGateway.compileSmsTemplate(
+                smsConfig.due_reminder_template,
+                customerName = due.customer_name,
+                dueAmount = due.due_amount.toLong().toString(),
+                pharmacyName = profile.pharmacy_name.ifBlank { "PharmaPOS" },
+                invoiceNo = due.invoice_number,
+                date = _state.value.today.toString()
+            )
+            val outcome = com.itamadersomajinc.pharmapos.domain.engine.SmsGateway.sendSmsViaGateway(
+                smsConfig, due.customer_phone, message, due.customer_name
+            )
+            repository.addSmsLog(outcome.logEntry)
+            onResult(outcome.result.responseMessage ?: outcome.result.error ?: "এসএমএস সম্পন্ন")
+        }
     }
 }

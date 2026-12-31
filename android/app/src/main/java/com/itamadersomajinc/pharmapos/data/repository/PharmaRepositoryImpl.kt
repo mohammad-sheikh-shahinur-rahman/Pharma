@@ -123,7 +123,7 @@ class PharmaRepositoryImpl(
             username = payload.admin.username.lowercase(),
             role = "SUPER_ADMIN",
             phone = payload.admin.phone,
-            pin = payload.admin.pin,
+            pin = com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.hashIfNeeded(payload.admin.pin),
             status = "ACTIVE",
             created_at = today()
         )
@@ -140,7 +140,10 @@ class PharmaRepositoryImpl(
         val existingUsers = dao.users().first().mapNotNull { decode(it.data, AppUser.serializer()) }
         val demoUser: AppUser
         if (existingUsers.isEmpty()) {
-            demoUser = SeedData.demoAdminUser.copy(created_at = today())
+            demoUser = SeedData.demoAdminUser.copy(
+                created_at = today(),
+                pin = com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.hashIfNeeded(SeedData.demoAdminUser.pin)
+            )
             dao.putUser(UserEntity(demoUser.id, encode(AppUser.serializer(), demoUser), stamp()))
         } else {
             demoUser = existingUsers.first()

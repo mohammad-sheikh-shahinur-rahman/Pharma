@@ -117,7 +117,8 @@ fun AccountsScreen(
             AccountsTab.DUES -> DuesTab(
                 state = state,
                 onPaySupplier = { paySupplier = it },
-                onCollectDue = { collectDue = it }
+                onCollectDue = { collectDue = it },
+                onSmsReminder = { due -> viewModel.sendDueReminderSms(due) { message -> onMessage(message) } }
             )
         }
         Spacer(Modifier.height(8.dp))
@@ -353,7 +354,12 @@ private fun ClosingTab(state: AccountsUiState, onStartClosing: () -> Unit, onSho
 }
 
 @Composable
-private fun DuesTab(state: AccountsUiState, onPaySupplier: (SupplierBill) -> Unit, onCollectDue: (CustomerDue) -> Unit) {
+private fun DuesTab(
+    state: AccountsUiState,
+    onPaySupplier: (SupplierBill) -> Unit,
+    onCollectDue: (CustomerDue) -> Unit,
+    onSmsReminder: (CustomerDue) -> Unit
+) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         MetricCard("সাপ্লায়ার মোট বকেয়া", taka(state.supplierTotalDue, 0), "${bn(state.supplierBills.size)} টি বিল", Icons.Default.Warning, BadgePalette(Amber50, Amber700), valueColor = Amber700, modifier = Modifier.weight(1f))
         MetricCard("গ্রাহক মোট বকেয়া", taka(state.customerTotalDue, 0), "${bn(state.customerDues.size)} জন গ্রাহক", Icons.Default.Warning, BadgePalette(Rose50, Rose700), valueColor = Rose700, modifier = Modifier.weight(1f))
@@ -423,7 +429,20 @@ private fun DuesTab(state: AccountsUiState, onPaySupplier: (SupplierBill) -> Uni
                 KeyValueRow("বকেয়া", taka(due.due_amount), if (due.due_amount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary, bold = true)
                 if (!due.notes.isNullOrBlank()) Text("নোট: ${due.notes}", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (due.due_amount > 0) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (due.customer_phone.filter { it.isDigit() }.length >= 11) {
+                            AppButton(
+                                "SMS তাগাদা",
+                                { onSmsReminder(due) },
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                minHeight = 38.dp
+                            )
+                        }
                         AppButton("আদায় করুন", { onCollectDue(due) }, containerColor = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary, minHeight = 38.dp)
                     }
                 }

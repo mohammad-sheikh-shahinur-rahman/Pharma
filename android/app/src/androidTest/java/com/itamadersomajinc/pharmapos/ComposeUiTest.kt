@@ -25,6 +25,7 @@ import com.itamadersomajinc.pharmapos.ui.pos.ReceiptPaperPreview
 import com.itamadersomajinc.pharmapos.ui.theme.PharmaPosTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -153,6 +154,25 @@ class ComposeUiTest {
         composeRule.onNodeWithText("৳ ৩৫.২০").assertExists()
     }
 
+    @Test fun posShowsBarcodeScannerButtonWhenHandlerProvided() {
+        var opened = false
+        val state = PosUiState(products = listOf(napa), today = today)
+        composeRule.setContent {
+            PharmaPosTheme {
+                PosContent(
+                    state = state,
+                    onSearch = {}, onCategory = {}, onAdd = { _, _ -> },
+                    onUnitChange = { _, _ -> }, onQtyChange = { _, _ -> }, onRemove = {},
+                    onClearCart = {}, onDiscount = {}, onPaid = {}, onPayment = {},
+                    onCustomerName = {}, onCustomerPhone = {}, onClearCustomer = {},
+                    onOpenPrescription = {}, onCheckout = {}, onOpenScanner = { opened = true }
+                )
+            }
+        }
+        composeRule.onNodeWithTag("pos_scan_barcode").performScrollTo().performClick()
+        assertTrue(opened)
+    }
+
     @Test fun receiptPaperPreviewShowsBrandingItemsAndPrescription() {
         composeRule.setContent {
             PharmaPosTheme {
@@ -171,7 +191,7 @@ class ComposeUiTest {
         composeRule.setContent { PharmaPosTheme { DocsScreen() } }
         composeRule.onNodeWithText("PharmaPOS · নেটিভ অ্যান্ড্রয়েড আর্কিটেকচার").assertIsDisplayed()
         composeRule.onNodeWithText("Kotlin + Compose").assertExists()
-        composeRule.onNodeWithText("সংস্করণ ২.০.১").assertExists()
+        composeRule.onNodeWithText("সংস্করণ ২.১.০").assertExists()
         assertNull(null)
     }
 

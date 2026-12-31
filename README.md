@@ -6,7 +6,7 @@
 
 **Pharmacy • POS • Possibilities**
 
-বাংলা ফার্মেসির জন্য অফলাইন-ফার্স্ট পিওএস, স্টক, ব্যাচ ও প্রিন্টিং সফটওয়্যার। এখন **সম্পূর্ণ নেটিভ Kotlin + Jetpack Compose Android অ্যাপ** (v2.0.1)।
+বাংলা ফার্মেসির জন্য অফলাইন-ফার্স্ট পিওএস, স্টক, ব্যাচ ও প্রিন্টিং সফটওয়্যার। এখন **সম্পূর্ণ নেটিভ Kotlin + Jetpack Compose Android অ্যাপ** (v2.1.0)।
 
 ব্র্যান্ড রঙ: **Navy Blue** (#0A2342, #133C6E) · **Green** (#10B981, #059669) · **White** (#FFFFFF)
 
@@ -23,7 +23,7 @@
 সর্বশেষ রিলিজ **[Releases](https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/latest)** পেজে আছে।
 
 - APK ফাইল: `PharmaPOS-<version>-android.apk` (নতুন রিলিজে AAB `PharmaPOS-<version>-android.aab`-ও থাকে)
-- বর্তমান সংস্করণ: **v2.0.1** (নেটিভ Kotlin সংস্করণ, versionCode 201)
+- বর্তমান সংস্করণ: **v2.1.0** (নেটিভ Kotlin সংস্করণ, versionCode 210)
 - প্যাকেজ আইডি: `com.itamadersomajinc.pharmapos`
 - ন্যূনতম Android: 8.0 (API 26), টার্গেট API 35
 - APK-টি রিলিজ কী দিয়ে সাইন করা, তাই ফোনে সরাসরি ইনস্টল হয়। আগে "Install unknown apps" চালু করুন।
@@ -38,6 +38,9 @@
 | --- | --- |
 | 🧾 **দ্রুত বিক্রি (POS)** | Trigram সার্চ, বারকোড/GTIN, বক্স/পাতা/পিস ইউনিট, FEFO অ্যালোকেশন, ডিসকাউন্ট, ক্যাশ/বিকাশ/নগদ/কার্ড, বাকি বিক্রয়ে অটো বকেয়া |
 | 📦 **FEFO ব্যাচ ও মজুদ** | মেয়াদ আগে শেষ হওয়া ব্যাচ আগে বিক্রি, রিকল, স্টক লেভেল/মেয়াদ/DGDA ফিল্টার, নতুন ওষুধ ও ব্যাচ যোগ |
+| 🔎 **বারকোড স্ক্যানার** | ক্যামেরা দিয়ে ওষুধের বারকোড/GTIN স্ক্যান (CameraX + অফলাইন ML Kit); মিললেই সরাসরি কার্টে, না মিললে সার্চ বক্সে |
+| 🔐 **Argon2id নিরাপত্তা** | ব্যবহারকারীর পিন Argon2id (m=19456, t=2, p=1) হ্যাশে সংরক্ষিত; পুরোনো প্লেইন পিন প্রথম লগইনেই হ্যাশে রূপান্তরিত |
+| ☁️ **Google Drive অটো-ব্যাকআপ** | আপনার নিজের Google Drive-এ Apps Script ওয়েব অ্যাপের মাধ্যমে এনক্রিপ্টেড ব্যাকআপ আপলোড (নিচে সেটআপ) |
 | 🏭 **কোম্পানি ও ঔষধের তালিকা** | বাংলাদেশের ১০০+ প্রস্তুতকারক কোম্পানি, ২৮০+ জেনেরিক, ৬০ ডোজ ফর্ম, ১০০ ক্যাটাগরি, স্টোরেজ ও শ্রেণি — সব খোঁজা যায়, আর তালিকায় না থাকলে নিজে নাম লিখে যোগ করা যায় |
 | 🖨️ **বাংলা থার্মাল মেমো** | মেমো ১-বিট বিটম্যাপ → ESC/POS Raster (GS v 0); ৫৮/৮০ মিমি, PNG, `.bin`, সিস্টেম প্রিন্ট (PDF) |
 | 🏷️ **DGDA খাতা** | অ্যান্টিবায়োটিক বিক্রয়ের রোগী/ডাক্তার/BMDC/ব্যাচ নিবন্ধন, CSV এক্সপোর্ট |
@@ -49,6 +52,40 @@
 | 🌗 **থিম** | Light / Dark / System — Material 3 Expressive, Navy-Green-White ব্র্যান্ডিং |
 
 > বিস্তারিত মাইগ্রেশন রিপোর্ট (IMPLEMENTED / TESTED / VERIFIED): [`docs/NATIVE_MIGRATION_REPORT.md`](docs/NATIVE_MIGRATION_REPORT.md)
+
+---
+
+## ☁️ গুগল ড্রাইভ ব্যাকআপ সেটআপ (একবার)
+
+Google Cloud OAuth ক্লায়েন্ট বা SHA-1 লাগে না — আপনার নিজের Drive-এ একটি ছোট Apps Script বসালেই হয়।
+
+1. [script.google.com](https://script.google.com) → **New project** → নিচের কোডটি পেস্ট করুন।
+2. `SECRET`-এ নিজের একটি গোপন শব্দ দিন (অ্যাপের সেটিংসেও একই শব্দ বসাবেন)।
+3. **Deploy → New deployment → Web app**; *Execute as: Me*, *Who has access: Anyone* → Deploy → **Web app URL** কপি করুন (`https://script.google.com/macros/s/.../exec`)।
+4. অ্যাপে **সেটিংস → ব্যাকআপ** → URL ও সিক্রেট বসিয়ে **সংযুক্ত করুন ও যাচাই করুন** চাপুন। এরপর প্রতিটি ব্যাকআপ (ম্যানুয়াল ও দৈনিক অটো) আপনার Drive-এর `PharmaPOS_Pharmacy_Backups` ফোল্ডারে আপলোড হবে।
+
+```javascript
+const SECRET = 'আপনার-গোপন-শব্দ';
+function doPost(e) {
+  const res = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+  try {
+    const body = JSON.parse(e.postData.contents);
+    if (SECRET && body.secret !== SECRET) return res({ ok: false, error: 'ভুল সিক্রেট' });
+    if (body.action === 'ping') return res({ ok: true, message: 'Google Drive সংযোগ সচল' });
+    if (body.action !== 'upload') return res({ ok: false, error: 'অজানা action' });
+    const folderName = body.folder || 'PharmaPOS_Pharmacy_Backups';
+    const it = DriveApp.getFoldersByName(folderName);
+    const folder = it.hasNext() ? it.next() : DriveApp.createFolder(folderName);
+    const blob = Utilities.newBlob(Utilities.base64Decode(body.contentBase64), body.mimeType || 'application/octet-stream', body.fileName);
+    const file = folder.createFile(blob);
+    return res({ ok: true, fileId: file.getId(), url: file.getUrl(), message: 'Google Drive-এ আপলোড সম্পন্ন' });
+  } catch (err) {
+    return res({ ok: false, error: String(err) });
+  }
+}
+```
+
+> ব্যাকআপ ফাইলটি আগে থেকেই AES-256-GCM এনক্রিপ্টেড থাকে, তাই Drive-এ এনক্রিপ্টেড কপি যায়।
 
 ---
 

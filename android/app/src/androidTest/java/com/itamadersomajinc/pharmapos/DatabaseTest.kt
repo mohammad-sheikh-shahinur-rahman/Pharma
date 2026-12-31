@@ -19,6 +19,7 @@ import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -59,6 +60,8 @@ class DatabaseTest {
         val (demoUser, demoProfile) = repository.ensureDemoMode()
         assertEquals("জনতা মডেল ফার্মেসি", demoProfile.pharmacy_name)
         assertEquals("SUPER_ADMIN", demoUser.role)
+        assertTrue(demoUser.pin.startsWith(com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.PREFIX))
+        assertTrue(com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.verify("1234", demoUser.pin))
         assertEquals("জনতা মডেল ফার্মেসি", repository.profile().first().pharmacy_name)
         assertTrue(repository.isSetupCompleted())
     }
@@ -77,7 +80,11 @@ class DatabaseTest {
         )
         assertEquals("SUPER_ADMIN", admin.role)
         assertEquals("admin", admin.username)
-        assertEquals("4321", admin.pin)
+        // PIN is stored as an Argon2id hash, never as plain text.
+        assertNotEquals("4321", admin.pin)
+        assertTrue(admin.pin.startsWith(com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.PREFIX))
+        assertTrue(com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.verify("4321", admin.pin))
+        assertFalse(com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.verify("0000", admin.pin))
         assertTrue(repository.isSetupCompleted())
         val profile = repository.profile().first()
         assertEquals("নিউ লাইফ ফার্মেসি", profile.pharmacy_name)

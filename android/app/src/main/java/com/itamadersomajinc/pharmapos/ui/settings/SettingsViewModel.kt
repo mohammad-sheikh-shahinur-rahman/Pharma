@@ -116,7 +116,7 @@ class SettingsViewModel @Inject constructor(
                 username = username.trim().lowercase(),
                 role = role,
                 phone = phone.trim(),
-                pin = pin.ifBlank { "1234" },
+                pin = com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.hashIfNeeded(pin.ifBlank { "1234" }),
                 status = "ACTIVE",
                 created_at = java.time.LocalDate.now().toString()
             )
@@ -166,17 +166,33 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun setGoogleConnection(connected: Boolean, email: String) {
-        val config = state.value.backupConfig.copy(
-            is_google_connected = connected,
-            google_account_email = if (connected) email.ifBlank { "user@gmail.com" } else ""
-        )
+    /** Tests the Apps Script Web App and turns on Google Drive upload when the ping succeeds. */
+    fun connectGoogleDrive(url: String, secret: String) {
+        val trimmedUrl = url.trim()
+        if (!trimmedUrl.startsWith("https://")) {
+            notify("সঠিক Apps Script ওয়েব অ্যাপ URL দিন (https:// দিয়ে শুরু হবে)", true)
+            return
+        }
         viewModelScope.launch {
-            repository.saveBackupConfig(config)
-            notify(
-                if (connected) "গুগল অ্যাকাউন্ট কনফিগারেশন সংরক্ষিত (ক্লাউড আপলোড এই সংস্করণে সক্রিয় নয় — লোকাল এনক্রিপ্টেড ব্যাকআপ ব্যবহৃত হয়)"
-                else "গুগল কানেকশন বিচ্ছিন্ন করা হয়েছে"
+            job.value = SettingsJob(true, "Google Drive সংযোগ পরীক্ষা করা হচ্ছে...", false)
+            val candidate = state.value.backupConfig.copy(
+                drive_web_app_url = trimmedUrl,
+                drive_shared_secret = secret.trim()
             )
+            val result = com.itamadersomajinc.pharmapos.domain.engine.GoogleDriveBackup.ping(candidate)
+            if (result.success) {
+                repository.saveBackupConfig(candidate.copy(is_google_connected = true, google_account_email = "Google Apps Script"))
+                job.value = SettingsJob(false, "Google Drive সংযোগ সফল: ${result.message ?: "ঠিক আছে"}", false)
+            } else {
+                job.value = SettingsJob(false, "Google Drive সংযোগ ব্যর্থ: ${result.error ?: "অজানা ত্রুটি"}", true)
+            }
+        }
+    }
+
+    fun disconnectGoogleDrive() {
+        viewModelScope.launch {
+            repository.saveBackupConfig(state.value.backupConfig.copy(is_google_connected = false, google_account_email = ""))
+            notify("Google Drive সংযোগ বিচ্ছিন্ন করা হয়েছে")
         }
     }
 

@@ -49,6 +49,7 @@ fun MobilePosScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var showPrescription by remember { mutableStateOf(false) }
+    var showScanner by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { viewModel.cashierName = "মোবাইল কাউন্টার" }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
@@ -88,9 +89,17 @@ fun MobilePosScreen(
                 onCustomerPhone = viewModel::setCustomerPhone,
                 onClearCustomer = viewModel::clearCustomer,
                 onOpenPrescription = { showPrescription = true },
-                onCheckout = { if (viewModel.checkout()) onMessage("মোবাইল কাউন্টার বিক্রয় সম্পন্ন হয়েছে") }
+                onCheckout = { if (viewModel.checkout()) onMessage("মোবাইল কাউন্টার বিক্রয় সম্পন্ন হয়েছে") },
+                onOpenScanner = { showScanner = true }
             )
         }
+    }
+
+    if (showScanner) {
+        com.itamadersomajinc.pharmapos.ui.components.BarcodeScannerDialog(
+            onDismiss = { showScanner = false },
+            onScanned = viewModel::onBarcodeScanned
+        )
     }
 
     if (showPrescription) {

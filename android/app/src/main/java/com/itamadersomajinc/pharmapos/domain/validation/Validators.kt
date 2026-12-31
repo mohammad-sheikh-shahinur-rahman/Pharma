@@ -5,6 +5,9 @@ object Validators {
     const val DEFAULT_PIN = "1234"
     private val defaultPasswords = setOf("pharmapos2026", "boribox2026", "admin")
 
+    /** True for the legacy shared passwords that are still accepted at login. */
+    fun isDefaultPassword(entered: String): Boolean = entered in defaultPasswords
+
     // --- Onboarding step 1: pharmacy profile ---
     fun validatePharmacyStep(
         pharmacyName: String,

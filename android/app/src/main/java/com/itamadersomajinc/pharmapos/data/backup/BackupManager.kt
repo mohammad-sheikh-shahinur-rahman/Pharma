@@ -61,6 +61,23 @@ class BackupManager(
             )
             repository.addBackupSnapshot(snapshot)
             repository.saveBackupConfig(config.copy(last_backup_time = displayTime))
+
+            // Cloud copy: upload the same (encrypted) file to the user's Google Drive via Apps Script.
+            if (com.itamadersomajinc.pharmapos.domain.engine.GoogleDriveBackup.isConfigured(config)) {
+                val uploaded = com.itamadersomajinc.pharmapos.domain.engine.GoogleDriveBackup.upload(config, fileName, payload)
+                repository.addBackupSnapshot(
+                    BackupSnapshot(
+                        id = "bk-drive-${System.currentTimeMillis()}",
+                        filename = fileName,
+                        size_kb = maxOf(1, payload.size / 1024),
+                        created_at = displayTime,
+                        storage_type = "GOOGLE_DRIVE",
+                        is_encrypted = config.encryption_enabled,
+                        status = if (uploaded.success) "SUCCESS" else "FAILED",
+                        drive_file_id = uploaded.fileId
+                    )
+                )
+            }
             snapshot
         }
 

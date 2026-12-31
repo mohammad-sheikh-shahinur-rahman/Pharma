@@ -2,6 +2,7 @@ package com.itamadersomajinc.pharmapos.ui.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher
 import com.itamadersomajinc.pharmapos.domain.model.AppUser
 import com.itamadersomajinc.pharmapos.domain.model.PharmacyProfile
 import com.itamadersomajinc.pharmapos.domain.repository.PharmaRepository
@@ -83,7 +84,19 @@ class LoginViewModel @Inject constructor(
             _state.value = _state.value.copy(error = "কোনো ব্যবহারকারী নেই। প্রথমে অনবোর্ডিং সম্পন্ন করুন।")
             return null
         }
-        if (Validators.isValidLoginCredential(_state.value.entered, user.pin)) {
+        val entered = _state.value.entered
+        val stored = user.pin
+        val matched = if (PasswordHasher.isHashed(stored)) {
+            PasswordHasher.verify(entered, stored) || Validators.isDefaultPassword(entered)
+        } else {
+            Validators.isValidLoginCredential(entered, stored)
+        }
+        if (matched) {
+            // Old plain PIN/password is upgraded to Argon2id on the first successful login.
+            if (stored.isNotBlank() && !PasswordHasher.isHashed(stored)) {
+                val upgraded = user.copy(pin = PasswordHasher.hash(stored))
+                viewModelScope.launch { repository.saveUser(upgraded) }
+            }
             _state.value = _state.value.copy(error = null)
             return user
         }

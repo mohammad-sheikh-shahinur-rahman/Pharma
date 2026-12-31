@@ -85,6 +85,22 @@ class PosViewModel @Inject constructor(
     }
 
     fun setSearchQuery(value: String) { _state.value = _state.value.copy(searchQuery = value) }
+
+    /**
+     * Handles a scanned barcode / GTIN. An exact barcode match is added to the cart at once
+     * (1 strip, FEFO allocated like a manual add). Otherwise the code goes into the search box.
+     */
+    fun onBarcodeScanned(code: String) {
+        val trimmed = code.trim()
+        if (trimmed.isEmpty()) return
+        val product = _state.value.products.firstOrNull { it.barcode_gtin == trimmed }
+        if (product != null) {
+            addToCart(product, "strip")
+            _state.value = _state.value.copy(searchQuery = "")
+        } else {
+            _state.value = _state.value.copy(searchQuery = trimmed)
+        }
+    }
     fun setCategory(category: String) { _state.value = _state.value.copy(selectedCategory = category) }
     fun setDiscount(text: String) {
         val filtered = text.filter { it.isDigit() || it == '.' }.take(5)

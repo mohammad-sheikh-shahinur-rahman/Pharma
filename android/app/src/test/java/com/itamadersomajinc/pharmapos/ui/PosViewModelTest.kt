@@ -201,6 +201,32 @@ class PosViewModelTest {
         assertEquals(10.0, sale.paid_amount, 0.001)
         assertTrue(sale.net_payable - sale.paid_amount > 0)
     }
+    @Test fun barcodeScanAddsMatchingProductAndFallsBackToSearch() = runTest(dispatcher) {
+        val repo = FakePharmaRepository().apply {
+            productFlow.value = listOf(napa, cef)
+            batchFlow.value = batchesForNapa()
+        }
+        val vm = PosViewModel(repo, CartStore(), HybridLogicalClock("DESKTOP_MAIN") { 1_000L })
+        advanceUntilIdle()
+
+        // Exact GTIN match adds one strip to the cart and clears the search box.
+        vm.onBarcodeScanned("  " + napa.barcode_gtin + " ")
+        advanceUntilIdle()
+        assertEquals(1, vm.state.value.cart.size)
+        assertEquals(napa.id, vm.state.value.cart.single().product.id)
+        assertEquals("strip", vm.state.value.cart.single().selected_unit)
+        assertEquals(1, vm.state.value.cart.single().quantity)
+        assertEquals("", vm.state.value.searchQuery)
+
+        // Unknown barcode becomes the search term (manual lookup), cart stays unchanged.
+        vm.onBarcodeScanned("0000000000000")
+        assertEquals("0000000000000", vm.state.value.searchQuery)
+        assertEquals(1, vm.state.value.cart.size)
+
+        // Blank input is ignored.
+        vm.onBarcodeScanned("   ")
+        assertEquals("0000000000000", vm.state.value.searchQuery)
+    }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -237,6 +263,44 @@ class AuthViewModelTest {
         assertEquals("999", vm.state.value.entered)
         vm.toggleShowPassword()
         assertTrue(vm.state.value.showPassword)
+    }
+
+    @Test fun loginVerifiesArgon2idHashedPinAndUpgradesLegacyPlainPin() = runTest(dispatcher) {
+        val hashedPin = com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.hash("2580")
+        val hashedUser = com.itamadersomajinc.pharmapos.domain.model.AppUser(
+            id = "u2", name = "রহিমা", username = "rahima", role = "CASHIER", pin = hashedPin, created_at = "2026-01-01"
+        )
+        val legacyUser = com.itamadersomajinc.pharmapos.domain.model.AppUser(
+            id = "u3", name = "করিম", username = "karim", role = "CASHIER", pin = "1357", created_at = "2026-01-01"
+        )
+        val repo = FakePharmaRepository()
+        repo.userFlow.value = listOf(hashedUser, legacyUser)
+        val vm = LoginViewModel(repo)
+        advanceUntilIdle()
+
+        vm.selectUser(hashedUser)
+        vm.updateEntered("2580")
+        assertEquals(hashedUser, vm.submit())
+        vm.updateEntered("1111")
+        assertNull(vm.submit())
+        // Legacy shared passwords still work for a hashed user.
+        vm.updateEntered("boribox2026")
+        assertEquals(hashedUser, vm.submit())
+
+        // Legacy plain pin works once and is replaced by an Argon2id hash.
+        vm.selectUser(legacyUser)
+        listOf("1", "3", "5", "7").forEach { vm.appendDigit(it) }
+        assertEquals(legacyUser, vm.submit())
+        advanceUntilIdle()
+        val stored = repo.userFlow.value.first { it.id == "u3" }
+        assertTrue(stored.pin.startsWith(com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.PREFIX))
+        assertTrue(com.itamadersomajinc.pharmapos.domain.engine.PasswordHasher.verify("1357", stored.pin))
+
+        // After the upgrade the hashed pin still logs in.
+        vm.selectUser(legacyUser.copy(pin = stored.pin))
+        vm.clear()
+        listOf("1", "3", "5", "7").forEach { vm.appendDigit(it) }
+        assertEquals("u3", vm.submit()?.id)
     }
 
     @Test fun loginWithoutUsersShowsError() = runTest(dispatcher) {

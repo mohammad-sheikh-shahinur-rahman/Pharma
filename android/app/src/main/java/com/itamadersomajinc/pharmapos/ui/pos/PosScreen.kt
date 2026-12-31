@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Print
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
@@ -83,6 +84,7 @@ fun PosScreen(
     LaunchedEffect(cashierName) { viewModel.cashierName = cashierName }
     var showPrescription by remember { mutableStateOf(false) }
     var showClearConfirm by remember { mutableStateOf(false) }
+    var showScanner by remember { mutableStateOf(false) }
 
     PosContent(
         state = state,
@@ -102,8 +104,16 @@ fun PosScreen(
         onOpenPrescription = { showPrescription = true },
         onCheckout = {
             if (viewModel.checkout()) onSaleCompleted("বিল সম্পন্ন হয়েছে")
-        }
+        },
+        onOpenScanner = { showScanner = true }
     )
+
+    if (showScanner) {
+        com.itamadersomajinc.pharmapos.ui.components.BarcodeScannerDialog(
+            onDismiss = { showScanner = false },
+            onScanned = viewModel::onBarcodeScanned
+        )
+    }
 
     if (showPrescription) {
         PrescriptionDialog(
@@ -159,7 +169,8 @@ fun PosContent(
     onCustomerPhone: (String) -> Unit,
     onClearCustomer: () -> Unit,
     onOpenPrescription: () -> Unit,
-    onCheckout: () -> Unit
+    onCheckout: () -> Unit,
+    onOpenScanner: (() -> Unit)? = null
 ) {
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)
@@ -203,7 +214,14 @@ fun PosContent(
                     onValueChange = onSearch,
                     label = "ওষুধ খুঁজুন",
                     placeholder = "ওষুধের নাম লিখুন অথবা বারকোড স্ক্যান করুন...",
-                    required = false
+                    required = false,
+                    trailingIcon = onOpenScanner?.let { openScanner ->
+                        {
+                            IconButton(onClick = openScanner, modifier = Modifier.testTag("pos_scan_barcode")) {
+                                Icon(Icons.Default.QrCodeScanner, contentDescription = "বারকোড স্ক্যান করুন", tint = MaterialTheme.colorScheme.primary)
+                            }
+                        }
+                    }
                 )
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(

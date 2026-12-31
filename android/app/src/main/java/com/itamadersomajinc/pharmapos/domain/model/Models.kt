@@ -224,7 +224,9 @@ data class BackupConfig(
     val last_backup_time: String = "",
     val encryption_enabled: Boolean = true,
     val encryption_algorithm: String = "AES-256-GCM",
-    val drive_folder_name: String = "PharmaPOS_Pharmacy_Backups"
+    val drive_folder_name: String = "PharmaPOS_Pharmacy_Backups",
+    val drive_web_app_url: String = "",
+    val drive_shared_secret: String = ""
 )
 
 @Serializable
