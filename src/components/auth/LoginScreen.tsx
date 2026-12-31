@@ -78,22 +78,22 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 font-bangla select-none">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
+    <div className="min-h-dvh w-full bg-slate-50 flex flex-col justify-start sm:justify-center py-6 sm:py-10 px-3 sm:px-6 lg:px-8 font-bangla">
+      <div className="w-full sm:mx-auto sm:max-w-md">
         {/* Brand Header */}
-        <div className="text-center space-y-2 mb-6">
+        <div className="text-center space-y-1.5 sm:space-y-2 mb-4 sm:mb-6">
           {pharmacyProfile.logo_url ? (
             <img
               src={pharmacyProfile.logo_url}
               alt={pharmacyProfile.pharmacy_name || 'লোগো'}
-              className="inline-block w-16 h-16 rounded-2xl object-contain bg-white border border-slate-200 p-1.5 shadow-xs mb-1"
+              className="inline-block w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-contain bg-white border border-slate-200 p-1.5 shadow-xs mb-1"
             />
           ) : (
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-600 text-white font-bold text-2xl shadow-sm mb-1">
+            <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-navy-600 text-white font-bold text-xl sm:text-2xl shadow-sm mb-1">
               {pharmacyProfile.pharmacy_name ? pharmacyProfile.pharmacy_name.charAt(0) : 'ফ'}
             </div>
           )}
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight">
             ফার্মাপিওএস
           </h1>
           <p className="text-[11px] font-semibold tracking-wide text-navy-700">
@@ -106,7 +106,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         </div>
 
         {/* Pharmacy Card Header */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 mb-4 shadow-xs flex items-center justify-between">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 mb-3 sm:mb-4 shadow-xs flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             {pharmacyProfile.logo_url ? (
               <img
@@ -129,12 +129,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             </div>
           </div>
           <span className="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-bold">
-            সংস্করণ ১.১.২
+            সংস্করণ ১.১.৩
           </span>
         </div>
 
         {/* Main Login Card */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-6 space-y-5">
+        <div className="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="text-center">
             <h2 className="text-base font-bold text-slate-900">কাউন্টার ও স্টাফ লগইন</h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -214,13 +214,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={enteredPinOrPassword}
                   onChange={(e) => setEnteredPinOrPassword(e.target.value)}
                   placeholder="পিন লিখুন (যেমন: 1234)"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-center tracking-widest text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500 pr-10 text-sm"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono font-bold text-center tracking-widest text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500 pr-10 text-base sm:text-sm"
                   autoFocus
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -242,7 +242,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       handleQuickKeypad(k);
                     }
                   }}
-                  className="py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-mono font-bold text-slate-700 active:scale-95 transition-transform"
+                  className="py-3 sm:py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-sm sm:text-xs font-mono font-bold text-slate-700 active:scale-95 transition-transform"
                 >
                   {k}
                 </button>
@@ -251,7 +251,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-navy-600 hover:bg-navy-700 text-white font-bold text-xs shadow-xs transition-colors"
+              className="w-full min-h-11 py-3 sm:py-2.5 rounded-xl bg-navy-600 hover:bg-navy-700 text-white font-bold text-sm sm:text-xs shadow-xs transition-colors"
             >
               সফটওয়্যারে প্রবেশ করুন
             </button>
@@ -271,7 +271,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         </div>
 
         {/* IT Amadersomaj Inc Official Ownership & Branding */}
-        <footer className="mt-6 text-center">
+        <footer className="mt-5 sm:mt-6 pb-safe text-center px-2">
           <p className="text-[11px] text-slate-400 font-medium">
             IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
           </p>

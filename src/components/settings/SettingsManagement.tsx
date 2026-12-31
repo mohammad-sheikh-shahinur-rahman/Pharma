@@ -269,7 +269,7 @@ export const SettingsManagement: React.FC<SettingsManagementProps> = ({
   const handleDownloadLocalSnapshot = () => {
     const backupData = {
       app: 'PharmaPOS Pharmacy Management',
-      version: '1.1.2',
+      version: '1.1.3',
       exported_at: new Date().toISOString(),
       encryption: backupFormData.encryption_enabled ? 'AES-256-GCM-SIMULATED' : 'PLAIN',
       pharmacy_profile: pharmacyProfile,

@@ -171,26 +171,26 @@ export const Onboarding: React.FC<OnboardingProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-between py-8 px-4 sm:px-6 lg:px-8 font-bangla select-none">
-      <div className="sm:mx-auto sm:w-full sm:max-w-2xl my-auto">
+    <div className="min-h-dvh w-full bg-slate-50 flex flex-col py-5 sm:py-8 px-3 sm:px-6 lg:px-8 font-bangla">
+      <div className="w-full sm:mx-auto sm:max-w-2xl my-auto">
         {/* Brand Header */}
-        <div className="text-center space-y-2 mb-6">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-600 text-white font-bold text-2xl shadow-xs mb-1">
+        <div className="text-center space-y-1.5 sm:space-y-2 mb-4 sm:mb-6">
+          <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-navy-600 text-white font-bold text-xl sm:text-2xl shadow-xs mb-1">
             ফ
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             ফার্মাপিওএস
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-md mx-auto">
+          <p className="text-[11px] sm:text-sm text-slate-500 font-medium max-w-md mx-auto px-2">
             Pharmacy • POS • Possibilities · প্রাথমিক অনবোর্ডিং নির্দেশিকা
           </p>
         </div>
 
         {/* Step Progress Indicator */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 mb-6 shadow-xs">
-          <div className="grid grid-cols-3 gap-2 text-xs font-bold text-center">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 mb-4 sm:mb-6 shadow-xs">
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold text-center">
             <div
-              className={`flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all ${
+              className={`flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 rounded-xl transition-all ${
                 currentStep === 1
                   ? 'bg-navy-50 text-navy-800 border border-navy-200'
                   : currentStep > 1
@@ -201,7 +201,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
               {currentStep > 1 ? (
                 <Check className="w-4 h-4 text-emerald-600" />
               ) : (
-                <span className="w-5 h-5 rounded-full bg-navy-600 text-white text-[11px] flex items-center justify-center">
+                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-navy-600 text-white text-[10px] sm:text-[11px] flex items-center justify-center">
                   ১
                 </span>
               )}
@@ -209,7 +209,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
             </div>
 
             <div
-              className={`flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all ${
+              className={`flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 rounded-xl transition-all ${
                 currentStep === 2
                   ? 'bg-navy-50 text-navy-800 border border-navy-200'
                   : currentStep > 2
@@ -221,7 +221,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                 <Check className="w-4 h-4 text-emerald-600" />
               ) : (
                 <span
-                  className={`w-5 h-5 rounded-full text-[11px] flex items-center justify-center ${
+                  className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full text-[10px] sm:text-[11px] flex items-center justify-center ${
                     currentStep === 2 ? 'bg-navy-600 text-white' : 'bg-slate-200 text-slate-600'
                   }`}
                 >
@@ -232,14 +232,14 @@ export const Onboarding: React.FC<OnboardingProps> = ({
             </div>
 
             <div
-              className={`flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all ${
+              className={`flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 rounded-xl transition-all ${
                 currentStep === 3
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold'
                   : 'text-slate-400'
               }`}
             >
               <span
-                className={`w-5 h-5 rounded-full text-[11px] flex items-center justify-center ${
+                className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full text-[10px] sm:text-[11px] flex items-center justify-center ${
                   currentStep === 3 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
                 }`}
               >
@@ -252,22 +252,22 @@ export const Onboarding: React.FC<OnboardingProps> = ({
 
         {/* Error notification */}
         {validationError && (
-          <div className="mb-4 p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs font-semibold flex items-center gap-2">
+          <div className="mb-4 p-3 sm:p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
             <span>{validationError}</span>
           </div>
         )}
 
         {/* Main Card */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-6 sm:p-8">
+        <div className="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-8">
           {/* ========================================================================= */}
           {/* STEP 1: Pharmacy Profile Form with Dynamic Logo Upload */}
           {/* ========================================================================= */}
           {currentStep === 1 && (
             <form onSubmit={handleProceedToStep2} className="space-y-4">
               <div>
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Store className="w-5 h-5 text-navy-600" />
+                <h2 className="text-[15px] sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Store className="w-5 h-5 text-navy-600 shrink-0" />
                   <span>ফার্মেসির বিবরণ ও লোগো</span>
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -276,7 +276,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
               </div>
 
               {/* Dynamic Logo Upload Section */}
-              <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2.5">
+              <div className="p-3 sm:p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2.5">
                 <label className="block text-xs font-bold text-slate-800">
                   ফার্মেসির লোগো (ঐচ্ছিক কিন্তু সুপারিশকৃত)
                 </label>
@@ -312,7 +312,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     <div className="flex flex-wrap items-center gap-2">
                       <label
                         htmlFor="pharmacy-logo-input"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-2xs"
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-2xs"
                       >
                         <Upload className="w-3.5 h-3.5 text-navy-600" />
                         <span>{pharmacyLogo ? 'লোগো পরিবর্তন করুন' : 'লোগো আপলোড করুন'}</span>
@@ -347,7 +347,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     value={pharmacyName}
                     onChange={(e) => setPharmacyName(e.target.value)}
                     placeholder="যেমন: জনতা মডেল ফার্মেসি"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -361,7 +361,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     value={ownerName}
                     onChange={(e) => setOwnerName(e.target.value)}
                     placeholder="মালিকের নাম"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -374,7 +374,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     value={drugLicenseNo}
                     onChange={(e) => setDrugLicenseNo(e.target.value)}
                     placeholder="যেমন: DL-DHK-2026-8819"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -388,7 +388,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="যেমন: দোকান #৪, ধানমন্ডি, ঢাকা"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -401,7 +401,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     value={pharmacyPhone}
                     onChange={(e) => setPharmacyPhone(e.target.value)}
                     placeholder="০১৭১১-২২৩৩৪৪"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -413,7 +413,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                   <select
                     value={printerPaperWidth}
                     onChange={(e) => setPrinterPaperWidth(e.target.value as '80mm' | '58mm')}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   >
                     <option value="80mm">৮০ মিমি (স্ট্যান্ডার্ড থার্মাল রোল)</option>
                     <option value="58mm">৫৮ মিমি (মিনি কাউন্টার রোল)</option>
@@ -421,22 +421,22 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                 </div>
               </div>
 
-              <div className="pt-4 flex items-center justify-between border-t border-slate-100">
+              <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-t border-slate-100">
                 {onSkipToDemo ? (
                   <button
                     type="button"
                     onClick={onSkipToDemo}
-                    className="text-xs text-slate-400 hover:text-slate-600 font-semibold"
+                    className="w-full sm:w-auto py-2.5 sm:py-0 text-xs text-slate-400 hover:text-slate-600 font-semibold"
                   >
                     ডেমো ডেটায় যান
                   </button>
                 ) : (
-                  <div />
+                  <div className="hidden sm:block" />
                 )}
 
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5"
+                  className="w-full sm:w-auto min-h-11 px-5 py-3 sm:py-2.5 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-sm sm:text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-1.5"
                 >
                   <span>পরবর্তী ধাপ</span>
                   <ArrowRight className="w-4 h-4" />
@@ -451,8 +451,8 @@ export const Onboarding: React.FC<OnboardingProps> = ({
           {currentStep === 2 && (
             <form onSubmit={handleProceedToStep3} className="space-y-4">
               <div>
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-navy-600" />
+                <h2 className="text-[15px] sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-navy-600 shrink-0" />
                   <span>সুপার এডমিন অ্যাকাউন্ট তৈরি</span>
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -470,7 +470,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     value={adminName}
                     onChange={(e) => setAdminName(e.target.value)}
                     placeholder="ফার্মাসিস্টের পুরো নাম"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -484,7 +484,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     value={adminUsername}
                     onChange={(e) => setAdminUsername(e.target.value)}
                     placeholder="যেমন: admin"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
@@ -498,7 +498,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     value={adminPhone}
                     onChange={(e) => setAdminPhone(e.target.value)}
                     placeholder="০১৭১১-২২৩৩৪৪"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -512,13 +512,13 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                       value={adminPassword}
                       onChange={(e) => setAdminPassword(e.target.value)}
                       placeholder="কমপক্ষে ৬ অক্ষর"
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500 pr-9"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500 pr-9"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -534,13 +534,13 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="পুনরায় পাসওয়ার্ড লিখুন"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-500"
                     required
                   />
                 </div>
 
                 <div className="sm:col-span-2 p-3 bg-navy-50/70 border border-navy-100 rounded-xl">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div>
                       <label className="block text-xs font-bold text-navy-950 mb-0.5">
                         ক্যাশ কাউন্টার ৪-সংখ্যার দ্রুত পিন (Quick PIN) <span className="text-rose-500">*</span>
@@ -555,18 +555,18 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                       value={adminPin}
                       onChange={(e) => setAdminPin(e.target.value)}
                       placeholder="1234"
-                      className="w-24 px-3 py-2 bg-white border border-navy-300 rounded-lg text-sm font-mono font-bold text-center tracking-widest text-slate-900 focus:ring-2 focus:ring-navy-500"
+                      className="w-full sm:w-24 px-3 py-2.5 sm:py-2 bg-white border border-navy-300 rounded-lg text-base sm:text-sm font-mono font-bold text-center tracking-widest text-slate-900 focus:ring-2 focus:ring-navy-500"
                       required
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 flex items-center justify-between border-t border-slate-100">
+              <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setCurrentStep(1)}
-                  className="px-4 py-2 text-slate-600 hover:text-slate-900 rounded-xl text-xs font-semibold flex items-center gap-1.5"
+                  className="w-full sm:w-auto min-h-11 px-4 py-3 sm:py-2 text-slate-600 hover:text-slate-900 rounded-xl text-sm sm:text-xs font-semibold flex items-center justify-center gap-1.5"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>পূর্ববর্তী</span>
@@ -574,7 +574,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
 
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5"
+                  className="w-full sm:w-auto min-h-11 px-5 py-3 sm:py-2.5 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-sm sm:text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-1.5"
                 >
                   <span>নিশ্চিতকরণ ধাপ</span>
                   <ArrowRight className="w-4 h-4" />
@@ -587,13 +587,13 @@ export const Onboarding: React.FC<OnboardingProps> = ({
           {/* STEP 3: Confirmation & Database Bootstrap */}
           {/* ========================================================================= */}
           {currentStep === 3 && (
-            <div className="text-center space-y-6 py-2">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-xs">
-                <Sparkles className="w-8 h-8" />
+            <div className="text-center space-y-4 sm:space-y-6 py-1 sm:py-2">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-xs">
+                <Sparkles className="w-7 h-7 sm:w-8 sm:h-8" />
               </div>
 
               <div className="space-y-1">
-                <h2 className="text-xl font-bold text-slate-900">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900">
                   সেটআপ সফলভাবে সম্পন্ন হয়েছে!
                 </h2>
                 <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
@@ -602,10 +602,10 @@ export const Onboarding: React.FC<OnboardingProps> = ({
               </div>
 
               {/* Summary Card */}
-              <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 text-xs text-left max-w-lg mx-auto space-y-2.5">
-                <div className="flex items-center justify-between py-1 border-b border-slate-200/80">
+              <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-3 sm:p-4 text-[11px] sm:text-xs text-left max-w-lg mx-auto space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 py-1.5 border-b border-slate-200/80">
                   <span className="text-slate-500">ফার্মেসির নাম:</span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
                     {pharmacyLogo && (
                       <img
                         src={pharmacyLogo}
@@ -613,41 +613,41 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                         className="w-6 h-6 rounded-md object-contain bg-white border border-slate-200"
                       />
                     )}
-                    <span className="font-bold text-slate-900">{pharmacyName}</span>
+                    <span className="font-bold text-slate-900 text-right break-words">{pharmacyName}</span>
                   </div>
                 </div>
 
-                <div className="flex justify-between py-1 border-b border-slate-200/80">
+                <div className="flex flex-wrap justify-between gap-1.5 py-1.5 border-b border-slate-200/80">
                   <span className="text-slate-500">ড্রাগ লাইসেন্স নং:</span>
-                  <span className="font-mono font-bold text-slate-900">{drugLicenseNo}</span>
+                  <span className="font-mono font-bold text-slate-900 text-right break-all">{drugLicenseNo}</span>
                 </div>
 
-                <div className="flex justify-between py-1 border-b border-slate-200/80">
+                <div className="flex flex-wrap justify-between gap-1.5 py-1.5 border-b border-slate-200/80">
                   <span className="text-slate-500">সুপার এডমিন:</span>
-                  <span className="font-bold text-slate-900">
-                    {adminName} (<code className="text-indigo-700 font-mono">@{adminUsername}</code>)
+                  <span className="font-bold text-slate-900 text-right break-words min-w-0">
+                    {adminName} (<code className="text-indigo-700 font-mono break-all">@{adminUsername}</code>)
                   </span>
                 </div>
 
-                <div className="flex justify-between py-1 border-b border-slate-200/80">
+                <div className="flex flex-wrap justify-between gap-1.5 py-1.5 border-b border-slate-200/80">
                   <span className="text-slate-500">নিরাপত্তা স্তর:</span>
-                  <span className="text-emerald-700 font-bold flex items-center gap-1 font-mono">
+                  <span className="text-emerald-700 font-bold flex items-center gap-1 font-mono text-right">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Argon2id Hash সুরক্ষিত</span>
                   </span>
                 </div>
 
-                <div className="flex justify-between py-1">
+                <div className="flex flex-wrap justify-between gap-1.5 py-1.5">
                   <span className="text-slate-500">ডেটাবেজ স্টোরেজ:</span>
                   <span className="font-bold text-navy-800">১০০% অফলাইন লোকাল SQLite সচল</span>
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center justify-center gap-3">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setCurrentStep(2)}
-                  className="px-4 py-2.5 text-slate-600 hover:text-slate-900 rounded-xl text-xs font-semibold flex items-center gap-1"
+                  className="w-full sm:w-auto min-h-11 px-4 py-3 sm:py-2.5 text-slate-600 hover:text-slate-900 rounded-xl text-sm sm:text-xs font-semibold flex items-center justify-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>তথ্য সংশোধন</span>
@@ -657,7 +657,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                   type="button"
                   onClick={handleFinalLaunch}
                   disabled={isSaving}
-                  className="px-8 py-3 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto min-h-12 px-8 py-3 bg-navy-600 hover:bg-navy-700 text-white rounded-xl text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2"
                 >
                   <span>{isSaving ? 'সংরক্ষিত হচ্ছে...' : 'সফটওয়্যার চালু করুন'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -669,7 +669,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
       </div>
 
       {/* IT Amadersomaj Inc Official Ownership & Branding */}
-      <footer className="mt-8 text-center">
+      <footer className="mt-6 sm:mt-8 pb-safe text-center px-2">
         <p className="text-[11px] text-slate-400 font-medium">
           IT Amadersomaj Inc দ্বারা তৈরিকৃত, পরিচালিত এবং স্বত্ত্ব নিয়ন্ত্রিত
         </p>
