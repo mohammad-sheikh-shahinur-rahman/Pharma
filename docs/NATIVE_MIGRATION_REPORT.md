@@ -149,17 +149,33 @@ Automated tests are in `android/app/src/test` (JVM) and `android/app/src/android
 
 ## 3. VERIFIED (actually observed)
 
-Fill-in rule for this section: only list what was observed after the final commit.
+Only items actually observed are listed here. All of them come from the GitHub Actions workflow run **"Android Native Release" #52962480660** on commit `1af031feb3ee511b532286b697f0541ec272171b` (branch `main`), which finished with conclusion **success**.
 
-- **Build & release verification:** see the GitHub Actions run linked from the v2.0.0 release / commit. Verified items are:
-  - `testDebugUnitTest` result on CI
-  - `connectedDebugAndroidTest` result on CI emulator
-  - `assembleRelease` and `bundleRelease` outputs
-  - `apksigner verify --print-certs` output for the release APK
-  - Release `v2.0.0` assets (APK + AAB) and their SHA-256 checksums
-- **Not verified in this environment:**
-  - No Android device/emulator is attached to the authoring environment; UI appearance, touch feel, gestures, Bengali glyph rendering on a physical thermal printer, and real SMS gateway delivery were **not** visually or physically verified. Compose UI tests cover text/structure and click handlers only.
-  - Real Google Drive upload, LAN sync, camera scanning are not implemented, so they cannot be verified.
+### 3.1 Verified on CI
+
+| Item | What was observed |
+| --- | --- |
+| JVM unit tests (`testDebugUnitTest`) | Job **JVM unit tests** = success. BUILD SUCCESSFUL. The test set contains 50 JVM tests (count from the earlier failing run of the same set; the final run passed all of them). |
+| Instrumented tests (`connectedDebugAndroidTest`) | Job **Instrumentation tests (API 34 emulator)** = success on a Pixel 6 / API 34 x86_64 emulator: `Starting 15 tests on emulator-5554`, `Finished 15 tests`, BUILD SUCCESSFUL. These 15 cover DatabaseTest, ComposeUiTest, NavigationTest and AppLaunchTest (real `MainActivity` launch with Hilt/Room/DataStore/WorkManager). |
+| Release build (`assembleRelease` + `bundleRelease`) | Job **Build signed APK + AAB and publish release** = success; `BUILD SUCCESSFUL`; outputs `PharmaPOS-2.0.0-android.apk` (15,393,132 bytes) and `PharmaPOS-2.0.0-android.aab` (14,561,281 bytes). |
+| APK signature (`apksigner verify`) | `Verifies`; `Verified using v2 scheme (APK Signature Scheme v2): true`; `V2 Signer: certificate SHA-256 digest: 732d2b499fd47c4c9bffe421bcfb6d7b9359272e882f4cd24ff669ad95d1e3bd`. |
+| GitHub Release `v2.0.0` | Release "PharmaPOS v2.0.0 (Native Android)", published, not draft, not prerelease, with both assets uploaded by the workflow. The SHA-256 values below match the ones computed by the workflow and by the GitHub release API digest. |
+
+Release assets (https://github.com/mohammad-sheikh-shahinur-rahman/Pharma/releases/tag/v2.0.0):
+
+| Asset | Size | SHA-256 |
+| --- | --- | --- |
+| `PharmaPOS-2.0.0-android.apk` | 15,393,132 bytes | `026cdd16632b6d72d9b2f9affacc2200f5e82ccebefdf116e0feb91f6df6ef9b` |
+| `PharmaPOS-2.0.0-android.aab` | 14,561,281 bytes | `ae23e1f0ab7b52530244cbb7079059a04f2663eb653fe1aac2e77ee7622c272a` |
+
+### 3.2 Not verified
+
+- **Device/emulator UI appearance:** the authoring environment has no Android device. The APK was launched only by the automated `AppLaunchTest` on the CI emulator; no human viewed the screens. Visual layout, light/dark theme rendering, Bengali glyph shaping on screen, touch feel, gestures, keyboard behaviour and different screen sizes were **not** visually verified. Compose UI tests check text, nodes and click handlers only.
+- **Legacy data migration on a real device:** `LegacyDataMigrator` has unit/instrumented coverage of the repository paths, but a real legacy `com.softdows.boribox` database file was not present on the emulator, so end-to-end import of real legacy data was **not** verified.
+- **Physical thermal printer:** raster ESC/POS output and the receipt bitmap are covered by unit tests; printing on a real Bluetooth/USB thermal printer was **not** verified.
+- **Real SMS delivery:** `SmsGateway` payloads and offline queue are unit-tested; no real SMS gateway was called.
+- **Real Google Drive upload, LAN sync, camera scanning, Google sign-in:** not implemented (see 1.7), therefore not verified.
+- **Install on a physical Android 8 device:** minSdk 26 is configured and the emulator ran API 34 only; an API 26 device was not tested.
 
 ---
 
