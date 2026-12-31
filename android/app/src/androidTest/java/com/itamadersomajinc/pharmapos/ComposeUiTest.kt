@@ -185,8 +185,9 @@ class ComposeUiTest {
         composeRule.onNodeWithTag("picker_manufacturer").performScrollTo().performClick()
         // The bottom sheet shows the custom entry row and the searchable list.
         composeRule.onNodeWithText("তালিকায় নেই? নিজে লিখুন").assertExists()
-        composeRule.onNodeWithText("Square Pharmaceuticals PLC").performClick()
-        composeRule.onNodeWithText("Square Pharmaceuticals PLC").assertExists()
+        // Default value is Square, so pick a different company to have a single matching node.
+        composeRule.onNodeWithText("Incepta Pharmaceuticals Ltd.").performClick()
+        composeRule.onNodeWithText("Incepta Pharmaceuticals Ltd.").assertExists()
     }
 
     @Test fun expiryStatusBadgeThresholds() {
